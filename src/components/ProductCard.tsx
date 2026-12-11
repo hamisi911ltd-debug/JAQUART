@@ -16,6 +16,10 @@ export interface Product {
   rating?: number;
   sold?: number;
   location?: { lat: number; lng: number };
+  /** OEM/aftermarket part number, e.g. "LR051626". */
+  partNumber?: string;
+  /** Land Rover model(s) this part fits, e.g. "Defender, Discovery" or "All models". */
+  fitment?: string;
   /** Set when sourced on order from a dropship supplier — different delivery
    * timeline than stock already in hand, so it's called out distinctly
    * rather than presented the same as a same-day-available item. */
@@ -77,6 +81,18 @@ export const ProductCard = ({ p, priority = false }: { p: Product; priority?: bo
         <h3 className="line-clamp-2 overflow-hidden text-[12px] font-medium leading-[1.25] text-foreground/90 sm:text-[13px]">
           {p.title}
         </h3>
+
+        {p.partNumber && (
+          <div className="truncate font-mono text-[9.5px] font-semibold text-muted-foreground">
+            Part No. {p.partNumber}
+          </div>
+        )}
+
+        {p.fitment && (
+          <div className="truncate rounded bg-landrover-green/10 px-1 py-0.5 text-[9.5px] font-bold text-landrover-green">
+            Fits: {p.fitment}
+          </div>
+        )}
 
         {p.shippingNote && (
           <div className="flex items-center gap-1 text-[9px] font-semibold text-accent">

@@ -1,10 +1,6 @@
-// Admin panel is restricted to its own subdomain. Both domains are accepted
-// during the reversion back to jaquartautoparts.co.ke as the canonical domain, so
-// admin login doesn't lock out until DNS/Cloudflare custom domains are
-// fully cut back over — remove the urbanstore.co.ke entry once that's done.
+// Admin panel is restricted to its own subdomain.
 const ALLOWED_ADMIN_HOSTS = new Set([
   "admin.jaquartautoparts.co.ke",
-  "admin.urbanstore.co.ke",
   "localhost",
 ]);
 

@@ -8,34 +8,24 @@ import { ProductCard } from "@/components/ProductCard";
 import { FlashCountdown } from "@/components/FlashCountdown";
 import { HotSaleBanner } from "@/components/HotSaleBanner";
 import { HotDealsCarousel } from "@/components/HotDealsCarousel";
-import { SignInModal } from "@/components/SignInModal";
-import { CelebrationModal } from "@/components/CelebrationModal";
-import { notificationService } from "@/services/notificationService";
-import { useShop } from "@/store/shop";
 import { useSEO, SITE_URL } from "@/hooks/useSEO";
 import { Pagination } from "@/components/Pagination";
 import { categories, landRoverModels, getProductsPage, getProductsSync, transformDatabaseProduct, DEFAULT_PAGE_SIZE, type ProductWithCategory } from "@/data/products";
-import { sizedImage, cdnImgProps } from "@/lib/imageUrl";
 
 declare global {
   interface Window { __early?: { mixed?: Promise<any>; trending?: Promise<any> } }
 }
 
 const Index = () => {
-  const { user } = useShop();
   const [products, setProducts] = useState<ProductWithCategory[]>(getProductsSync() || []);
   const [productsHasMore, setProductsHasMore] = useState(false);
   const [productsPage, setProductsPage] = useState(1);
-  const [showSignInModal, setShowSignInModal] = useState(false);
-  const [showLoginCelebration, setShowLoginCelebration] = useState(false);
   const [flashDeals, setFlashDeals] = useState<ProductWithCategory[]>([]);
   // ONE category-mixed request feeds the Hot Deals cards, the first page of
   // "More to love" and the per-category photos (these used to be three
   // separate requests). The URL is also <link rel="preload">ed in index.html so
   // it starts downloading before this code has even loaded - keep them identical.
   const [homeMixed, setHomeMixed] = useState<ProductWithCategory[]>([]);
-
-  const [homeLoaded, setHomeLoaded] = useState(false);
 
   const loadHome = useCallback(async () => {
     try {
@@ -50,8 +40,6 @@ const Index = () => {
       if (data) setHomeMixed(Array.isArray(data) ? data.map(transformDatabaseProduct) : []);
     } catch (e) {
       console.error('Error fetching products:', e);
-    } finally {
-      setHomeLoaded(true);
     }
   }, []);
 
@@ -59,7 +47,6 @@ const Index = () => {
 
   // Hot Deals cards — a category-mixed pool; each card flips to a new product.
   const hotDeals = useMemo(() => homeMixed.slice(0, 40), [homeMixed]);
-  const categoryImageSample = homeMixed;
 
   // Flash deals = trending products, fetched broadly enough to spread
   // across several categories so they can be shown as one batch per
@@ -128,41 +115,6 @@ const Index = () => {
     };
   }, [productsPage, loadHome]);
 
-  // Real photos of actual in-stock items, one per category. Falls back to
-  // the generic illustration for a category with nothing in stock yet.
-  const categoryImages = useMemo(() => {
-    const map: Record<string, string> = {};
-    for (const p of categoryImageSample) {
-      if (!map[p.category] && p.image && p.image !== "/placeholder.svg") map[p.category] = sizedImage(p.image, 400);
-    }
-    return map;
-  }, [categoryImageSample]);
-
-  // Sign-in modal on first visit + login celebration
-  useEffect(() => {
-    if (!user) {
-      const hasSeenModal = sessionStorage.getItem('hasSeenSignInModal');
-      if (!hasSeenModal) {
-        const timer = setTimeout(() => {
-          setShowSignInModal(true);
-          sessionStorage.setItem('hasSeenSignInModal', 'true');
-        }, 2000);
-        return () => clearTimeout(timer);
-      }
-    } else {
-      const justLoggedIn = sessionStorage.getItem('jaquart_just_logged_in');
-      if (justLoggedIn) {
-        sessionStorage.removeItem('jaquart_just_logged_in');
-        const timer = setTimeout(() => {
-          setShowLoginCelebration(true);
-          const firstName = user.name?.split(' ')[0] || 'friend';
-          notificationService.showWelcomeNotification(firstName);
-        }, 500);
-        return () => clearTimeout(timer);
-      }
-    }
-  }, [user]);
-
   useSEO({
     title: "",
     path: "/",
@@ -195,19 +147,6 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background pb-24">
-      <SignInModal
-        isOpen={showSignInModal}
-        onClose={() => setShowSignInModal(false)}
-        message="Welcome to Jaquart! Sign in to shop genuine Land Rover spare parts."
-      />
-      <CelebrationModal
-        isOpen={showLoginCelebration}
-        onClose={() => setShowLoginCelebration(false)}
-        type="login"
-        title="Welcome Back!"
-        message={`Great to see you again, ${user?.name?.split(' ')[0] || 'friend'}! 🎉`}
-      />
-
       <div className="sticky top-0 z-30">
         <TopBar />
       </div>
@@ -217,50 +156,6 @@ const Index = () => {
             already carries this visually) but every page should have exactly
             one, and the homepage previously had none at all. */}
         <h1 className="sr-only">Jaquart Auto Parts Limited — Genuine Land Rover Spare Parts, Shop Online</h1>
-
-        {/* Category circles — right below the search bar */}
-        <section className="py-3">
-          <div className="mb-2.5 flex items-center justify-between">
-            <h2 className="text-sm font-extrabold text-foreground">Shop by Category</h2>
-            <Link to="/categories" className="flex items-center text-xs font-bold text-accent">
-              See all <ChevronRight className="h-3.5 w-3.5" />
-            </Link>
-          </div>
-          {/* Mobile keeps the horizontal-scroll strip; from md up there's
-              plenty of width, so the circles spread out with even gaps to
-              fill the whole row instead of staying bunched on one side. */}
-          <div className="-mx-4 overflow-x-auto scrollbar-hide px-4 md:mx-0 md:overflow-visible md:px-0">
-            <div className="flex gap-4 md:w-full md:justify-between md:gap-2">
-              {categories.map((c) => (
-                <Link key={c.slug} to={`/category/${c.slug}`} className="group flex w-16 shrink-0 flex-col items-center gap-1.5 md:w-auto">
-                  <div className="rounded-full bg-gradient-to-br from-accent/60 to-primary/40 p-[2px] shadow-sm transition-transform group-active:scale-95">
-                    <div className="h-14 w-14 overflow-hidden rounded-full border-2 border-background bg-muted md:h-16 md:w-16">
-                      {/* wait for the product photos before choosing a picture, so the stock fallback
-                          images (about 300 KB) are not downloaded first and then replaced */}
-                      {homeLoaded && (
-                        <img
-                          src={categoryImages[c.slug] || c.img}
-                          alt={c.name}
-                          width={64}
-                          height={64}
-                          {...cdnImgProps}
-                          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
-                        />
-                      )}
-                    </div>
-                  </div>
-                  <span className="text-center text-[11px] font-medium text-foreground leading-tight">{c.name}</span>
-                </Link>
-              ))}
-              <Link to="/categories" className="flex w-16 shrink-0 flex-col items-center gap-1.5 md:w-auto">
-                <div className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-dashed border-border bg-muted text-muted-foreground transition group-hover:border-accent md:h-16 md:w-16">
-                  <ChevronRight className="h-5 w-5" />
-                </div>
-                <span className="text-center text-[11px] font-medium text-foreground leading-tight">See all</span>
-              </Link>
-            </div>
-          </div>
-        </section>
 
         {/* Shop by model — the fitment filter every Land Rover spares buyer
             actually needs, which neither general-retail competitors nor the

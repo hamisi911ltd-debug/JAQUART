@@ -39,6 +39,11 @@
     --destructive: 0 78% 52%;
     --destructive-foreground: 0 0% 100%;
 
+    /* Land Rover's heritage British Racing Green, used only for fitment/part
+       badges — the site's own brand colours stay navy + red. */
+    --landrover-green: 152 62% 19%;
+    --landrover-green-foreground: 0 0% 100%;
+
     --border: 215 25% 88%;
     --input: 215 25% 90%;
     --ring: 222 70% 18%;

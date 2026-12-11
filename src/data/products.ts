@@ -98,6 +98,7 @@ export const transformDatabaseProduct = (dbProduct: any): ProductWithCategory =>
     sold: dbProduct.reviews_count || 0,
     category: dbProduct.category,
     fitment: dbProduct.fitment || undefined,
+    partNumber: dbProduct.part_number || undefined,
     description: dbProduct.description,
     images,
     totalReviews: dbProduct.reviews_count || 0,

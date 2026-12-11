@@ -37,3 +37,5 @@ Thumbs.db
 .env.google
 products/
 products */
+wrangler.toml
+.wrangler

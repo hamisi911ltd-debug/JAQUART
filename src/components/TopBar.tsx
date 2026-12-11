@@ -1,29 +1,13 @@
-import { Bell, Search, ShoppingCart, Wallet } from "lucide-react";
+import { Search, ShoppingCart } from "lucide-react";
 import { Logo } from "./Logo";
 import { Link, useNavigate } from "react-router-dom";
-import { useState, useEffect, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { useShop } from "@/store/shop";
-import { SignInModal } from "./SignInModal";
 
 export const TopBar = () => {
   const navigate = useNavigate();
-  const { cartCount, user, unreadNotificationCount } = useShop();
+  const { cartCount } = useShop();
   const [q, setQ] = useState("");
-  const [showSignInModal, setShowSignInModal] = useState(false);
-
-  const handleNotificationClick = (e: React.MouseEvent) => {
-    if (!user) {
-      e.preventDefault();
-      setShowSignInModal(true);
-    }
-  };
-
-  const handleCartClick = (e: React.MouseEvent) => {
-    if (!user) {
-      e.preventDefault();
-      setShowSignInModal(true);
-    }
-  };
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -32,14 +16,7 @@ export const TopBar = () => {
   };
 
   return (
-    <>
-      <SignInModal 
-        isOpen={showSignInModal} 
-        onClose={() => setShowSignInModal(false)}
-        message="Sign in to access this feature and enjoy all Jaquart benefits."
-      />
-      
-      <header className="sticky top-0 z-30 border-b border-border bg-card/95 backdrop-blur-lg">
+    <header className="sticky top-0 z-30 border-b border-border bg-card/95 backdrop-blur-lg">
       <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3">
         <Link to="/" aria-label="Jaquart home">
           <Logo />
@@ -60,81 +37,11 @@ export const TopBar = () => {
             Search
           </button>
         </form>
-        
-        {/* Desktop Layout: Wallet + Notifications + Cart */}
-        <div className="hidden sm:flex items-center gap-2 ml-auto">
-          {/* Desktop Wallet */}
-          <Link
-            to={user ? "/wallet" : "/auth"}
-            className="flex items-center gap-1.5 rounded-full bg-accent/10 px-3 py-1.5 text-xs font-bold text-accent hover:bg-accent/20 transition"
-            aria-label="Wallet"
-          >
-            <Wallet className="h-4 w-4" />
-            <span className="hidden md:inline">KES {(user?.walletBalance || 0).toLocaleString()}</span>
-          </Link>
 
-          {/* Desktop Notifications */}
-          <Link 
-            to="/notifications" 
-            onClick={handleNotificationClick}
-            className="relative flex h-9 w-9 items-center justify-center rounded-full bg-muted text-foreground hover:bg-secondary" 
-            aria-label="Notifications"
-          >
-            <Bell className="h-4 w-4" />
-            {unreadNotificationCount > 0 && (
-              <span className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white shadow-lg">
-                {unreadNotificationCount}
-              </span>
-            )}
-          </Link>
-          
-          {/* Desktop Cart */}
-          <Link 
-            to="/cart" 
-            onClick={handleCartClick}
-            className="relative flex h-9 w-9 items-center justify-center rounded-full bg-muted text-foreground hover:bg-secondary" 
-            aria-label="Cart"
-          >
-            <ShoppingCart className="h-4 w-4" />
-            {cartCount > 0 && (
-              <span className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white shadow-lg">
-                {cartCount}
-              </span>
-            )}
-          </Link>
-        </div>
-        
-        {/* Mobile Layout: Wallet + Notifications + Cart */}
-        <div className="sm:hidden flex items-center gap-2 ml-auto">
-          {/* Mobile Wallet */}
+        <div className="ml-auto flex items-center gap-2 sm:ml-0">
           <Link
-            to={user ? "/wallet" : "/auth"}
-            className="relative flex h-9 w-9 items-center justify-center rounded-full bg-accent/10 text-accent hover:bg-accent/20"
-            aria-label="Wallet"
-          >
-            <Wallet className="h-4 w-4" />
-          </Link>
-
-          {/* Mobile Notifications */}
-          <Link 
-            to="/notifications" 
-            onClick={handleNotificationClick}
-            className="relative flex h-9 w-9 items-center justify-center rounded-full bg-muted text-foreground hover:bg-secondary" 
-            aria-label="Notifications"
-          >
-            <Bell className="h-4 w-4" />
-            {unreadNotificationCount > 0 && (
-              <span className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white shadow-lg">
-                {unreadNotificationCount}
-              </span>
-            )}
-          </Link>
-          
-          {/* Mobile Cart */}
-          <Link 
-            to="/cart" 
-            onClick={handleCartClick}
-            className="relative flex h-9 w-9 items-center justify-center rounded-full bg-muted text-foreground hover:bg-secondary" 
+            to="/cart"
+            className="relative flex h-9 w-9 items-center justify-center rounded-full bg-muted text-foreground hover:bg-secondary"
             aria-label="Cart"
           >
             <ShoppingCart className="h-4 w-4" />
@@ -161,6 +68,5 @@ export const TopBar = () => {
         </div>
       </form>
     </header>
-    </>
   );
 };

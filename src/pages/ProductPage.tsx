@@ -358,11 +358,23 @@ const ProductPage = () => {
               </div>
             )}
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             <span className="inline-flex items-center gap-1 rounded-full bg-accent/10 px-2.5 py-1 text-[11px] font-bold text-accent">
               <Boxes className="h-3 w-3" /> Quality Checked
             </span>
+            {p.partNumber && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-1 font-mono text-[11px] font-bold text-foreground">
+                Part No. {p.partNumber}
+              </span>
+            )}
           </div>
+
+          {p.fitment && (
+            <div className="rounded-xl bg-landrover-green/10 p-3 text-sm">
+              <span className="font-bold text-landrover-green">Fits: </span>
+              <span className="text-foreground">{p.fitment}</span>
+            </div>
+          )}
 
           <div
             className={`rounded-2xl p-3 text-white transition-all duration-300 cursor-pointer ${

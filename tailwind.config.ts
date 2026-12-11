@@ -55,6 +55,13 @@ export default {
           DEFAULT: "hsl(var(--warning))",
           foreground: "hsl(var(--warning-foreground))",
         },
+        // Land Rover's heritage brand green, used to badge genuine fitment
+        // information (part number / model compatibility) apart from the
+        // site's own navy + red brand colours.
+        "landrover-green": {
+          DEFAULT: "hsl(var(--landrover-green))",
+          foreground: "hsl(var(--landrover-green-foreground))",
+        },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",

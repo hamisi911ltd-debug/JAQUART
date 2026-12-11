@@ -53,8 +53,8 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       params.push(sellerId);
     }
     if (search) {
-      query += " AND (title LIKE ? OR description LIKE ?)";
-      params.push(`%${search}%`, `%${search}%`);
+      query += " AND (title LIKE ? OR description LIKE ? OR part_number LIKE ?)";
+      params.push(`%${search}%`, `%${search}%`, `%${search}%`);
     }
 
     // "mixed": interleave categories so a page shows a varied spread (one

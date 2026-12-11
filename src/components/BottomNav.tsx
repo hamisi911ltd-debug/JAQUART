@@ -1,13 +1,12 @@
-import { Home, LayoutGrid, ShoppingCart, Package, UserCircle2 } from "lucide-react";
+import { Home, LayoutGrid, ShoppingCart, Search } from "lucide-react";
 import { NavLink } from "react-router-dom";
 import { useShop } from "@/store/shop";
 
 const tabs = [
   { to: "/", label: "Home", icon: Home, end: true },
   { to: "/categories", label: "Categories", icon: LayoutGrid },
+  { to: "/search", label: "Search", icon: Search },
   { to: "/cart", label: "Cart", icon: ShoppingCart, badge: true },
-  { to: "/orders", label: "Orders", icon: Package },
-  { to: "/profile", label: "Account", icon: UserCircle2 },
 ];
 
 export const BottomNav = () => {

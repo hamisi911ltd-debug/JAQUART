@@ -49,6 +49,7 @@ const AdminProductForm = () => {
     quantity: "1",
     location: null as { lat: number; lng: number } | null,
     fitment: ["All models"] as string[],
+    partNumber: "",
   });
 
   const [photoUrls, setPhotoUrls] = useState<string[]>([]);
@@ -92,6 +93,7 @@ const AdminProductForm = () => {
           fitment: product.fitment
             ? product.fitment.split(",").map((m: string) => m.trim()).filter(Boolean)
             : ["All models"],
+          partNumber: product.part_number || "",
         });
         setPhotoUrls(images);
       } catch (error) {
@@ -168,6 +170,7 @@ const AdminProductForm = () => {
         latitude: form.location?.lat || null,
         longitude: form.location?.lng || null,
         fitment: form.fitment.length > 0 ? form.fitment.join(", ") : "All models",
+        part_number: form.partNumber.trim() || null,
       };
 
       const response = isEdit
@@ -264,8 +267,17 @@ const AdminProductForm = () => {
             <input
               value={form.title}
               onChange={(e) => setForm({ ...form, title: e.target.value })}
-              placeholder="e.g. Engineering Mathematics 5th Ed"
+              placeholder="e.g. Front Brake Pads"
               className="input"
+            />
+          </Field>
+
+          <Field label="Part Number">
+            <input
+              value={form.partNumber}
+              onChange={(e) => setForm({ ...form, partNumber: e.target.value })}
+              placeholder="e.g. LR051626"
+              className="input font-mono"
             />
           </Field>
 
