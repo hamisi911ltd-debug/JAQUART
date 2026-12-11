@@ -1,21 +1,14 @@
 import { Link, useNavigate } from "react-router-dom";
 import { PageShell } from "@/components/PageShell";
 import { useShop } from "@/store/shop";
-import { SignInModal } from "@/components/SignInModal";
 import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
-import { useState } from "react";
 
 const CartPage = () => {
-  const { cart, setQty, removeFromCart, cartTotal, clearCart, user } = useShop();
+  const { cart, setQty, removeFromCart, cartTotal, clearCart } = useShop();
   const navigate = useNavigate();
-  const [showSignInModal, setShowSignInModal] = useState(false);
 
   const handleCheckout = () => {
-    if (!user) {
-      setShowSignInModal(true);
-    } else {
-      navigate("/checkout");
-    }
+    navigate("/checkout");
   };
 
   if (cart.length === 0) {
@@ -34,13 +27,6 @@ const CartPage = () => {
 
   return (
     <PageShell title="Your Cart" noIndex>
-      {/* Sign In Modal */}
-      <SignInModal 
-        isOpen={showSignInModal} 
-        onClose={() => setShowSignInModal(false)}
-        message="Sign in to proceed with checkout and place your order."
-      />
-      
       <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
         <ul className="space-y-3">
           {cart.map(({ product, qty }) => (

@@ -178,11 +178,12 @@ lines.append("")
 for title, part_number, category, fitment, price, original_price, description in PRODUCTS:
     pid = str(uuid.uuid4())
     orig = str(original_price) if original_price else "NULL"
+    image_url = f"/images/parts/{category}.jpg"
     lines.append(
         "INSERT INTO products (id, seller_id, title, description, category, price, original_price, "
         "image_url, images, quantity_available, location, rating, reviews_count, fitment, part_number, is_available, created_at, updated_at) "
         f"VALUES ('{pid}', '{OWNER_ID}', '{esc(title)}', '{esc(description)}', '{category}', {price}, {orig}, "
-        f"NULL, NULL, {5 + (hash(title) % 15)}, 'Nairobi CBD', {3.8 + (hash(title) % 11) / 10:.1f}, {hash(title) % 40 + 2}, "
+        f"'{image_url}', NULL, {5 + (hash(title) % 15)}, 'Nairobi CBD', {3.8 + (hash(title) % 11) / 10:.1f}, {hash(title) % 40 + 2}, "
         f"'{esc(fitment)}', '{esc(part_number)}', 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);"
     )
 

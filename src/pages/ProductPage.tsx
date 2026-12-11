@@ -2,7 +2,6 @@ import { useNavigate, useParams, Link } from "react-router-dom";
 import { PageShell } from "@/components/PageShell";
 import { findProduct, products, categories } from "@/data/products";
 import { ProductCard } from "@/components/ProductCard";
-import { SignInModal } from "@/components/SignInModal";
 import { sizedImage } from "@/lib/imageUrl";
 import { DELIVERY_NOTICE } from "@/data/deliveryAreas";
 import { LazyImage } from "@/components/LazyImage";
@@ -23,7 +22,6 @@ const ProductPage = () => {
   const { addToCart, user } = useShop();
   const [qty, setQty] = useState(1);
   const [priceCardClicked, setPriceCardClicked] = useState(false);
-  const [showSignInModal, setShowSignInModal] = useState(false);
   const [showReviewForm, setShowReviewForm] = useState(false);
   const [reviewRating, setReviewRating] = useState(5);
   const [reviewComment, setReviewComment] = useState("");
@@ -71,13 +69,6 @@ const ProductPage = () => {
     loadReviews();
   }, [id]);
 
-  // Check if user is logged in, show modal if not
-  useEffect(() => {
-    if (!user) {
-      setShowSignInModal(true);
-    }
-  }, [user]);
-
   // Change price card color to red when product is viewed
   useEffect(() => {
     setPriceCardClicked(true);
@@ -121,17 +112,11 @@ const ProductPage = () => {
   });
 
   const handleBuyNow = () => {
-    if (!user) {
-      toast.error('Please sign in to continue');
-      navigate('/auth');
-      return;
-    }
-
     // Prepare WhatsApp message with seller details
     const message = `🛒 *New Order Request*\n\n` +
       `👤 *Customer Details:*\n` +
-      `Name: ${user.name}\n` +
-      `Phone: ${user.phone || 'Not provided'}\n\n` +
+      `Name: ${user?.name || 'Guest'}\n` +
+      `Phone: ${user?.phone || 'Not provided'}\n\n` +
       `📦 *Product Details:*\n` +
       `Product: ${p.title}\n` +
       `Price: KES ${p.price.toLocaleString()}\n` +
@@ -165,11 +150,6 @@ const ProductPage = () => {
   };
 
   const handleSubmitReview = async () => {
-    if (!user) {
-      toast.error('Please sign in to leave a review');
-      navigate('/auth');
-      return;
-    }
     if (reviewComment.trim().length < 3) {
       toast.error('Please write a short comment');
       return;
@@ -190,7 +170,7 @@ const ProductPage = () => {
       const res = await fetch(`/api/reviews/${id}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ user_id: user.id, rating: reviewRating, comment: reviewComment.trim(), image_url: imageUrl }),
+        body: JSON.stringify({ user_id: user?.id || 'guest', rating: reviewRating, comment: reviewComment.trim(), image_url: imageUrl }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || 'Could not save your review');
@@ -250,13 +230,6 @@ const ProductPage = () => {
   return (
     <div className="min-h-screen bg-background overflow-x-hidden">
       <PageShell title="">
-        {/* Sign In Modal */}
-        <SignInModal 
-          isOpen={showSignInModal} 
-          onClose={() => setShowSignInModal(false)}
-          message="Sign in to view product details, add to cart, and place orders."
-        />
-
         <div className="grid gap-4 md:gap-6 md:grid-cols-2 max-w-full min-w-0">
           {/* Image Carousel */}
           <div className="min-w-0">
