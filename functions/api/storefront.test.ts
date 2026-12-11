@@ -47,7 +47,7 @@ const ORDER = "11111111-1111-4111-8111-111111111111";
 let DB: any;
 let env: any;
 const json = (path: string, method: string, body?: unknown, headers: Record<string, string> = {}) =>
-  new Request("https://campusmart.co.ke" + path, {
+  new Request("https://jaquartautoparts.co.ke" + path, {
     method,
     headers: { "Content-Type": "application/json", "CF-Connecting-IP": "9.9.9.9", ...headers },
     body: body === undefined ? undefined : JSON.stringify(body),
@@ -114,7 +114,7 @@ describe("review photo upload", () => {
     const data = new Uint8Array(size ? new Array(size).fill(0) : bytes);
     // the jsdom test environment cannot build real multipart requests or Files, so hand the handler look-alikes
     const file = { size: data.length, arrayBuffer: async () => data.buffer };
-    const request = { headers: new Headers({ "CF-Connecting-IP": "8.8.8.8" }), url: "https://campusmart.co.ke/api/reviews/upload", formData: async () => ({ get: () => file }) };
+    const request = { headers: new Headers({ "CF-Connecting-IP": "8.8.8.8" }), url: "https://jaquartautoparts.co.ke/api/reviews/upload", formData: async () => ({ get: () => file }) };
     return uploadReviewPhoto(ctx(request as any));
   };
   const webp = [0x52, 0x49, 0x46, 0x46, 0, 0, 0, 0, 0x57, 0x45, 0x42, 0x50, 0, 0, 0, 0];
@@ -281,7 +281,7 @@ describe("admin order tracking", () => {
   });
   it("review moderation is admin-only", async () => {
     const admin = (path: string, method: string, body?: unknown) =>
-      ctx(new Request("https://admin.campusmart.co.ke" + path, { method, headers: { "Content-Type": "application/json" }, body: body === undefined ? undefined : JSON.stringify(body) }));
+      ctx(new Request("https://admin.jaquartautoparts.co.ke" + path, { method, headers: { "Content-Type": "application/json" }, body: body === undefined ? undefined : JSON.stringify(body) }));
     expect((await adminReviews(admin("/api/admin/reviews", "GET"))).status).toBe(401);
     expect((await deleteReview(admin("/api/admin/reviews", "DELETE", { id: "x" }))).status).toBe(401);
   });
@@ -316,7 +316,7 @@ describe("original descriptions", () => {
     expect(cleanIntro("**Bold** " + good)).not.toContain("*");
   });
   it("is admin-only", async () => {
-    const res = await rewriteDescription({ env, request: new Request("https://admin.campusmart.co.ke/api/admin/rewrite-description", { method: "POST", body: JSON.stringify({ productId: "p1" }), headers: { "Content-Type": "application/json" } }) } as any);
+    const res = await rewriteDescription({ env, request: new Request("https://admin.jaquartautoparts.co.ke/api/admin/rewrite-description", { method: "POST", body: JSON.stringify({ productId: "p1" }), headers: { "Content-Type": "application/json" } }) } as any);
     expect(res.status).toBe(401);
   });
 });

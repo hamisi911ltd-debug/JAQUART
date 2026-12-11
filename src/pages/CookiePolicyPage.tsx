@@ -14,8 +14,8 @@ const CookiePolicyPage = () => (
     <article className="mx-auto max-w-3xl space-y-6 rounded-2xl bg-card p-6 text-sm leading-relaxed shadow-card">
       <p className="text-xs text-muted-foreground">Last updated: 18 October 2026</p>
       <p>
-        This policy explains how <strong>CampusMart Kenya</strong> (campusmart.co.ke) uses cookies and similar browser
-        storage. We keep our own storage to what the shop needs to work. <strong>We do not sell your data.</strong> CampusMart
+        This policy explains how <strong>Jaquart Auto Parts Limited</strong> (jaquartautoparts.co.ke) uses cookies and similar browser
+        storage. We keep our own storage to what the shop needs to work. <strong>We do not sell your data.</strong> Jaquart
         shows ads through Google AdSense, which may set its own cookies (see Third-party services).
       </p>
 
@@ -36,8 +36,8 @@ const CookiePolicyPage = () => (
               <Row name="Delivery details (browser storage)" purpose="Saves your name, phone number and delivery address on this device so checkout is faster next time. It is never shared with other visitors." lasts="Until you clear it" />
               <Row name="Settings (dark mode, language, notifications)" purpose="Remembers the preferences you choose on the Settings page." lasts="Until you clear them" />
               <Row name="Cookie notice choice" purpose="Remembers that you have seen the cookie notice so we do not show it again." lasts="Until you clear it" />
-              <Row name="Site cache (service worker)" purpose="Stores the shop pages and images on your phone so CampusMart opens faster and works on a weak connection." lasts="Until updated" />
-              <Row name="admin_session (cookie)" purpose="Only for CampusMart staff. A secure, HTTP-only cookie that keeps the admin signed in. Customers never receive it." lasts="12 hours" />
+              <Row name="Site cache (service worker)" purpose="Stores the shop pages and images on your phone so Jaquart opens faster and works on a weak connection." lasts="Until updated" />
+              <Row name="admin_session (cookie)" purpose="Only for Jaquart staff. A secure, HTTP-only cookie that keeps the admin signed in. Customers never receive it." lasts="12 hours" />
             </tbody>
           </table>
         </div>

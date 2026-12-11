@@ -36,12 +36,12 @@ export const TopBar = () => {
       <SignInModal 
         isOpen={showSignInModal} 
         onClose={() => setShowSignInModal(false)}
-        message="Sign in to access this feature and enjoy all CampusMart benefits."
+        message="Sign in to access this feature and enjoy all Jaquart benefits."
       />
       
       <header className="sticky top-0 z-30 border-b border-border bg-card/95 backdrop-blur-lg">
       <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3">
-        <Link to="/" aria-label="CampusMart home">
+        <Link to="/" aria-label="Jaquart home">
           <Logo />
         </Link>
         <form onSubmit={submit} className="relative ml-auto hidden flex-1 max-w-xl md:block">
@@ -51,7 +51,7 @@ export const TopBar = () => {
               <input
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
-                placeholder="Find wholesale deals, brands, categories…"
+                placeholder="Search part name, part number, or model…"
                 className="w-full bg-transparent py-2.5 pl-2.5 pr-24 text-sm outline-none placeholder:text-muted-foreground/70"
               />
             </div>
@@ -154,7 +154,7 @@ export const TopBar = () => {
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="Find wholesale deals, brands…"
+              placeholder="Search part name or model…"
               className="w-full bg-transparent py-2.5 pl-2.5 pr-3 text-sm outline-none placeholder:text-muted-foreground/70"
             />
           </div>

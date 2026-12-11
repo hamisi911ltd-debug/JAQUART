@@ -10,16 +10,28 @@ import { adminGet, adminPost, adminPut } from "@/utils/adminApi";
 // Kept in sync with categories in src/data/products.ts (the customer-facing
 // category list) — same slugs, same order.
 const categories = [
-  { slug: "phones", name: "Phones & Accessories" },
-  { slug: "electronics", name: "Electronics" },
-  { slug: "computing", name: "Computing" },
-  { slug: "appliances", name: "Appliances" },
-  { slug: "fashion", name: "Fashion" },
-  { slug: "home", name: "Home & Kitchen" },
-  { slug: "beauty", name: "Health & Beauty" },
-  { slug: "baby", name: "Baby & Kids" },
-  { slug: "gaming", name: "Gaming" },
-  { slug: "watches", name: "Watches & Jewellery" },
+  { slug: "engine", name: "Engine Parts" },
+  { slug: "suspension", name: "Suspension & Steering" },
+  { slug: "brakes", name: "Brakes" },
+  { slug: "filters", name: "Filters & Fluids" },
+  { slug: "electrical", name: "Electrical & Lighting" },
+  { slug: "cooling", name: "Cooling System" },
+  { slug: "transmission", name: "Transmission & Drivetrain" },
+  { slug: "body", name: "Body & Exterior" },
+  { slug: "interior", name: "Interior & Trim" },
+  { slug: "wheels", name: "Wheels, Tyres & Accessories" },
+];
+
+// Kept in sync with landRoverModels in src/data/products.ts.
+const landRoverModels = [
+  "Defender",
+  "Discovery",
+  "Discovery Sport",
+  "Range Rover",
+  "Range Rover Sport",
+  "Range Rover Evoque",
+  "Range Rover Velar",
+  "Freelander",
 ];
 
 const AdminProductForm = () => {
@@ -36,6 +48,7 @@ const AdminProductForm = () => {
     description: "",
     quantity: "1",
     location: null as { lat: number; lng: number } | null,
+    fitment: ["All models"] as string[],
   });
 
   const [photoUrls, setPhotoUrls] = useState<string[]>([]);
@@ -76,6 +89,9 @@ const AdminProductForm = () => {
           location: product.latitude && product.longitude
             ? { lat: product.latitude, lng: product.longitude }
             : null,
+          fitment: product.fitment
+            ? product.fitment.split(",").map((m: string) => m.trim()).filter(Boolean)
+            : ["All models"],
         });
         setPhotoUrls(images);
       } catch (error) {
@@ -151,6 +167,7 @@ const AdminProductForm = () => {
         location: form.location ? `${form.location.lat},${form.location.lng}` : null,
         latitude: form.location?.lat || null,
         longitude: form.location?.lng || null,
+        fitment: form.fitment.length > 0 ? form.fitment.join(", ") : "All models",
       };
 
       const response = isEdit
@@ -303,6 +320,43 @@ const AdminProductForm = () => {
               />
             </Field>
           </div>
+
+          <Field label="Fits which model(s)?">
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => setForm({ ...form, fitment: ["All models"] })}
+                className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
+                  form.fitment.includes("All models")
+                    ? "border-accent bg-accent text-accent-foreground"
+                    : "border-border bg-background text-foreground"
+                }`}
+              >
+                All models
+              </button>
+              {landRoverModels.map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  onClick={() =>
+                    setForm((f) => {
+                      const without = f.fitment.filter((x) => x !== "All models");
+                      const has = without.includes(m);
+                      const next = has ? without.filter((x) => x !== m) : [...without, m];
+                      return { ...f, fitment: next.length > 0 ? next : ["All models"] };
+                    })
+                  }
+                  className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
+                    form.fitment.includes(m)
+                      ? "border-accent bg-accent text-accent-foreground"
+                      : "border-border bg-background text-foreground"
+                  }`}
+                >
+                  {m}
+                </button>
+              ))}
+            </div>
+          </Field>
 
           <LocationPicker
             title="Product Location"

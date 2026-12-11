@@ -195,7 +195,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     await ensureOwnerUser(context.env);
     if (buyerRowId === 'guest') {
       await context.env.DB.prepare(
-        "INSERT OR IGNORE INTO users (id, email, password_hash, full_name, is_admin) VALUES ('guest', 'guest@campusmart.local', '', 'Guest customer', 0)"
+        "INSERT OR IGNORE INTO users (id, email, password_hash, full_name, is_admin) VALUES ('guest', 'guest@jaquart.local', '', 'Guest customer', 0)"
       ).run();
     }
 

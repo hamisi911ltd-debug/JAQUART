@@ -140,7 +140,7 @@ const OrdersPage = () => {
       console.error('Error loading orders:', error);
       
       // Fallback to localStorage
-      const savedOrders = JSON.parse(localStorage.getItem('campusmart_orders') || '[]');
+      const savedOrders = JSON.parse(localStorage.getItem('jaquart_orders') || '[]');
       const userOrders = savedOrders.filter((order: Order) => order.customer.phone === user.phone);
       userOrders.sort((a: Order, b: Order) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
       setOrders(userOrders);

@@ -1,4 +1,4 @@
-// Builds the branded CampusMart order receipt as a PDF, in the browser.
+// Builds the branded Jaquart order receipt as a PDF, in the browser.
 import logoUrl from "@/assets/logo-badge.png";
 import { shortProductTitle } from "@/lib/productTitle";
 
@@ -61,7 +61,7 @@ export async function downloadReceipt(data: ReceiptData): Promise<void> {
   doc.setTextColor(255, 255, 255);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9);
-  doc.text("Wholesale prices, real savings  |  campusmart.co.ke", M + 27, 27);
+  doc.text("Genuine Land Rover spare parts  |  jaquartautoparts.co.ke", M + 27, 27);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(16);
   doc.text("RECEIPT", W - M, 20, { align: "right" });
@@ -163,10 +163,10 @@ export async function downloadReceipt(data: ReceiptData): Promise<void> {
   doc.setTextColor(255, 255, 255);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(10);
-  doc.text("Asante for shopping with CampusMart!", W / 2, 287, { align: "center" });
+  doc.text("Asante for shopping with Jaquart!", W / 2, 287, { align: "center" });
   doc.setFont("helvetica", "normal");
   doc.setFontSize(8);
-  doc.text("Track your order anytime at campusmart.co.ke/orders  |  We deliver within Nairobi CBD and Mombasa CBD", W / 2, 292, { align: "center" });
+  doc.text("Track your order anytime at jaquartautoparts.co.ke/orders  |  We deliver within Nairobi CBD and Mombasa CBD", W / 2, 292, { align: "center" });
 
-  doc.save(`CampusMart-Receipt-${data.orderNumber}.pdf`);
+  doc.save(`Jaquart-Receipt-${data.orderNumber}.pdf`);
 }

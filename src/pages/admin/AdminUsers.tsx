@@ -76,7 +76,7 @@ const AdminUsers = () => {
   // (see functions/api/auth/register.ts) so the users.email NOT NULL UNIQUE
   // constraint is satisfied without a live-database migration - don't
   // surface or search against that placeholder here.
-  const isRealEmail = (email: string) => !email.endsWith('@phone.campusmart.local');
+  const isRealEmail = (email: string) => !email.endsWith('@phone.jaquart.local');
 
   const filteredUsers = users.filter(user => {
     const matchesSearch = user.full_name.toLowerCase().includes(searchQuery.toLowerCase()) ||

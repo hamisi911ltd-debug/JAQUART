@@ -1,23 +1,38 @@
 import type { Product } from "@/components/ProductCard";
 
-// Category illustrations: free-license stock photos from pexels.com (no
-// attribution required for commercial use), shown as a fallback wherever a
-// category has no real product photo yet — see getCategoryImages() below,
-// which prefers an actual in-stock item's photo over these when one exists.
-import catPhones from "@/assets/cat-phones.jpg";
-import catElec from "@/assets/cat-electronics.jpg";
-import catComputing from "@/assets/cat-computing.jpg";
-import catAppliances from "@/assets/cat-appliances.jpg";
-import catFashion from "@/assets/cat-fashion.jpg";
-import catHome from "@/assets/cat-home.jpg";
-import catBeauty from "@/assets/cat-beauty.jpg";
-import catBaby from "@/assets/cat-baby.jpg";
-import catGaming from "@/assets/cat-gaming.jpg";
-import catWatches from "@/assets/cat-watches.jpg";
+// Category illustrations: brand-coloured icon tiles (navy + red, matching the
+// Jaquart logo) drawn as SVGs — see getCategoryImages() below, which prefers
+// an actual in-stock item's photo over these when one exists.
+import catEngine from "@/assets/categories/engine.svg";
+import catSuspension from "@/assets/categories/suspension.svg";
+import catBrakes from "@/assets/categories/brakes.svg";
+import catFilters from "@/assets/categories/filters.svg";
+import catElectrical from "@/assets/categories/electrical.svg";
+import catCooling from "@/assets/categories/cooling.svg";
+import catTransmission from "@/assets/categories/transmission.svg";
+import catBody from "@/assets/categories/body.svg";
+import catInterior from "@/assets/categories/interior.svg";
+import catWheels from "@/assets/categories/wheels.svg";
 import { shortProductTitle } from "@/lib/productTitle";
 
-export type ProductWithCategory = Product & { 
-  category: string; 
+// Every Land Rover model line we stock parts for. Used for the "Shop by
+// model" fitment filter — a product's fitment field lists which of these it
+// fits (or "All models").
+export const landRoverModels = [
+  "Defender",
+  "Discovery",
+  "Discovery Sport",
+  "Range Rover",
+  "Range Rover Sport",
+  "Range Rover Evoque",
+  "Range Rover Velar",
+  "Freelander",
+] as const;
+
+export type ProductWithCategory = Product & {
+  category: string;
+  /** Land Rover model(s) this part fits, e.g. "Defender, Discovery" or "All models". */
+  fitment?: string;
   description?: string;
   images?: string[];
   seller?: {
@@ -37,22 +52,20 @@ export type ProductWithCategory = Product & {
   totalReviews?: number;
 };
 
-// Matches the top-level categories shared by Jumia Kenya and Kilimall Kenya
-// (Phones, Electronics/TVs, Computing, Appliances, Fashion, Home & Kitchen,
-// Health & Beauty, Baby/Kids, Gaming, Watches & Jewellery) rather than the
-// earlier campus-marketplace-specific set (Food, Property, Books,
-// Stationery). Automotive was dropped per request.
+// Jaquart is a single-brand Land Rover spares shop, so every category below
+// is a part category (not a general-retail department) and every product in
+// the catalogue fits one or more Land Rover model.
 export const categories = [
-  { slug: "phones", name: "Phones & Accessories", img: catPhones },
-  { slug: "electronics", name: "Electronics", img: catElec },
-  { slug: "computing", name: "Computing", img: catComputing },
-  { slug: "appliances", name: "Appliances", img: catAppliances },
-  { slug: "fashion", name: "Fashion", img: catFashion },
-  { slug: "home", name: "Home & Kitchen", img: catHome },
-  { slug: "beauty", name: "Health & Beauty", img: catBeauty },
-  { slug: "baby", name: "Baby & Kids", img: catBaby },
-  { slug: "gaming", name: "Gaming", img: catGaming },
-  { slug: "watches", name: "Watches & Jewellery", img: catWatches },
+  { slug: "engine", name: "Engine Parts", img: catEngine },
+  { slug: "suspension", name: "Suspension & Steering", img: catSuspension },
+  { slug: "brakes", name: "Brakes", img: catBrakes },
+  { slug: "filters", name: "Filters & Fluids", img: catFilters },
+  { slug: "electrical", name: "Electrical & Lighting", img: catElectrical },
+  { slug: "cooling", name: "Cooling System", img: catCooling },
+  { slug: "transmission", name: "Transmission & Drivetrain", img: catTransmission },
+  { slug: "body", name: "Body & Exterior", img: catBody },
+  { slug: "interior", name: "Interior & Trim", img: catInterior },
+  { slug: "wheels", name: "Wheels, Tyres & Accessories", img: catWheels },
 ];
 
 // Function to transform database product to frontend format
@@ -84,6 +97,7 @@ export const transformDatabaseProduct = (dbProduct: any): ProductWithCategory =>
     rating: parseFloat(dbProduct.rating) || 0,
     sold: dbProduct.reviews_count || 0,
     category: dbProduct.category,
+    fitment: dbProduct.fitment || undefined,
     description: dbProduct.description,
     images,
     totalReviews: dbProduct.reviews_count || 0,
@@ -93,6 +107,8 @@ export const transformDatabaseProduct = (dbProduct: any): ProductWithCategory =>
 
 export interface GetProductsParams {
   category?: string;
+  /** Land Rover model to filter by, e.g. "Defender" — matches parts fitted to that model or marked "All models". */
+  fitment?: string;
   sort?: "newest" | "trending" | "price_low" | "price_high" | "rating" | "mixed";
   search?: string;
   limit?: number;
@@ -109,6 +125,7 @@ export const getProducts = async (params: GetProductsParams = {}): Promise<Produ
   try {
     const query = new URLSearchParams();
     if (params.category) query.set("category", params.category);
+    if (params.fitment) query.set("fitment", params.fitment);
     if (params.sort) query.set("sort", params.sort);
     if (params.search) query.set("search", params.search);
     query.set("limit", String(params.limit ?? 50));

@@ -89,7 +89,7 @@ const ProductPage = () => {
   useSEO({
     title: p ? p.title : "",
     description: p
-      ? (p.description ? p.description.slice(0, 155) : `Buy ${p.title} at wholesale prices on CampusMart Kenya for KES ${p.price?.toLocaleString()}. Fast delivery and secure M-Pesa payments.`)
+      ? (p.description ? p.description.slice(0, 155) : `Buy ${p.title} on Jaquart Auto Parts Limited for KES ${p.price?.toLocaleString()}. Fast delivery and secure M-Pesa payments.`)
       : undefined,
     path: `/product/${id}`,
     image: absoluteImage,
@@ -360,7 +360,7 @@ const ProductPage = () => {
 
           <div className="flex items-center gap-1.5">
             <span className="inline-flex items-center gap-1 rounded-full bg-accent/10 px-2.5 py-1 text-[11px] font-bold text-accent">
-              <Boxes className="h-3 w-3" /> Wholesale Price
+              <Boxes className="h-3 w-3" /> Quality Checked
             </span>
           </div>
 

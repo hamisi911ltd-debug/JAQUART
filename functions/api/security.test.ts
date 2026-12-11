@@ -29,7 +29,7 @@ function makeDb() {
   return { raw: db, prepare: (sql: string) => stmt(sql), batch: async (s: any[]) => { for (const x of s) x._run(); return []; } } as any;
 }
 
-const ORIGIN = "https://admin.campusmart.co.ke";
+const ORIGIN = "https://admin.jaquartautoparts.co.ke";
 const req = (path: string, method: string, opts: { body?: unknown; cookie?: string; headers?: Record<string, string> } = {}) =>
   new Request(ORIGIN + path, {
     method,
@@ -152,7 +152,7 @@ describe("owner session", () => {
     // sign-in expires the old cookie in the browser
     const res = await login({ env, request: req("/api/admin/login", "POST", { body: { password: env.ADMIN_PASSWORD } }) });
     const all = (res.headers as any).getSetCookie ? (res.headers as any).getSetCookie() : [res.headers.get("Set-Cookie")];
-    expect(all.some((c: string) => /Domain=\.campusmart\.co\.ke/.test(c) && /Max-Age=0/.test(c))).toBe(true);
+    expect(all.some((c: string) => /Domain=\.jaquart\.co\.ke/.test(c) && /Max-Age=0/.test(c))).toBe(true);
   });
 
   it("rejects expired sessions and requests coming from another website", async () => {

@@ -4,7 +4,7 @@
 // a "sale ends soon" urgency cue (self-resets every 2 hours, per browser)
 // rather than a real fixed sale window.
 const TWO_HOURS = 2 * 60 * 60 * 1000;
-const STORAGE_KEY = "campusmart_timer_reset";
+const STORAGE_KEY = "jaquart_timer_reset";
 
 export const getNextResetTime = (): number => {
   const now = Date.now();

@@ -7,7 +7,7 @@ interface Env {
   DB: D1Database;
 }
 
-const SITE_URL = "https://campusmart.co.ke";
+const SITE_URL = "https://jaquartautoparts.co.ke";
 const money = (n: number) => `KES ${Math.round(Number(n) || 0).toLocaleString("en-KE")}`;
 export const orderNumberFor = (orderId: string) => "CM" + orderId.slice(-8);
 

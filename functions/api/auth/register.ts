@@ -12,7 +12,7 @@ interface Env {
 }
 
 function syntheticEmail(phoneE164: string): string {
-  return `${phoneE164.replace(/\D/g, "")}@phone.campusmart.local`;
+  return `${phoneE164.replace(/\D/g, "")}@phone.jaquart.local`;
 }
 
 export const onRequestPost: PagesFunction<Env> = async (context) => {

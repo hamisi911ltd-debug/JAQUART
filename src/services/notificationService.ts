@@ -158,7 +158,7 @@ export class NotificationService {
     
     this.notify({
       type: 'welcome',
-      title: `Welcome to CampusMart, ${userName}!`,
+      title: `Welcome to Jaquart, ${userName}!`,
       message: `Start with ${product.name} - shop local, live better!`,
       productImage: product.image,
       productName: product.name,

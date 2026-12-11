@@ -1,10 +1,10 @@
 import { useEffect } from "react";
 
-const SITE_URL = "https://campusmart.co.ke";
-const SITE_NAME = "CampusMart Kenya";
+const SITE_URL = "https://jaquartautoparts.co.ke";
+const SITE_NAME = "Jaquart Auto Parts Limited";
 const DEFAULT_DESCRIPTION =
-  "CampusMart Kenya - Wholesale Prices, Real Savings. Shop phones, electronics, fashion, appliances, home & kitchen and more at wholesale prices, with fast delivery and secure M-Pesa payments across Kenya.";
-const DEFAULT_IMAGE = `${SITE_URL}/logo.png`;
+  "Jaquart Auto Parts Limited — Kenya's online store for genuine and quality aftermarket Land Rover spare parts. Engine, suspension, brakes, filters, electrical and body parts for Defender, Discovery, Range Rover and Freelander, with fast delivery and secure M-Pesa payments.";
+const DEFAULT_IMAGE = `${SITE_URL}/jaquart-logo.png`;
 
 interface SEOOptions {
   /** Page-specific title, e.g. "Electronics". The site name is appended automatically. */
@@ -72,7 +72,7 @@ function setStructuredData(objects: Record<string, unknown>[] | undefined) {
  */
 export function useSEO({ title, description = DEFAULT_DESCRIPTION, path, image = DEFAULT_IMAGE, structuredData, noindex = false }: SEOOptions) {
   useEffect(() => {
-    const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} - Wholesale Prices, Real Savings`;
+    const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} - Genuine Land Rover Spare Parts`;
     const url = `${SITE_URL}${path ?? window.location.pathname}`;
 
     document.title = fullTitle;

@@ -113,7 +113,7 @@ const AdminBulkImport = () => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "campusmart-bulk-import-template.csv";
+    a.download = "jaquart-bulk-import-template.csv";
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

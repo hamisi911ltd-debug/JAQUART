@@ -28,6 +28,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
 
     const url = new URL(context.request.url);
     const category = url.searchParams.get("category");
+    const fitment = url.searchParams.get("fitment");
     const sellerId = url.searchParams.get("seller_id");
     const search = url.searchParams.get("search");
     const sort = url.searchParams.get("sort") || "newest";
@@ -40,6 +41,12 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
     if (category) {
       query += " AND category = ?";
       params.push(category);
+    }
+    if (fitment) {
+      // A part either lists the model by name in its fitment field, or
+      // fits every model ("All models").
+      query += " AND (fitment LIKE ? OR fitment = 'All models')";
+      params.push(`%${fitment}%`);
     }
     if (sellerId) {
       query += " AND seller_id = ?";

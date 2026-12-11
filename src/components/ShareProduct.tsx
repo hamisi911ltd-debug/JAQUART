@@ -25,13 +25,13 @@ const WhatsAppIcon = ({ className = "h-4 w-4" }: { className?: string }) => (
 );
 
 // ---------------------------------------------------------------------------
-// The share picture: just the product photo, with a faded CampusMart logo as a
+// The share picture: just the product photo, with a faded Jaquart logo as a
 // watermark in the centre. No badges and no name/price strip - the details go
 // in the message under the picture.
 const CARD_W = 1080;
 const CARD_H = 1350;
 const SANS = `"Segoe UI", "Helvetica Neue", Arial, sans-serif`;
-const GREEN = "#7CB342";
+const RED = "#E31E24";
 
 function loadImage(url: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
@@ -81,7 +81,7 @@ async function buildShareCard(image: string | undefined): Promise<Blob | null> {
     ctx.drawImage(photo, (CARD_W - w) / 2, (CARD_H - h) / 2, w, h);
   }
 
-  // faded CampusMart watermark, centred
+  // faded Jaquart watermark, centred
   const R = 150;
   const cx = CARD_W / 2;
   const cy = CARD_H / 2 - 40;
@@ -100,16 +100,16 @@ async function buildShareCard(image: string | undefined): Promise<Blob | null> {
   ctx.textBaseline = "alphabetic";
   ctx.textAlign = "left";
   ctx.font = `800 84px ${SANS}`;
-  const w1 = ctx.measureText("CAMPUS").width;
-  const w2 = ctx.measureText("MART").width;
+  const w1 = ctx.measureText("JAQU").width;
+  const w2 = ctx.measureText("ART").width;
   const x = cx - (w1 + w2) / 2;
   const y = cy + R + 100;
   ctx.shadowColor = "rgba(0,0,0,0.35)";
   ctx.shadowBlur = 8;
   ctx.fillStyle = "#ffffff";
-  ctx.fillText("CAMPUS", x, y);
-  ctx.fillStyle = GREEN;
-  ctx.fillText("MART", x + w1, y);
+  ctx.fillText("JAQU", x, y);
+  ctx.fillStyle = RED;
+  ctx.fillText("ART", x + w1, y);
   ctx.restore();
 
   return new Promise((resolve) => canvas.toBlob((b) => resolve(b), "image/jpeg", 0.92));

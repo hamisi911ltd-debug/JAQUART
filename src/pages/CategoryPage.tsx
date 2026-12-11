@@ -52,7 +52,7 @@ const CategoryPage = () => {
   useSEO({
     title: cat?.name ?? "Category",
     description: cat
-      ? `Shop ${cat.name} at wholesale prices on CampusMart Kenya — quality products, fast delivery and secure M-Pesa payments across Kenya.`
+      ? `Shop genuine and quality aftermarket ${cat.name} for your Land Rover on Jaquart Auto Parts Limited — fast delivery and secure M-Pesa payments.`
       : undefined,
     path: `/category/${slug}`,
     structuredData: cat ? [
@@ -60,9 +60,9 @@ const CategoryPage = () => {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: "https://campusmart.co.ke/" },
-          { "@type": "ListItem", position: 2, name: "All Categories", item: "https://campusmart.co.ke/categories" },
-          { "@type": "ListItem", position: 3, name: cat.name, item: `https://campusmart.co.ke/category/${slug}` },
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://jaquartautoparts.co.ke/" },
+          { "@type": "ListItem", position: 2, name: "All Categories", item: "https://jaquartautoparts.co.ke/categories" },
+          { "@type": "ListItem", position: 3, name: cat.name, item: `https://jaquartautoparts.co.ke/category/${slug}` },
         ],
       },
       // Lists the real products actually shown on this page (this page of

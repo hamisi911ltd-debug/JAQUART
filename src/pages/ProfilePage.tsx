@@ -21,9 +21,9 @@ const ProfilePage = () => {
 
   useEffect(() => {
     // Check if user just logged in
-    const justLoggedIn = sessionStorage.getItem('campusmart_just_logged_in');
+    const justLoggedIn = sessionStorage.getItem('jaquart_just_logged_in');
     if (justLoggedIn && user) {
-      sessionStorage.removeItem('campusmart_just_logged_in');
+      sessionStorage.removeItem('jaquart_just_logged_in');
       // Show login celebration
       const timer = setTimeout(() => {
         setShowLoginCelebration(true);
@@ -75,7 +75,7 @@ const ProfilePage = () => {
 
   const handleContactSupport = () => {
     const adminPhone = "254143531813";
-    const message = `Hello CampusMart Support,\n\nI need help with:\n\n[Please describe your issue or feedback here]\n\n---\nUser: ${user?.name || 'Guest'}\nPhone: ${user?.phone || 'N/A'}`;
+    const message = `Hello Jaquart Support,\n\nI need help with:\n\n[Please describe your issue or feedback here]\n\n---\nUser: ${user?.name || 'Guest'}\nPhone: ${user?.phone || 'N/A'}`;
     
     // Detect if mobile device
     const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);

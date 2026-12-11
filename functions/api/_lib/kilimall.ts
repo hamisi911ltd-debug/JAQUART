@@ -247,7 +247,7 @@ function buildDescription(detail: any): string {
   }
 
   // Seller copy sometimes names other marketplaces ("order at Jumia Kenya").
-  const text = parts.join("\n\n").replace(/\b(Jumia|Kilimall)( Kenya)?\b/gi, "CampusMart").trim();
+  const text = parts.join("\n\n").replace(/\b(Jumia|Kilimall)( Kenya)?\b/gi, "Jaquart").trim();
   return text.length > 4000 ? text.slice(0, 3997).trimEnd() + "..." : text;
 }
 

@@ -120,7 +120,7 @@ const AdminProducts = () => {
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'campusmart-product-links.csv';
+    a.download = 'jaquart-product-links.csv';
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 5000);
     toast.success(`Exported ${rows.length} products (${rows.filter((r) => r[5]).length} with a Kilimall link)`);

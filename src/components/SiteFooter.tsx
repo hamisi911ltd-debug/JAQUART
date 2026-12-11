@@ -18,10 +18,11 @@ export const SiteFooter = () => (
   <footer className="mx-auto mt-10 max-w-7xl border-t border-border px-4 pb-6 pt-6 text-sm text-muted-foreground">
     <div className="grid gap-6 md:grid-cols-3">
       <div>
-        <p className="text-base font-extrabold text-foreground">CampusMart Kenya</p>
+        <p className="text-base font-extrabold text-foreground">Jaquart Auto Parts Limited</p>
         <p className="mt-2 leading-relaxed">
-          An online store for everyday products at fair prices - phones and electronics, home and kitchen, fashion,
-          beauty, gaming and more. We deliver within Nairobi CBD and Mombasa CBD and you pay securely with M-Pesa.
+          Genuine and quality aftermarket spare parts for every Land Rover model — Defender, Discovery, Discovery
+          Sport, Range Rover, Range Rover Sport, Range Rover Evoque, Range Rover Velar and Freelander. We deliver
+          within Nairobi CBD and Mombasa CBD and you pay securely with M-Pesa.
         </p>
       </div>
       <nav aria-label="Footer">
@@ -41,6 +42,6 @@ export const SiteFooter = () => (
         </ul>
       </div>
     </div>
-    <p className="mt-6 text-xs">&copy; {new Date().getFullYear()} CampusMart Kenya. All rights reserved.</p>
+    <p className="mt-6 text-xs">&copy; {new Date().getFullYear()} Jaquart Auto Parts Limited. All rights reserved.</p>
   </footer>
 );

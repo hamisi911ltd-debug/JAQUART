@@ -6,7 +6,7 @@ import NotFound from "@/pages/NotFound";
 export const GuidesIndexPage = () => (
   <PageShell title="Shopping guides">
     <div className="mx-auto max-w-3xl space-y-3">
-      <p className="text-sm text-muted-foreground">Practical advice from the CampusMart team to help you buy well and stay safe online.</p>
+      <p className="text-sm text-muted-foreground">Practical advice from the Jaquart team to help you buy well and stay safe online.</p>
       {guides.map((g) => (
         <Link key={g.slug} to={`/guides/${g.slug}`} className="block rounded-2xl bg-card p-5 shadow-card transition hover:shadow-elevated">
           <h2 className="text-base font-extrabold">{g.title}</h2>

@@ -122,7 +122,7 @@ function readCookies(request: Request, name: string): string[] {
 }
 
 /** Expires the old site-wide cookie the previous login system left in browsers. */
-export const LEGACY_COOKIE_CLEAR = `${"admin_session"}=; Path=/; Domain=.campusmart.co.ke; Secure; SameSite=None; Max-Age=0`;
+export const LEGACY_COOKIE_CLEAR = `${"admin_session"}=; Path=/; Domain=.jaquartautoparts.co.ke; Secure; SameSite=None; Max-Age=0`;
 
 /** Cookie value is a 64-char hex token; anything else (e.g. the old "true") is rejected outright. */
 const validToken = (t: string | null | undefined): t is string => !!t && /^[0-9a-f]{64}$/.test(t);

@@ -1,4 +1,4 @@
-// Where CampusMart delivers. Delivery is within the Nairobi CBD and the Mombasa CBD only.
+// Where Jaquart delivers. Delivery is within the Nairobi CBD and the Mombasa CBD only.
 // Checkout offers just these, and the server rejects any other county
 // (functions/api/checkout.ts keeps its own copy of this list - keep them in sync).
 export const DELIVERY_COUNTIES = ["Nairobi", "Mombasa"] as const;

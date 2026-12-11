@@ -20,12 +20,12 @@ const AdminLogin = () => {
   useEffect(() => {
     const hostname = window.location.hostname;
     // Only redirect from main production domain, not from development or mobile environments
-    const isMainProductionDomain = hostname === "campusmart.co.ke" || hostname === "www.campusmart.co.ke" ||
+    const isMainProductionDomain = hostname === "jaquartautoparts.co.ke" || hostname === "www.jaquartautoparts.co.ke" ||
       hostname === "urbanstore.co.ke" || hostname === "www.urbanstore.co.ke"; // legacy domain from the brief Urban Store rebrand, remove once fully reverted
 
     if (isMainProductionDomain) {
       setIsRedirecting(true);
-      window.location.href = `https://admin.campusmart.co.ke/admin/login`;
+      window.location.href = `https://admin.jaquartautoparts.co.ke/admin/login`;
     }
   }, []);
 
@@ -160,7 +160,7 @@ const AdminLogin = () => {
                   if (error) setError("");
                 }}
                 type="email"
-                placeholder="you@campusmart.co.ke"
+                placeholder="you@jaquartautoparts.co.ke"
                 className="w-full rounded-2xl border-2 border-gray-300 bg-white px-6 py-4 text-lg transition-all hover:border-red-400 focus:border-red-500 focus:ring-4 focus:ring-red-500/20 outline-none"
               />
             </div>
@@ -225,7 +225,7 @@ const AdminLogin = () => {
             {/* Security Info */}
             <div className="flex items-center justify-center gap-2 pt-6 border-t border-gray-200">
               <Shield className="h-4 w-4 text-gray-500" />
-              <p className="text-xs text-gray-500 font-medium">Secure Admin Portal • CampusMart Kenya</p>
+              <p className="text-xs text-gray-500 font-medium">Secure Admin Portal • Jaquart Auto Parts Limited</p>
             </div>
           </div>
         </form>
@@ -236,7 +236,7 @@ const AdminLogin = () => {
             onClick={() => navigate("/")}
             className="text-sm text-white/80 hover:text-white transition-colors font-medium"
           >
-            ← Back to CampusMart
+            ← Back to Jaquart
           </button>
         </div>
       </div>

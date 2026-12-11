@@ -17,12 +17,14 @@ const WhatsAppLink = () => (
 );
 
 export const AboutPage = () => (
-  <PageShell title="About CampusMart Kenya">
+  <PageShell title="About Jaquart Auto Parts Limited">
     <Article updated={false}>
       <p>
-        <strong>CampusMart Kenya</strong> is an online store built for Kenyan shoppers who want good products at fair prices,
-        without the hassle of shopping around. From phones, earbuds and laptop accessories to kitchen appliances, fashion,
-        beauty and gaming gear, we bring a wide, regularly refreshed range together in one easy-to-use shop.
+        <strong>Jaquart Auto Parts Limited</strong> is an online store built for Land Rover owners in Kenya who want the right
+        part, fast, without the hassle of hunting through general spares shops. We stock genuine and quality aftermarket
+        parts for every Land Rover model — Defender, Discovery, Discovery Sport, Range Rover, Range Rover Sport, Range Rover
+        Evoque, Range Rover Velar and Freelander — across engine, suspension, brakes, filters, electrical, cooling,
+        transmission, body, interior and wheels.
       </p>
       <section>
         <h2>How it works</h2>
@@ -98,7 +100,7 @@ export const ShippingReturnsPage = () => (
       </section>
       <section>
         <h2>Paying</h2>
-        <p>Pay with M-Pesa. When you place an order, a payment prompt is sent to the phone number you entered. You can also pay with your CampusMart wallet balance if it covers the order.</p>
+        <p>Pay with M-Pesa. When you place an order, a payment prompt is sent to the phone number you entered. You can also pay with your Jaquart wallet balance if it covers the order.</p>
       </section>
       <section>
         <h2>Checking your order</h2>
@@ -121,7 +123,7 @@ export const PrivacyPage = () => (
   <PageShell title="Privacy policy">
     <Article>
       <p>
-        This policy explains what information <strong>CampusMart Kenya</strong> (campusmart.co.ke) collects, why, and the
+        This policy explains what information <strong>Jaquart Auto Parts Limited</strong> (jaquartautoparts.co.ke) collects, why, and the
         choices you have. We keep what we collect to what we need to run the shop and deliver your orders.
       </p>
       <section>
@@ -180,7 +182,7 @@ export const PrivacyPage = () => (
       </section>
       <section>
         <h2>Children</h2>
-        <p>CampusMart is not directed at children under 18, and we do not knowingly collect their information.</p>
+        <p>Jaquart is not directed at children under 18, and we do not knowingly collect their information.</p>
       </section>
       <section>
         <h2>Changes</h2>
@@ -193,7 +195,7 @@ export const PrivacyPage = () => (
 export const TermsPage = () => (
   <PageShell title="Terms of service">
     <Article>
-      <p>By using campusmart.co.ke you agree to these terms. Please read them with our <Link to="/privacy" className="font-semibold text-accent underline">Privacy policy</Link> and <Link to="/shipping-returns" className="font-semibold text-accent underline">Delivery &amp; returns</Link> page.</p>
+      <p>By using jaquartautoparts.co.ke you agree to these terms. Please read them with our <Link to="/privacy" className="font-semibold text-accent underline">Privacy policy</Link> and <Link to="/shipping-returns" className="font-semibold text-accent underline">Delivery &amp; returns</Link> page.</p>
       <section>
         <h2>Using the shop</h2>
         <ul>
@@ -223,7 +225,7 @@ export const TermsPage = () => (
       </section>
       <section>
         <h2>Reviews</h2>
-        <p>Reviews you post must be your honest experience. By posting a review or photo you allow CampusMart to display it on the product page. We may remove reviews that break these rules.</p>
+        <p>Reviews you post must be your honest experience. By posting a review or photo you allow Jaquart to display it on the product page. We may remove reviews that break these rules.</p>
       </section>
       <section>
         <h2>Our responsibility</h2>

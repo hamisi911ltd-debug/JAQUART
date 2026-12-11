@@ -46,7 +46,7 @@ export async function buildReceiptMessage(env: Env, order: OrderRow, mpesaReceip
   const delivery = Number(order.delivery_fee) || Math.max(total - subtotal, 0);
   const number = "CM" + order.id.slice(-8);
   return [
-    "*CampusMart Kenya - Payment Receipt*",
+    "*Jaquart Auto Parts Limited - Payment Receipt*",
     "",
     `Order: *${number}*`,
     `Status: *PAID* ${mpesaReceipt ? "(M-Pesa " + mpesaReceipt + ")" : ""}`.trim(),
@@ -57,8 +57,8 @@ export async function buildReceiptMessage(env: Env, order: OrderRow, mpesaReceip
     `*Total paid: KES ${total.toLocaleString("en-KE")}*`,
     "",
     "Your order is confirmed and being prepared for delivery.",
-    "Track it anytime: campusmart.co.ke/orders",
-    "Asante for shopping with CampusMart!",
+    "Track it anytime: jaquartautoparts.co.ke/orders",
+    "Asante for shopping with Jaquart!",
   ].join("\n");
 }
 

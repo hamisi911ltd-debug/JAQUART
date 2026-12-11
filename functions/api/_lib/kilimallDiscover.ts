@@ -32,7 +32,7 @@ export async function findImportedListingIds(
   return imported;
 }
 
-// Search keywords per CampusCart category. Discover picks one at random per
+// Search keywords per Jaquart category. Discover picks one at random per
 // category, so every run surfaces a different spread of products.
 export const DISCOVER_KEYWORDS: Record<string, string[]> = {
   phones: ["smartphone", "android phone", "phone case", "earphones", "power bank", "phone charger", "bluetooth earbuds", "screen protector", "phone stand", "phone holder", "usb cable", "type c cable", "fast charger", "wireless charger", "selfie stick", "ring light", "phone tripod", "car phone holder", "airpods", "bluetooth headset", "memory card", "phone cover", "tecno phone", "infinix phone", "samsung phone", "redmi phone", "itel phone", "oppo phone", "phone camera lens", "gimbal stabilizer"],

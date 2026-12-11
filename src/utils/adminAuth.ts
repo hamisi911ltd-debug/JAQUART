@@ -18,7 +18,7 @@ export type PermissionArea = "products" | "orders" | "users" | "coupons";
 // It must go: browsers send it alongside the real session cookie.
 export const clearLegacyAdminCookie = () => {
   try {
-    document.cookie = 'admin_session=; Path=/; Domain=.campusmart.co.ke; Max-Age=0; Secure; SameSite=None';
+    document.cookie = 'admin_session=; Path=/; Domain=.jaquartautoparts.co.ke; Max-Age=0; Secure; SameSite=None';
     document.cookie = 'admin_session=; Path=/; Max-Age=0';
   } catch { /* ignore */ }
 };
@@ -27,7 +27,7 @@ export const setAdminSession = () => {
   clearLegacyAdminCookie();
   // Set session storage
   sessionStorage.setItem('isAdmin', 'true');
-  sessionStorage.setItem('adminEmail', 'campusmart.care@gmail.com');
+  sessionStorage.setItem('adminEmail', 'info@jaquartautoparts.co.ke');
 
   // (No cookie is written here any more. The real session cookie is set by the
   // server at login: HttpOnly, so no script - ours or anyone's - can read or forge it.)

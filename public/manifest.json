@@ -1,14 +1,14 @@
 {
-  "name": "CampusMart Kenya",
-  "short_name": "CampusMart",
-  "description": "CampusMart Kenya - Wholesale Prices, Real Savings. Shop online across Kenya",
-  "version": "3.4.0",
-  "version_name": "Revert to CampusMart",
-  "start_url": "/?v=3.4-campusmart",
+  "name": "Jaquart Auto Parts Limited",
+  "short_name": "Jaquart",
+  "description": "Jaquart Auto Parts Limited - Genuine Land Rover Spare Parts. Shop online across Kenya",
+  "version": "4.0.0",
+  "version_name": "Jaquart Land Rover parts rebrand",
+  "start_url": "/?v=4.0-jaquart-landrover",
   "display": "standalone",
   "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
   "background_color": "#ffffff",
-  "theme_color": "#7CB342",
+  "theme_color": "#E31E24",
   "orientation": "portrait-primary",
   "scope": "/",
   "prefer_related_applications": false,
@@ -85,12 +85,12 @@
       "form_factor": "wide"
     }
   ],
-  "categories": ["shopping", "education", "lifestyle"],
+  "categories": ["shopping", "autos", "business"],
   "shortcuts": [
     {
-      "name": "Browse Products",
+      "name": "Browse Parts",
       "short_name": "Browse",
-      "description": "Browse all products",
+      "description": "Browse all Land Rover parts",
       "url": "/search",
       "icons": [{ "src": "/icon-96x96.png", "sizes": "96x96" }]
     },

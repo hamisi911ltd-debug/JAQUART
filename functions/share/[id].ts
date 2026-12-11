@@ -25,8 +25,8 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
   const id = String(context.params.id || "");
   const productUrl = `${origin}/product/${encodeURIComponent(id)}`;
 
-  let title = "CampusMart Kenya";
-  let description = "Wholesale prices, real savings. Shop online with M-Pesa.";
+  let title = "Jaquart Auto Parts Limited";
+  let description = "Genuine Land Rover spare parts. Shop online with M-Pesa.";
   let image = `${origin}/placeholder.svg`;
 
   try {
@@ -53,7 +53,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="${escapeHtml(description)}">
 <meta property="og:type" content="product">
-<meta property="og:site_name" content="CampusMart Kenya">
+<meta property="og:site_name" content="Jaquart Auto Parts Limited">
 <meta property="og:title" content="${escapeHtml(title)}">
 <meta property="og:description" content="${escapeHtml(description)}">
 <meta property="og:image" content="${escapeHtml(image)}">

@@ -78,7 +78,7 @@ export async function onRequestPost(context: { env: Env; request: Request }) {
         model: env.DESCRIPTION_MODEL || DEFAULT_MODEL,
         max_tokens: 500,
         system:
-          "You write product descriptions for CampusMart Kenya, an online shop for Kenyan shoppers. Write 2 short paragraphs " +
+          "You write product descriptions for Jaquart Auto Parts Limited, an online shop for Kenyan shoppers. Write 2 short paragraphs " +
           "(90-150 words total) in clear, natural English: what the product is, who it suits and how it is used day to day in Kenya, " +
           "and what to check before buying. Use ONLY facts given to you; never invent specifications, materials, warranty, brand claims, " +
           "certifications or numbers. Do not copy the supplier text - write in your own words. No markdown, no lists, no headings, " +

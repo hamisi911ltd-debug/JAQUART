@@ -8,7 +8,7 @@ import { OrderPayment } from "@/components/OrderPayment";
 import { downloadReceipt, type ReceiptData } from "@/lib/receipt";
 import { DELIVERY_AREAS, DELIVERY_COUNTIES, DELIVERY_FEE, DELIVERY_NOTICE, isValidKenyanPhone } from "@/data/deliveryAreas";
 
-const DETAILS_KEY = "campusmart_delivery_details";
+const DETAILS_KEY = "jaquart_delivery_details";
 const fieldClass = "w-full rounded-lg border border-border bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary/40";
 
 interface Order {
@@ -151,7 +151,7 @@ const CheckoutPage = () => {
           {receipt?.paid && (
             <a
               href={`https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(
-                `Hello CampusMart, I have paid for order #${receipt.orderNumber} (KES ${(receipt.items.reduce((t, i) => t + i.price * i.qty, 0) + receipt.deliveryFee).toLocaleString("en-KE")}). Please confirm my order.`
+                `Hello Jaquart, I have paid for order #${receipt.orderNumber} (KES ${(receipt.items.reduce((t, i) => t + i.price * i.qty, 0) + receipt.deliveryFee).toLocaleString("en-KE")}). Please confirm my order.`
               )}`}
               target="_blank"
               rel="noopener noreferrer"
@@ -403,7 +403,7 @@ const CheckoutPage = () => {
                     <Wallet className="h-4 w-4" />
                   </div>
                   <div className="flex-1">
-                    <div className="text-sm font-bold">CampusMart Wallet</div>
+                    <div className="text-sm font-bold">Jaquart Wallet</div>
                     <div className="text-xs text-muted-foreground">
                       Balance: KES {walletBalance.toLocaleString()}
                       {!walletCovers && <span className="text-destructive"> · Too low for this order</span>}

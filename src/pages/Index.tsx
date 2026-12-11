@@ -14,7 +14,7 @@ import { notificationService } from "@/services/notificationService";
 import { useShop } from "@/store/shop";
 import { useSEO, SITE_URL } from "@/hooks/useSEO";
 import { Pagination } from "@/components/Pagination";
-import { categories, getProductsPage, getProductsSync, transformDatabaseProduct, DEFAULT_PAGE_SIZE, type ProductWithCategory } from "@/data/products";
+import { categories, landRoverModels, getProductsPage, getProductsSync, transformDatabaseProduct, DEFAULT_PAGE_SIZE, type ProductWithCategory } from "@/data/products";
 import { sizedImage, cdnImgProps } from "@/lib/imageUrl";
 
 declare global {
@@ -150,9 +150,9 @@ const Index = () => {
         return () => clearTimeout(timer);
       }
     } else {
-      const justLoggedIn = sessionStorage.getItem('campusmart_just_logged_in');
+      const justLoggedIn = sessionStorage.getItem('jaquart_just_logged_in');
       if (justLoggedIn) {
-        sessionStorage.removeItem('campusmart_just_logged_in');
+        sessionStorage.removeItem('jaquart_just_logged_in');
         const timer = setTimeout(() => {
           setShowLoginCelebration(true);
           const firstName = user.name?.split(' ')[0] || 'friend';
@@ -198,7 +198,7 @@ const Index = () => {
       <SignInModal
         isOpen={showSignInModal}
         onClose={() => setShowSignInModal(false)}
-        message="Welcome to CampusMart! Sign in to shop at wholesale prices."
+        message="Welcome to Jaquart! Sign in to shop genuine Land Rover spare parts."
       />
       <CelebrationModal
         isOpen={showLoginCelebration}
@@ -216,7 +216,7 @@ const Index = () => {
         {/* Real <h1> for the homepage — visually hidden (the header logo/tagline
             already carries this visually) but every page should have exactly
             one, and the homepage previously had none at all. */}
-        <h1 className="sr-only">CampusMart Kenya — Wholesale Prices, Real Savings, Shop Online</h1>
+        <h1 className="sr-only">Jaquart Auto Parts Limited — Genuine Land Rover Spare Parts, Shop Online</h1>
 
         {/* Category circles — right below the search bar */}
         <section className="py-3">
@@ -258,6 +258,26 @@ const Index = () => {
                 </div>
                 <span className="text-center text-[11px] font-medium text-foreground leading-tight">See all</span>
               </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* Shop by model — the fitment filter every Land Rover spares buyer
+            actually needs, which neither general-retail competitors nor the
+            dealer sites it's benchmarked against offer. */}
+        <section className="py-1 pb-3">
+          <h2 className="mb-2.5 text-sm font-extrabold text-foreground">Shop by Model</h2>
+          <div className="-mx-4 overflow-x-auto scrollbar-hide px-4">
+            <div className="flex gap-2">
+              {landRoverModels.map((m) => (
+                <Link
+                  key={m}
+                  to={`/search?fitment=${encodeURIComponent(m)}`}
+                  className="shrink-0 whitespace-nowrap rounded-full border border-border bg-card px-4 py-2 text-xs font-bold text-foreground shadow-card transition hover:border-accent hover:text-accent"
+                >
+                  {m}
+                </Link>
+              ))}
             </div>
           </div>
         </section>

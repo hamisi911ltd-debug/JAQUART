@@ -82,7 +82,7 @@ const AuthPage = () => {
       );
 
       // Set flag to trigger notifications
-      sessionStorage.setItem('campusmart_just_logged_in', 'true');
+      sessionStorage.setItem('jaquart_just_logged_in', 'true');
 
       toast.success(`Account ${mode === 'signup' ? 'created' : 'signed in'} successfully!`);
       navigate("/profile");
@@ -104,7 +104,7 @@ const AuthPage = () => {
               <Logo />
             </div>
             <h1 className="text-xl font-extrabold text-foreground">
-              {mode === "signin" ? "Welcome back" : "Join CampusMart"}
+              {mode === "signin" ? "Welcome back" : "Join Jaquart"}
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">
               {mode === "signin"
@@ -275,7 +275,7 @@ const AuthPage = () => {
                   className="text-sm text-muted-foreground hover:text-accent transition-colors"
                 >
                   {mode === "signin"
-                    ? <span>New to CampusMart? <span className="text-green-600 font-semibold">Create account</span></span>
+                    ? <span>New to Jaquart? <span className="text-green-600 font-semibold">Create account</span></span>
                     : "Already have an account? Sign in"
                   }
                 </button>
