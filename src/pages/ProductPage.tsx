@@ -232,10 +232,10 @@ const ProductPage = () => {
       <PageShell title="">
         <div className="grid gap-4 md:gap-6 md:grid-cols-2 max-w-full min-w-0">
           {/* Image Carousel */}
-          <div className="min-w-0">
-            <div className="relative overflow-hidden rounded-2xl bg-card shadow-card min-w-0">
+          <div className="min-w-0 md:flex md:h-full md:flex-col">
+            <div className="relative overflow-hidden rounded-2xl bg-card shadow-card min-w-0 md:flex-1">
               <div
-                className={"aspect-square w-full relative " + (allImages.length > 1 ? 'cursor-pointer' : '')}
+                className={"aspect-square md:aspect-auto md:h-full w-full relative " + (allImages.length > 1 ? 'cursor-pointer' : '')}
                 onClick={allImages.length > 1 ? nextImage : undefined}
                 onTouchStart={handleTouchStart}
                 onTouchEnd={handleTouchEnd}
