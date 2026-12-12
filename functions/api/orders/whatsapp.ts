@@ -36,7 +36,7 @@ export async function onRequestGet({ env, request }: any) {
     if (item.description) message += `   ${item.description.substring(0, 60)}\n`;
     message += `   Price: KES ${item.price_at_purchase.toLocaleString()} × ${item.quantity} = KES ${(item.price_at_purchase * item.quantity).toLocaleString()}\n`;
     message += `   Category: ${item.category || "N/A"}\n`;
-    if (item.location) message += `   Campus: ${item.location}\n`;
+    if (item.location) message += `   Location: ${item.location}\n`;
     if (seller?.full_name) message += `   Seller: ${seller.full_name}\n`;
     if (seller?.phone_number) message += `   Seller Phone: ${seller.phone_number}\n`;
     if (seller?.email) message += `   Seller Email: ${seller.email}\n`;

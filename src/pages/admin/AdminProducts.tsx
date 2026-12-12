@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Search, Filter, CheckCircle, XCircle, Eye, Trash2, Pencil, Plus, Upload, Images, Download, Copy, CheckSquare, Square } from "lucide-react";
 import AdminLayout from "@/components/admin/AdminLayout";
-import { ProductSourcePanel } from "@/components/admin/ProductSourcePanel";
 import { ShareProduct } from "@/components/ShareProduct";
 import { categories as storeCategories } from "@/data/products";
 import { toast } from "sonner";
@@ -530,13 +529,6 @@ const AdminProducts = () => {
               </button>
             )}
             <Link
-              to="/admin/products/import-kilimall"
-              className="flex items-center gap-1.5 md:gap-2 px-3 md:px-5 py-2 md:py-2.5 rounded-lg md:rounded-xl bg-secondary text-foreground text-xs md:text-sm font-bold hover:bg-secondary/80 transition"
-            >
-              <Download className="h-4 w-4" />
-              <span className="hidden sm:inline">Import from Kilimall</span>
-            </Link>
-            <Link
               to="/admin/products/import-photos"
               className="flex items-center gap-1.5 md:gap-2 px-3 md:px-5 py-2 md:py-2.5 rounded-lg md:rounded-xl bg-secondary text-foreground text-xs md:text-sm font-bold hover:bg-secondary/80 transition"
             >
@@ -726,11 +718,6 @@ const AdminProducts = () => {
                   </div>
                   <span className="text-xs text-muted-foreground bg-secondary px-2 py-1 rounded">{product.category}</span>
                 </div>
-                <ProductSourcePanel
-                  product={product}
-                  onPriceApplied={(productId, newPrice) =>
-                    setProducts((prev) => prev.map((x) => (x.id === productId ? { ...x, price: newPrice } : x)))}
-                />
                 <div className="flex items-center justify-between text-xs text-muted-foreground mb-3 md:mb-4">
                   <span>{new Date(product.created_at).toLocaleDateString()}</span>
                   <span className="flex items-center gap-1">

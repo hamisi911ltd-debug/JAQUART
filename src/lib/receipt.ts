@@ -15,7 +15,8 @@ export interface ReceiptData {
 }
 
 const NAVY: [number, number, number] = [14, 33, 78];
-const GREEN: [number, number, number] = [124, 179, 66];
+const RED: [number, number, number] = [227, 30, 36];
+const LANDROVER_GREEN: [number, number, number] = [18, 78, 50];
 const GREY: [number, number, number] = [110, 116, 130];
 
 async function logoDataUrl(): Promise<string | null> {
@@ -47,17 +48,17 @@ export async function downloadReceipt(data: ReceiptData): Promise<void> {
   // header band
   doc.setFillColor(...NAVY);
   doc.rect(0, 0, W, 38, "F");
-  doc.setFillColor(...GREEN);
+  doc.setFillColor(...LANDROVER_GREEN);
   doc.rect(0, 38, W, 1.6, "F");
   const logo = await logoDataUrl();
   if (logo) doc.addImage(logo, "PNG", M, 8, 22, 22);
   doc.setTextColor(255, 255, 255);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(22);
-  doc.text("CAMPUS", M + 27, 20);
-  const campusW = doc.getTextWidth("CAMPUS");
-  doc.setTextColor(...GREEN);
-  doc.text("MART", M + 27 + campusW, 20);
+  doc.text("JAQU", M + 27, 20);
+  const jaquW = doc.getTextWidth("JAQU");
+  doc.setTextColor(...RED);
+  doc.text("ART", M + 27 + jaquW, 20);
   doc.setTextColor(255, 255, 255);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9);
@@ -83,7 +84,7 @@ export async function downloadReceipt(data: ReceiptData): Promise<void> {
   doc.setFont("helvetica", "bold");
   doc.setFontSize(10);
   const stampW = doc.getTextWidth(label) + 10;
-  doc.setDrawColor(...(data.paid ? GREEN : ([200, 120, 0] as [number, number, number])));
+  doc.setDrawColor(...(data.paid ? LANDROVER_GREEN : ([200, 120, 0] as [number, number, number])));
   doc.setTextColor(...(data.paid ? ([60, 120, 20] as [number, number, number]) : ([200, 120, 0] as [number, number, number])));
   doc.setLineWidth(0.6);
   doc.roundedRect(W - M - stampW, y - 6, stampW, 10, 2, 2);
@@ -151,7 +152,7 @@ export async function downloadReceipt(data: ReceiptData): Promise<void> {
   };
   totalRow("Subtotal", money(subtotal));
   totalRow("Delivery", money(data.deliveryFee));
-  doc.setDrawColor(...GREEN);
+  doc.setDrawColor(...LANDROVER_GREEN);
   doc.setLineWidth(0.5);
   doc.line(W - M - 60, y - 3, W - M, y - 3);
   y += 2;

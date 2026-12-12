@@ -1,9 +1,12 @@
 import { Link } from "react-router-dom";
+import { MessageCircle, ShieldCheck, Truck, Wallet } from "lucide-react";
+import { landRoverModels, categories } from "@/data/products";
+import { Logo } from "@/components/Logo";
 
 export const CONTACT_PHONE_DISPLAY = "0143 531 813";
 export const CONTACT_WHATSAPP = "254143531813";
 
-const links = [
+const helpLinks = [
   { to: "/about", label: "About us" },
   { to: "/guides", label: "Shopping guides" },
   { to: "/contact", label: "Contact us" },
@@ -13,35 +16,76 @@ const links = [
   { to: "/cookies", label: "Cookie policy" },
 ];
 
-/** Site-wide footer: who we are, how to reach us, and the policy pages. */
+/** Site-wide footer: a dark, full-bleed band built around the Land Rover
+ *  model range and part categories, rather than a generic link grid. */
 export const SiteFooter = () => (
-  <footer className="mx-auto mt-10 max-w-7xl border-t border-border px-4 pb-6 pt-6 text-sm text-muted-foreground">
-    <div className="grid gap-6 md:grid-cols-3">
-      <div>
-        <p className="text-base font-extrabold text-foreground">Jaquart Auto Parts Limited</p>
-        <p className="mt-2 leading-relaxed">
-          Genuine and quality aftermarket spare parts for every Land Rover model — Defender, Discovery, Discovery
-          Sport, Range Rover, Range Rover Sport, Range Rover Evoque, Range Rover Velar and Freelander. We deliver
-          within Nairobi CBD and Mombasa CBD and you pay securely with M-Pesa.
-        </p>
+  <footer className="mt-12 bg-primary text-primary-foreground">
+    <div className="mx-auto max-w-7xl px-4 pb-6 pt-10">
+      <div className="flex flex-col gap-8 border-b border-white/10 pb-8 md:flex-row md:items-start md:justify-between">
+        <div className="max-w-sm">
+          <div className="rounded-xl bg-white/95 px-3 py-2 w-fit">
+            <Logo />
+          </div>
+          <p className="mt-4 text-sm leading-relaxed text-primary-foreground/70">
+            Genuine and quality aftermarket spare parts for the full Land Rover range. We stock parts by model and
+            part number, deliver within Nairobi CBD and Mombasa CBD, and take secure M-Pesa payment on every order.
+          </p>
+          <a
+            href={`https://wa.me/${CONTACT_WHATSAPP}`}
+            className="mt-4 inline-flex items-center gap-2 rounded-full bg-landrover-green px-4 py-2 text-sm font-bold text-landrover-green-foreground shadow-md hover:brightness-110"
+          >
+            <MessageCircle className="h-4 w-4" /> Chat on WhatsApp
+          </a>
+        </div>
+
+        <div className="grid flex-1 grid-cols-2 gap-6 sm:grid-cols-3">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-accent">Shop by model</p>
+            <ul className="mt-3 space-y-1.5 text-sm text-primary-foreground/80">
+              {landRoverModels.slice(0, 6).map((m) => (
+                <li key={m}>
+                  <Link to={`/search?fitment=${encodeURIComponent(m)}`} className="hover:text-white hover:underline">
+                    {m}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-accent">Part categories</p>
+            <ul className="mt-3 space-y-1.5 text-sm text-primary-foreground/80">
+              {categories.slice(0, 6).map((c) => (
+                <li key={c.slug}>
+                  <Link to={`/category/${c.slug}`} className="hover:text-white hover:underline">
+                    {c.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="col-span-2 sm:col-span-1">
+            <p className="text-xs font-bold uppercase tracking-wider text-accent">Help &amp; information</p>
+            <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm text-primary-foreground/80 sm:grid-cols-1">
+              {helpLinks.map((l) => (
+                <li key={l.to}>
+                  <Link to={l.to} className="hover:text-white hover:underline">{l.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
-      <nav aria-label="Footer">
-        <p className="font-bold text-foreground">Help &amp; information</p>
-        <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5">
-          {links.map((l) => (
-            <li key={l.to}><Link to={l.to} className="hover:text-foreground hover:underline">{l.label}</Link></li>
-          ))}
-        </ul>
-      </nav>
-      <div>
-        <p className="font-bold text-foreground">Contact</p>
-        <ul className="mt-2 space-y-1.5">
-          <li>WhatsApp / phone: <a href={`https://wa.me/${CONTACT_WHATSAPP}`} className="font-semibold text-foreground hover:underline">{CONTACT_PHONE_DISPLAY}</a></li>
-          <li>Delivery: Nairobi CBD and Mombasa CBD</li>
-          <li>Payments: M-Pesa</li>
-        </ul>
+
+      <div className="flex flex-col gap-4 pt-6 text-xs text-primary-foreground/60 sm:flex-row sm:items-center sm:justify-between">
+        <p>&copy; {new Date().getFullYear()} Jaquart Auto Parts Limited. All rights reserved.</p>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <span className="flex items-center gap-1.5"><ShieldCheck className="h-3.5 w-3.5 text-landrover-green" /> Quality checked parts</span>
+          <span className="flex items-center gap-1.5"><Truck className="h-3.5 w-3.5 text-landrover-green" /> Nairobi &amp; Mombasa delivery</span>
+          <span className="flex items-center gap-1.5"><Wallet className="h-3.5 w-3.5 text-landrover-green" /> Secure M-Pesa payment</span>
+        </div>
       </div>
     </div>
-    <p className="mt-6 text-xs">&copy; {new Date().getFullYear()} Jaquart Auto Parts Limited. All rights reserved.</p>
   </footer>
 );
