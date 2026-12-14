@@ -74,23 +74,41 @@ export const LazyImage = ({
   }, [key]);
 
   useEffect(() => {
-    const el = imgRef.current;
-    if (!el || !el.complete) return;
-    if (el.naturalWidth > 0) setLoaded(true);
-    else if (el.getAttribute("src")) handleErrorRef.current();
-  });
-
-  useEffect(() => {
     if (failed) onAllFailed?.();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [failed]);
-
-  if (failed || candidates.length === 0) return null;
 
   const current = candidates[Math.min(index, candidates.length - 1)];
   const baseSrc = sizedImage(current, width);
   // ?r=<n> only busts the browser's failed-response cache on a retry.
   const src = attempt > 0 ? `${baseSrc}${baseSrc.includes("?") ? "&" : "?"}r=${attempt}` : baseSrc;
+
+  // Tracks this exact <img src> to "loaded". Checking img.complete
+  // synchronously handles an image the browser already had cached (the
+  // 'load' event can otherwise fire before this effect attaches its
+  // listener, which left cards stuck behind the shimmer forever once
+  // images started being served from a long-lived browser cache); native
+  // addEventListener (not the onLoad/onError JSX props) catches every
+  // other case regardless of whether this component re-renders again.
+  useEffect(() => {
+    const el = imgRef.current;
+    if (!el || !inView) return;
+    if (el.complete) {
+      if (el.naturalWidth > 0) setLoaded(true);
+      else handleErrorRef.current();
+      return;
+    }
+    const onLoad = () => setLoaded(true);
+    const onError = () => handleErrorRef.current();
+    el.addEventListener("load", onLoad);
+    el.addEventListener("error", onError);
+    return () => {
+      el.removeEventListener("load", onLoad);
+      el.removeEventListener("error", onError);
+    };
+  }, [inView, src]);
+
+  if (failed || candidates.length === 0) return null;
 
   const handleError = () => {
     if (attempt < RETRY_DELAYS_MS.length) {
@@ -129,8 +147,6 @@ export const LazyImage = ({
           fetchPriority={priority ? "high" : "auto"}
           decoding="async"
           referrerPolicy="no-referrer"
-          onLoad={() => setLoaded(true)}
-          onError={handleError}
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${loaded ? "opacity-100" : "opacity-0"}`}
         />
       )}
