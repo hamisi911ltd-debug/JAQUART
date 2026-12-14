@@ -18,7 +18,7 @@
         // only the home page uses these
         if (location.pathname === "/") {
           window.__early = {
-            mixed: early("/api/products?sort=mixed&limit=100"),
+            mixed: early("/api/products?sort=mixed&limit=200"),
             trending: early("/api/products?sort=trending&limit=200")
           };
         }
@@ -260,6 +260,66 @@
       ]
     }
     </script>
+    <!-- Boot splash: shown the instant the page paints (pure CSS, no JS needed),
+         so a refresh never flashes raw crawler text while React loads. React's
+         first render replaces #root's children, which removes this along with
+         the sr-only crawler header below it - no cleanup code needed. -->
+    <style>
+      #splash {
+        position: fixed; inset: 0; z-index: 9999;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 1.25rem;
+        background: #fff;
+        font-family: system-ui, -apple-system, sans-serif;
+      }
+      .splash-type {
+        display: inline-block;
+        overflow: hidden;
+        white-space: nowrap;
+        border-right: 3px solid #E31E24;
+        width: 0;
+      }
+      .splash-logo {
+        font-size: clamp(2rem, 8vw, 3.25rem);
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        color: #E31E24;
+        animation: splash-type-logo 1s steps(7, end) 0.2s forwards,
+                   splash-caret 0.7s step-end 0.2s 4;
+      }
+      .splash-sub {
+        font-size: clamp(1rem, 4vw, 1.5rem);
+        font-weight: 700;
+        color: #1a1a1a;
+        animation: splash-type-sub 0.9s steps(10, end) 1.4s forwards,
+                   splash-caret 0.7s step-end 1.4s 4;
+      }
+      @keyframes splash-type-logo { from { width: 0; } to { width: 7ch; } }
+      @keyframes splash-type-sub { from { width: 0; } to { width: 10ch; } }
+      @keyframes splash-caret { 50% { border-color: transparent; } }
+      .splash-cars { display: flex; gap: 0.75rem; margin-top: 0.25rem; }
+      .splash-car {
+        width: 92px; height: 60px; object-fit: cover; border-radius: 12px;
+        box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+        opacity: 0; transform: translateY(-140px);
+        animation: splash-drop 0.8s cubic-bezier(.34,1.56,.64,1) forwards;
+      }
+      .splash-car:nth-child(1) { animation-delay: 1.5s; }
+      .splash-car:nth-child(2) { animation-delay: 1.7s; }
+      .splash-car:nth-child(3) { animation-delay: 1.9s; }
+      @keyframes splash-drop {
+        0% { transform: translateY(-140px); opacity: 0; }
+        60% { transform: translateY(12px); opacity: 1; }
+        80% { transform: translateY(-6px); }
+        100% { transform: translateY(0); opacity: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .splash-logo, .splash-sub { animation: none; width: 7ch; border-right: none; }
+        .splash-sub { width: 10ch; }
+        .splash-car { animation: none; opacity: 1; transform: none; }
+      }
+    </style>
+
     <!-- Google AdSense -->
     <meta name="google-adsense-account" content="ca-pub-8682968576319448">
     <!-- The AdSense script (about 260 KB with what it pulls in) is loaded only after the shop has
@@ -280,8 +340,20 @@
 
   <body>
     <div id="root">
-      <!-- Plain-HTML content for crawlers and slow connections; replaced as soon as the app loads. -->
-      <header style="font-family:system-ui,sans-serif;padding:16px;max-width:960px;margin:0 auto">
+      <div id="splash" aria-hidden="true">
+        <span class="splash-type splash-logo">JAQUART</span>
+        <span class="splash-type splash-sub">Land Rover</span>
+        <div class="splash-cars">
+          <img class="splash-car" src="/images/vehicles/defender.jpg" alt="" />
+          <img class="splash-car" src="/images/vehicles/range-rover.jpg" alt="" />
+          <img class="splash-car" src="/images/vehicles/discovery.jpg" alt="" />
+        </div>
+      </div>
+      <!-- Plain-HTML content for crawlers and slow connections; replaced as soon as the app loads.
+           Visually hidden (not display:none) so it's never seen as a flash of text on refresh -
+           the splash above covers the screen in the meantime - while staying in the DOM for
+           crawlers and accessibility tools. -->
+      <header style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;font-family:system-ui,sans-serif">
         <h1>Jaquart Auto Parts Limited - genuine Land Rover &amp; Jaguar spare parts, Nairobi CBD and Mombasa CBD</h1>
         <p>Genuine and quality aftermarket spare parts for every Land Rover model (Defender, Discovery, Discovery Sport, Range Rover, Range Rover Sport, Range Rover Evoque, Range Rover Velar, Freelander) and Jaguar model (XE, XF, XJ, F-PACE, F-TYPE). Pay with M-Pesa and get delivery within Nairobi CBD and Mombasa CBD.</p>
         <nav aria-label="Shop categories">

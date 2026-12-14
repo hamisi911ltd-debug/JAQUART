@@ -27,6 +27,7 @@ dist-ssr
 .env
 .env.local
 .env.production
+.dev.vars
 
 # Build files
 build/
@@ -39,3 +40,4 @@ products/
 products */
 wrangler.toml
 .wrangler
+.wrangler-local

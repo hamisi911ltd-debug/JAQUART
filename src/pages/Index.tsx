@@ -1,13 +1,13 @@
 import { ThumbsUp } from "lucide-react";
 import { Link } from "react-router-dom";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import { TopBar } from "@/components/TopBar";
 import { BottomNav } from "@/components/BottomNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ProductCard } from "@/components/ProductCard";
 import { useSEO, SITE_URL } from "@/hooks/useSEO";
 import { Pagination } from "@/components/Pagination";
-import { categories, vehicleModels, getProductsPage, getProductsSync, getCategoryImages, transformDatabaseProduct, DEFAULT_PAGE_SIZE, type ProductWithCategory } from "@/data/products";
+import { categories, vehicleModels, getProductsPage, getProductsSync, getCategoryImages, transformDatabaseProduct, type ProductWithCategory } from "@/data/products";
 
 // e.g. "Range Rover Sport" -> "range-rover-sport", "F-PACE" -> "f-pace"
 const modelSlug = (m: string) => m.toLowerCase().replace(/\s+/g, "-");
@@ -24,7 +24,7 @@ const Index = () => {
 
   useEffect(() => { getCategoryImages().then(setCatImages).catch(() => {}); }, []);
 
-  // ONE category-mixed request feeds the first page of "More to love". The
+  // ONE category-grouped request feeds the first page of "More to love". The
   // URL is also <link rel="preload">ed in index.html so it starts
   // downloading before this code has even loaded - keep them identical.
   const [homeMixed, setHomeMixed] = useState<ProductWithCategory[]>([]);
@@ -36,7 +36,7 @@ const Index = () => {
       if (window.__early) window.__early.mixed = undefined;
       let data = early ? await early : null;
       if (!data) {
-        const res = await fetch('/api/products?sort=mixed&limit=100');
+        const res = await fetch('/api/products?sort=grouped&limit=200');
         data = res.ok ? await res.json() : null;
       }
       if (data) setHomeMixed(Array.isArray(data) ? data.map(transformDatabaseProduct) : []);
@@ -47,15 +47,17 @@ const Index = () => {
 
   useEffect(() => { loadHome(); }, [loadHome]);
 
-  // "More to love" feed — one page at a time (see Pagination below). Page 1
-  // comes straight from the shared request above; later pages are fetched when
-  // asked for. Refreshed on focus/visibility so a page left open in a
-  // background tab still reflects newly added products.
+  // "More to love" feed — the whole catalogue is featured on page 1 (every
+  // product the single shared request above returned, not just a first
+  // slice), so the homepage never looks sparse. Pagination only kicks in
+  // once the catalogue outgrows that one request's limit. Refreshed on
+  // focus/visibility so a page left open in a background tab still reflects
+  // newly added products.
   useEffect(() => {
     if (productsPage !== 1) return;
     if (homeMixed.length === 0) return;
-    setProducts(homeMixed.slice(0, DEFAULT_PAGE_SIZE));
-    setProductsHasMore(homeMixed.length > DEFAULT_PAGE_SIZE);
+    setProducts(homeMixed);
+    setProductsHasMore(false);
   }, [productsPage, homeMixed]);
 
   useEffect(() => {
@@ -64,7 +66,7 @@ const Index = () => {
         await loadHome();
         return;
       }
-      const result = await getProductsPage({ sort: "mixed" }, productsPage);
+      const result = await getProductsPage({ sort: "grouped" }, productsPage);
       setProducts(result.items);
       setProductsHasMore(result.hasMore);
     };
@@ -80,6 +82,20 @@ const Index = () => {
       document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
   }, [productsPage, loadHome]);
+
+  // Group this page's products by category, in the same order as the
+  // category rail above, so "More to love" reads as one row per system
+  // (engine, interior, ...) instead of unrelated parts side by side.
+  const productRows = useMemo(() => {
+    const byCategory = new Map<string, ProductWithCategory[]>();
+    for (const p of products) {
+      const list = byCategory.get(p.category);
+      if (list) list.push(p); else byCategory.set(p.category, [p]);
+    }
+    return categories
+      .map((c) => ({ slug: c.slug, name: c.name, items: byCategory.get(c.slug) || [] }))
+      .filter((row) => row.items.length > 0);
+  }, [products]);
 
   useSEO({
     title: "",
@@ -129,14 +145,14 @@ const Index = () => {
         <section className="py-1 pb-3">
           <h2 className="mb-3 text-base font-extrabold text-foreground">Shop by Model</h2>
           <div className="-mx-4 overflow-x-auto scrollbar-hide px-4">
-            <div className="flex gap-4">
+            <div className="flex gap-3">
               {vehicleModels.map((m) => (
                 <Link
                   key={m}
                   to={`/vehicle/${modelSlug(m)}`}
-                  className="group shrink-0 w-[220px] overflow-hidden rounded-2xl border border-border bg-card shadow-card transition hover:border-accent sm:w-[250px]"
+                  className="group shrink-0 w-[140px] overflow-hidden rounded-2xl border border-border bg-card shadow-card transition hover:border-accent"
                 >
-                  <div className="h-[140px] w-full overflow-hidden bg-white sm:h-[160px]">
+                  <div className="h-[95px] w-full overflow-hidden bg-white">
                     <img
                       src={`/images/vehicles/${modelSlug(m)}.jpg`}
                       alt={m}
@@ -145,7 +161,7 @@ const Index = () => {
                       onError={(e) => { e.currentTarget.style.display = "none"; }}
                     />
                   </div>
-                  <div className="px-3 py-2.5 text-center text-base font-bold text-foreground group-hover:text-accent">
+                  <div className="px-1.5 py-1 text-center text-xs font-bold leading-tight text-foreground group-hover:text-accent">
                     {m}
                   </div>
                 </Link>
@@ -160,14 +176,14 @@ const Index = () => {
         <section className="py-1 pb-3">
           <h2 className="mb-3 text-base font-extrabold text-foreground">Shop by Category</h2>
           <div className="-mx-4 overflow-x-auto scrollbar-hide px-4">
-            <div className="flex gap-4">
+            <div className="flex gap-3">
               {categories.map((c) => (
                 <Link
                   key={c.slug}
                   to={`/category/${c.slug}`}
-                  className="group shrink-0 w-[180px] overflow-hidden rounded-2xl border border-border bg-card shadow-card transition hover:border-accent"
+                  className="group shrink-0 w-[140px] overflow-hidden rounded-2xl border border-border bg-card shadow-card transition hover:border-accent"
                 >
-                  <div className="h-[120px] w-full overflow-hidden bg-muted">
+                  <div className="h-[95px] w-full overflow-hidden bg-muted">
                     <img
                       src={catImages[c.slug] || c.img}
                       alt={c.name}
@@ -175,7 +191,7 @@ const Index = () => {
                       className="h-full w-full object-cover transition group-hover:scale-105"
                     />
                   </div>
-                  <div className="px-3 py-1.5 text-center text-sm font-bold leading-tight text-foreground group-hover:text-accent">
+                  <div className="px-1.5 py-1 text-center text-xs font-bold leading-tight text-foreground group-hover:text-accent">
                     {c.name}
                   </div>
                 </Link>
@@ -196,9 +212,20 @@ const Index = () => {
             <p className="py-10 text-center text-sm text-muted-foreground">Loading products…</p>
           ) : (
             <>
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 md:gap-4 lg:grid-cols-5 xl:grid-cols-6">
-                {products.map((p, i) => (
-                  <ProductCard key={p.id} p={p} priority={i < 6} />
+              <div className="space-y-5">
+                {productRows.map((row) => (
+                  <div key={row.slug}>
+                    <h3 className="mb-2 px-0.5 text-sm font-bold text-foreground">{row.name}</h3>
+                    <div className="-mx-4 overflow-x-auto scrollbar-hide px-4">
+                      <div className="flex gap-3">
+                        {row.items.map((p, i) => (
+                          <div key={p.id} className="w-[160px] shrink-0 sm:w-[190px]">
+                            <ProductCard p={p} priority={i < 3} />
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
                 ))}
               </div>
               <Pagination page={productsPage} hasMore={productsHasMore} onChange={setProductsPage} />
