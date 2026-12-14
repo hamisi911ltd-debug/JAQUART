@@ -147,3 +147,45 @@ same as noted above for betalogic.co.ke/polishventure.com) and
 screenshotting it, then cropped/resized to 1000×1000 to match the existing
 product-photo convention. All four read back and visually confirmed clean
 before being wired into `scripts/gen-seed-products.py`.
+
+## 2026-12-14 — betalogic.co.ke pass 2 (replace Hengst item, expand Filters & Fluids)
+
+The previously-listed `E202H01D34` "Oil Filter Kit, Hengst" was removed:
+its product photo carried a faint but visible "©HENGST" reseller/brand
+watermark overlaid across the cartridge, which fails the no-reseller-
+watermark policy even though the part itself may be genuine-fit. Replaced
+with 7 new genuine filter items plus 1 wiper item, all sourced from
+betalogic.co.ke and visually vetted (each image opened directly, zoomed,
+and checked for overlay watermarks — none found; only the part's own
+cast/printed manufacturer markings, e.g. "RANGE ROVER" cast into the
+LR041978 fuel filter canister and "DELPHI" printed alongside it):
+
+- `LR031439` — Oil Filter. "LAND ROVER GENUINE PART LR031439" cast into the
+  canister. Fits Discovery 3, Range Rover Sport (L320), Range Rover (L322).
+- `LR011279` — Oil Filter (cartridge element). Fits Defender (L663),
+  Discovery 4 (L319), Discovery 5 (L462), Discovery Sport (L551), Range
+  Rover (L322, L405), Range Rover Sport (L320, L494), Range Rover Velar
+  (L560).
+- `LPZ000020` — Oil Filter. Fits Range Rover (L322), M57 D30 3.0 Td6 diesel.
+- `PHE000040` — Air Filter. Fits Range Rover (L322), 3.0L BMW Td6 diesel.
+- `LR041978` — Fuel Filter, "RANGE ROVER" cast into the metal canister,
+  Delphi manufactured. Fits Discovery 4 (L319), Discovery 5 (L462), Range
+  Rover (L405), Range Rover Sport (L494).
+- `LR055993` — AC Pollen Filter, 194x214x29mm. Fits Discovery 5 (L462),
+  Range Rover (L405), Range Rover Sport (L494), Range Rover Velar (L560).
+- `LR023977` — AC Pollen Filter, 100x100x50mm. Fits Discovery 3 (L319),
+  Discovery 4 (L319), Range Rover Sport (L320), Range Rover Classic.
+- `DKC101000` — Front Wiper Blade, 22-inch. Fits Discovery 3 (L319),
+  Discovery 4 (L319), Range Rover Sport (L320). Category: body.
+
+`LR152100`'s (Air Filter) product photo was also replaced — its previous
+photo, while unbranded, was a duplicate stock angle; swapped for a clean
+unbranded orange-rimmed air filter photo (same source listing as
+LR011593's photo on betalogic.co.ke, "MAHLE LX 4397" printed on the
+filter body itself, which is the manufacturer's own print, not a reseller
+watermark). The product's data row (part number, fitment, price) was not
+changed, only the image file.
+
+All titles' em-dash ("—") separators were also replaced with commas
+throughout `gen-seed-products.py` per instruction, e.g. "Front Upper Arm —
+Right" → "Front Upper Arm, Right".
