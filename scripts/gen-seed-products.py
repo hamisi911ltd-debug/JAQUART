@@ -85,7 +85,7 @@ PRODUCTS = [
      "Exhaust Fluid Tank", 8236, 10295, True, "Genuine-spec diesel exhaust fluid (AdBlue) for SCR-equipped diesel engines."),
 
     # --- Cooling (1) ---
-    ("Radiator — Discovery L462", "FIX-M0001459", "cooling", "Land Rover: Discovery (L462)",
+    ("Radiator — Discovery L462", "FIX-M0001459", "cooling", "Land Rover: Discovery 5",
      "Front of Engine Bay", 17250, 20010, False, "Aluminium-core radiator for the L462-generation Discovery."),
 
     # --- Interior & Trim (1) ---

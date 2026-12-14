@@ -96,6 +96,28 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       case "rating":
         query += " ORDER BY is_wear_item DESC, rating DESC, reviews_count DESC";
         break;
+      case "grouped":
+        // Browsing one vehicle's parts: finish one system/category completely
+        // before moving to the next (engine through wheels, the same order as
+        // "Shop by Category"), and within a category keep the same fitting
+        // position next to each other so a left/right or multi-piece set reads
+        // as one group instead of being scattered across the page.
+        query += ` ORDER BY
+          CASE category
+            WHEN 'engine' THEN 1
+            WHEN 'suspension' THEN 2
+            WHEN 'brakes' THEN 3
+            WHEN 'filters' THEN 4
+            WHEN 'electrical' THEN 5
+            WHEN 'cooling' THEN 6
+            WHEN 'transmission' THEN 7
+            WHEN 'body' THEN 8
+            WHEN 'interior' THEN 9
+            WHEN 'wheels' THEN 10
+            ELSE 11
+          END,
+          position, title`;
+        break;
       default:
         query += " ORDER BY is_wear_item DESC, created_at DESC";
     }

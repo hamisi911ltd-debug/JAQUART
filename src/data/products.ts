@@ -20,13 +20,16 @@ import { shortProductTitle } from "@/lib/productTitle";
 // fits (or "All models").
 export const landRoverModels = [
   "Defender",
-  "Discovery",
+  "Discovery 3",
+  "Discovery 4",
+  "Discovery 5",
   "Discovery Sport",
   "Range Rover",
   "Range Rover Sport",
   "Range Rover Evoque",
   "Range Rover Velar",
-  "Freelander",
+  "Freelander 1",
+  "Freelander 2",
 ] as const;
 
 // Jaguar model lines we stock parts for, alongside the Land Rover range
@@ -130,7 +133,7 @@ export interface GetProductsParams {
   category?: string;
   /** Vehicle model to filter by, e.g. "Defender" or "F-PACE" — matches parts fitted to that model or marked "All models". */
   fitment?: string;
-  sort?: "newest" | "trending" | "price_low" | "price_high" | "rating" | "mixed";
+  sort?: "newest" | "trending" | "price_low" | "price_high" | "rating" | "mixed" | "grouped";
   search?: string;
   limit?: number;
   offset?: number;

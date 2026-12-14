@@ -3,13 +3,19 @@ import { PageShell } from "@/components/PageShell";
 import { ProductCard } from "@/components/ProductCard";
 import { Pagination } from "@/components/Pagination";
 import { useState, useEffect } from "react";
-import { getProductsPage, vehicleModels, type ProductWithCategory, type GetProductsParams } from "@/data/products";
+import { getProductsPage, vehicleModels, categories, type ProductWithCategory, type GetProductsParams } from "@/data/products";
+
+const categoryName = (slug: string) => categories.find((c) => c.slug === slug)?.name ?? slug;
 
 const SearchPage = () => {
   const [params, setParams] = useSearchParams();
   const initial = params.get("q") ?? "";
-  const sort = (params.get("sort") ?? undefined) as GetProductsParams["sort"] | undefined;
   const fitment = params.get("fitment") ?? undefined;
+  // Browsing a specific vehicle's parts: default to grouping by system
+  // (engine, suspension, brakes...) instead of "just listed", so the whole
+  // catalogue for that model reads one system at a time. An explicit ?sort=
+  // still overrides it.
+  const sort = (params.get("sort") ?? (fitment ? "grouped" : undefined)) as GetProductsParams["sort"] | undefined;
   const [q, setQ] = useState(initial);
   const [results, setResults] = useState<ProductWithCategory[]>([]);
   const [hasMore, setHasMore] = useState(false);
@@ -85,9 +91,34 @@ const SearchPage = () => {
         <p className="rounded-xl bg-card p-8 text-center text-sm text-muted-foreground shadow-card">No matches. Try a different keyword.</p>
       ) : (
         <>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 md:gap-4 lg:grid-cols-5 xl:grid-cols-6">
-            {results.map((p) => <ProductCard key={p.id} p={p} />)}
-          </div>
+          {sort === "grouped" ? (
+            // One heading + grid per system (engine, suspension, brakes...)
+            // so a vehicle's whole catalogue reads one group at a time
+            // instead of mixed together. Results already arrive ordered by
+            // category from the API, so a simple linear scan groups them.
+            (() => {
+              const groups: { category: string; items: ProductWithCategory[] }[] = [];
+              for (const p of results) {
+                const g = groups[groups.length - 1];
+                if (g && g.category === p.category) g.items.push(p);
+                else groups.push({ category: p.category, items: [p] });
+              }
+              return groups.map((g) => (
+                <div key={g.category} className="mb-5">
+                  <h2 className="mb-2 text-sm font-extrabold uppercase tracking-wide text-accent">
+                    {categoryName(g.category)}
+                  </h2>
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 md:gap-4 lg:grid-cols-5 xl:grid-cols-6">
+                    {g.items.map((p) => <ProductCard key={p.id} p={p} />)}
+                  </div>
+                </div>
+              ));
+            })()
+          ) : (
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 md:gap-4 lg:grid-cols-5 xl:grid-cols-6">
+              {results.map((p) => <ProductCard key={p.id} p={p} />)}
+            </div>
+          )}
           <Pagination page={page} hasMore={hasMore} onChange={setPage} loading={loading} />
         </>
       )}
