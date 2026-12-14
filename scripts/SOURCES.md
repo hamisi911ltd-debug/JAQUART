@@ -189,3 +189,33 @@ changed, only the image file.
 All titles' em-dash ("—") separators were also replaced with commas
 throughout `gen-seed-products.py` per instruction, e.g. "Front Upper Arm —
 Right" → "Front Upper Arm, Right".
+
+## 2026-12-14 — distinct vehicle hero photos for each Discovery/Freelander generation
+
+`public/images/vehicles/discovery-3.jpg`, `discovery-4.jpg`, `discovery-5.jpg`,
+`freelander-1.jpg` and `freelander-2.jpg` previously all duplicated the
+generic `discovery.jpg`/`freelander.jpg` placeholder. These are not product
+part photos, so the fixautopart/betalogic/polishventure-only sourcing policy
+doesn't apply; each was instead sourced from Wikimedia Commons
+(public-domain/CC-licensed media), one distinct, correctly-generation-tagged
+photo per model, confirmed from each generation's own Commons category page:
+
+- Discovery 3: `LandRover-DISCOVERY 3-FrontView.jpg` (Category:Land Rover
+  Discovery 3) — "LAND ROVER" grille badge visible.
+- Discovery 4: `Land Rover Discovery 4 AME.jpg` (Category:Land Rover
+  Discovery 4) — "DISCOVERY" tailgate/grille badge, distinct honeycomb
+  grille from Discovery 3.
+- Discovery 5: `Land Rover Discovery 5.jpg` (Category:Land Rover Discovery 5,
+  i.e. L462) — unibody-era bodywork, slim LED headlights, body-coloured
+  grille, visually distinct from 3/4.
+- Freelander 1: `2000 Land Rover Freelander XEi ... Wedgewood Blue ...
+  Front.jpg` (Category:Land Rover Freelander (1st generation)) — classic
+  3-door soft-top shape.
+- Freelander 2: `Land Rover Freelander 2 HSE TD4 Santorini Black 01.jpg`
+  (Category:Land Rover Freelander (2nd generation)) — larger 5-door body,
+  "LAND ROVER" bonnet lettering, visually distinct from Freelander 1.
+
+Each was fetched via Commons' `Special:FilePath` redirect, screenshotted,
+auto-cropped to remove the browser's letterboxing, and saved without
+further re-cropping (these are landscape hero shots for "Shop by Model"
+cards, not the square product-photo convention used for parts).
