@@ -1,16 +1,17 @@
 import { useParams, Link } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { PageShell } from "@/components/PageShell";
+import { ProductCard } from "@/components/ProductCard";
 import { useSEO, SITE_URL } from "@/hooks/useSEO";
 import { categories, vehicleModels, getProducts, type ProductWithCategory } from "@/data/products";
 
 // e.g. "Range Rover Sport" -> "range-rover-sport", "F-PACE" -> "f-pace"
 const modelSlug = (m: string) => m.toLowerCase().replace(/\s+/g, "-");
 
-// This vehicle's own page: a subcategory picker (Engine, Cooling System,
-// Brakes...) rather than a long scroll of every part at once. Tapping a
-// subcategory goes to /search?fitment=X&category=Y — the existing listing
-// page, just with both filters applied instead of one.
+// This vehicle's own page: every one of its parts, shown straight away,
+// grouped into one horizontally-scrollable row per category (same layout as
+// the homepage's "More To Love" feed) — not a category picker that makes
+// you tap through to a second page before seeing a single part.
 const VehiclePage = () => {
   const { slug = "" } = useParams();
   const model = vehicleModels.find((m) => modelSlug(m) === slug);
@@ -30,13 +31,20 @@ const VehiclePage = () => {
     return () => { cancelled = true; };
   }, [model]);
 
-  // How many of this model's parts fall in each category, in the site's
-  // canonical category order — only categories with at least one match
-  // are shown, so a Jaguar model with just 2 stocked categories doesn't
-  // show 8 empty tiles.
-  const counts: Record<string, number> = {};
-  for (const p of items) counts[p.category] = (counts[p.category] || 0) + 1;
-  const subcats = categories.filter((c) => counts[c.slug] > 0);
+  // Every part, grouped by category in the site's canonical category order
+  // (engine through wheels) — only categories with at least one match get a
+  // row, so a Jaguar model with just 2 stocked categories doesn't show 8
+  // empty ones.
+  const productRows = useMemo(() => {
+    const byCategory = new Map<string, ProductWithCategory[]>();
+    for (const p of items) {
+      const list = byCategory.get(p.category);
+      if (list) list.push(p); else byCategory.set(p.category, [p]);
+    }
+    return categories
+      .map((c) => ({ slug: c.slug, name: c.name, items: byCategory.get(c.slug) || [] }))
+      .filter((row) => row.items.length > 0);
+  }, [items]);
 
   useSEO({
     title: model ? `${model} parts` : "Vehicle",
@@ -107,38 +115,55 @@ const VehiclePage = () => {
         </div>
       </div>
 
-      <h2 className="mb-3 text-base font-extrabold text-foreground">Shop by Category</h2>
+      {/* Category quick-jump — same categories as the rows below, just a
+          fast way to scroll straight to one on a long page. */}
+      {productRows.length > 1 && (
+        <div className="mb-4 -mx-4 overflow-x-auto scrollbar-hide px-4">
+          <div className="flex gap-2">
+            {productRows.map((row) => (
+              <a
+                key={row.slug}
+                href={`#${row.slug}`}
+                className="shrink-0 whitespace-nowrap rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-bold text-foreground transition hover:bg-secondary"
+              >
+                {row.name}
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+
       {loading ? (
         <p className="rounded-xl bg-card p-8 text-center text-sm text-muted-foreground shadow-card">
-          Loading categories…
+          Loading parts…
         </p>
-      ) : subcats.length === 0 ? (
+      ) : productRows.length === 0 ? (
         <p className="rounded-xl bg-card p-8 text-center text-sm text-muted-foreground shadow-card">
           No parts listed for this model yet. Check back soon!
         </p>
       ) : (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-          {subcats.map((c) => (
-            <Link
-              key={c.slug}
-              to={`/search?fitment=${encodeURIComponent(model)}&category=${c.slug}`}
-              className="group overflow-hidden rounded-2xl border border-border bg-card shadow-card transition hover:border-accent"
-            >
-              <div className="h-[100px] w-full overflow-hidden bg-muted sm:h-[120px]">
-                <img
-                  src={c.img}
-                  alt={c.name}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition group-hover:scale-105"
-                />
+        <div className="space-y-5">
+          {productRows.map((row) => (
+            <div key={row.slug} id={row.slug} className="scroll-mt-20">
+              <div className="mb-2 flex items-center justify-between px-0.5">
+                <h2 className="text-sm font-bold text-foreground">{row.name}</h2>
+                <Link
+                  to={`/search?fitment=${encodeURIComponent(model)}&category=${row.slug}`}
+                  className="text-xs font-semibold text-accent hover:underline"
+                >
+                  See all {row.items.length} &rsaquo;
+                </Link>
               </div>
-              <div className="flex items-center justify-between gap-1 px-3 py-2">
-                <span className="text-sm font-bold leading-tight text-foreground group-hover:text-accent">
-                  {c.name}
-                </span>
-                <span className="shrink-0 text-xs font-semibold text-muted-foreground">{counts[c.slug]}</span>
+              <div className="-mx-4 overflow-x-auto scrollbar-hide px-4">
+                <div className="flex gap-3">
+                  {row.items.map((p, i) => (
+                    <div key={p.id} className="w-[160px] shrink-0 sm:w-[190px]">
+                      <ProductCard p={p} priority={i < 3} />
+                    </div>
+                  ))}
+                </div>
               </div>
-            </Link>
+            </div>
           ))}
         </div>
       )}
