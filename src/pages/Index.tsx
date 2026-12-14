@@ -1,17 +1,32 @@
-import { Zap, ChevronRight, ThumbsUp } from "lucide-react";
+import { ChevronRight, ThumbsUp } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { TopBar } from "@/components/TopBar";
 import { BottomNav } from "@/components/BottomNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ProductCard } from "@/components/ProductCard";
-import { FlashCountdown } from "@/components/FlashCountdown";
 import { useSEO, SITE_URL } from "@/hooks/useSEO";
 import { Pagination } from "@/components/Pagination";
-import { categories, vehicleModels, getProductsPage, getProductsSync, getCategoryImages, transformDatabaseProduct, DEFAULT_PAGE_SIZE, type ProductWithCategory } from "@/data/products";
+import { categories, vehicleModels, getProducts, getProductsPage, getProductsSync, transformDatabaseProduct, DEFAULT_PAGE_SIZE, type ProductWithCategory } from "@/data/products";
 
 // e.g. "Range Rover Sport" -> "range-rover-sport", "F-PACE" -> "f-pace"
 const modelSlug = (m: string) => m.toLowerCase().replace(/\s+/g, "-");
+const categoryName = (slug: string) => categories.find((c) => c.slug === slug)?.name ?? slug;
+
+// Groups one model's already category-sorted results (sort=grouped) into
+// {category, items}[] via a linear scan, the same way SearchPage does for
+// /search?fitment=X — here applied per-model, model by model, so the whole
+// homepage reads "pick a vehicle, see all its parts by system" instead of
+// one flat mixed feed.
+const groupByCategory = (items: ProductWithCategory[]) => {
+  const groups: { category: string; items: ProductWithCategory[] }[] = [];
+  for (const p of items) {
+    const g = groups[groups.length - 1];
+    if (g && g.category === p.category) g.items.push(p);
+    else groups.push({ category: p.category, items: [p] });
+  }
+  return groups;
+};
 
 declare global {
   interface Window { __early?: { mixed?: Promise<any>; trending?: Promise<any> } }
@@ -21,14 +36,34 @@ const Index = () => {
   const [products, setProducts] = useState<ProductWithCategory[]>(getProductsSync() || []);
   const [productsHasMore, setProductsHasMore] = useState(false);
   const [productsPage, setProductsPage] = useState(1);
-  const [flashDeals, setFlashDeals] = useState<ProductWithCategory[]>([]);
-  const [catImages, setCatImages] = useState<Record<string, string>>({});
+  // One model's parts at a time: per model in vehicleModels order, fetch its
+  // parts grouped by category (same "grouped" sort SearchPage uses for
+  // /search?fitment=X), then render "pick a vehicle, see all its parts by
+  // system" top to bottom instead of one flat mixed feed. Models with no
+  // matching stock are left out rather than shown as an empty section.
+  const [byModel, setByModel] = useState<Record<string, ProductWithCategory[]>>({});
 
-  useEffect(() => { getCategoryImages().then(setCatImages).catch(() => {}); }, []);
-  // ONE category-mixed request feeds the Hot Deals cards, the first page of
-  // "More to love" and the per-category photos (these used to be three
-  // separate requests). The URL is also <link rel="preload">ed in index.html so
-  // it starts downloading before this code has even loaded - keep them identical.
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const entries = await Promise.all(
+        vehicleModels.map(async (m) => [m, await getProducts({ fitment: m, sort: "grouped", limit: 100 })] as const)
+      );
+      if (!cancelled) setByModel(Object.fromEntries(entries));
+    })();
+    return () => { cancelled = true; };
+  }, []);
+
+  const modelSections = useMemo(
+    () => vehicleModels
+      .map((m) => ({ model: m, groups: groupByCategory(byModel[m] || []) }))
+      .filter((s) => s.groups.length > 0),
+    [byModel]
+  );
+
+  // ONE category-mixed request feeds the first page of "More to love". The
+  // URL is also <link rel="preload">ed in index.html so it starts
+  // downloading before this code has even loaded - keep them identical.
   const [homeMixed, setHomeMixed] = useState<ProductWithCategory[]>([]);
 
   const loadHome = useCallback(async () => {
@@ -48,41 +83,6 @@ const Index = () => {
   }, []);
 
   useEffect(() => { loadHome(); }, [loadHome]);
-
-  // Hot Deals cards — a category-mixed pool; each card flips to a new product.
-
-  // Flash deals = trending products, fetched broadly enough to spread
-  // across several categories so they can be shown as one batch per
-  // category below rather than a single flat row.
-  useEffect(() => {
-    const fetchFlash = async () => {
-      try {
-        const early = window.__early?.trending;
-        if (window.__early) window.__early.trending = undefined;
-        let data = early ? await early : null;
-        if (!data) {
-          const res = await fetch('/api/products?sort=trending&limit=200');
-          data = res.ok ? await res.json() : null;
-        }
-        if (data) setFlashDeals(Array.isArray(data) ? data.map(transformDatabaseProduct) : []);
-      } catch (e) {
-        console.error('Error fetching flash deals:', e);
-      }
-    };
-    fetchFlash();
-  }, []);
-
-  // Flash deals grouped by category, in the site's category order, each
-  // becoming its own independently side-scrollable batch.
-  const flashByCategory = useMemo(() => {
-    const map: Record<string, ProductWithCategory[]> = {};
-    for (const p of flashDeals) {
-      (map[p.category] ||= []).push(p);
-    }
-    return categories
-      .map((c) => ({ category: c, items: (map[c.slug] || []).slice(0, 16) }))
-      .filter((group) => group.items.length > 0);
-  }, [flashDeals]);
 
   // "More to love" feed — one page at a time (see Pagination below). Page 1
   // comes straight from the shared request above; later pages are fetched when
@@ -191,57 +191,25 @@ const Index = () => {
           </div>
         </section>
 
-        {/* Shop by category — same image-card treatment as Shop by Model,
-            using a real in-stock product photo per category when one exists. */}
-        <section className="py-1 pb-3">
-          <h2 className="mb-3 text-base font-extrabold text-foreground">Shop by Category</h2>
-          <div className="-mx-4 overflow-x-auto scrollbar-hide px-4">
-            <div className="flex gap-4">
-              {categories.map((c) => (
-                <Link
-                  key={c.slug}
-                  to={`/category/${c.slug}`}
-                  className="group shrink-0 w-[180px] overflow-hidden rounded-2xl border border-border bg-card shadow-card transition hover:border-accent"
-                >
-                  <div className="h-[120px] w-full overflow-hidden bg-muted">
-                    <img
-                      src={catImages[c.slug] || c.img}
-                      alt={c.name}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="px-3 py-1.5 text-center text-sm font-bold leading-tight text-foreground group-hover:text-accent">
-                    {c.name}
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Flash deals — one horizontally-scrollable batch per category */}
-        {flashByCategory.length > 0 && (
-          <section className="mb-4 rounded-xl bg-card p-3 shadow-card">
+        {/* Shop by model, model by model: one vehicle at a time, all of
+            its parts grouped by system (engine, suspension, brakes...)
+            before moving to the next vehicle — the same "pick a vehicle,
+            see all its parts by system" view /search?fitment=X uses,
+            repeated down the page per model instead of a flat mixed feed. */}
+        {modelSections.map(({ model, groups }) => (
+          <section key={model} className="mb-6 rounded-xl bg-card p-3 shadow-card">
             <div className="mb-3 flex items-center justify-between gap-2">
-              <div className="flex min-w-0 items-center gap-2">
-                <div className="flex shrink-0 items-center gap-1 rounded-md bg-destructive px-2 py-1">
-                  <Zap className="h-3.5 w-3.5 fill-destructive-foreground text-destructive-foreground" />
-                  <span className="whitespace-nowrap text-xs font-extrabold text-destructive-foreground">Flash Deals</span>
-                </div>
-                <FlashCountdown />
-              </div>
-              <Link to="/search?sort=trending" className="flex shrink-0 items-center text-xs font-bold text-accent">
-                More <ChevronRight className="h-3.5 w-3.5" />
+              <h2 className="text-base font-extrabold text-foreground">{model}</h2>
+              <Link to={`/search?fitment=${encodeURIComponent(model)}`} className="flex shrink-0 items-center text-xs font-bold text-accent">
+                See all <ChevronRight className="h-3.5 w-3.5" />
               </Link>
             </div>
-
             <div className="space-y-4">
-              {flashByCategory.map(({ category, items }) => (
-                <div key={category.slug}>
+              {groups.map((g) => (
+                <div key={g.category}>
                   <div className="mb-1.5 flex items-center justify-between">
-                    <h3 className="text-sm font-bold text-foreground">{category.name}</h3>
-                    <Link to={`/category/${category.slug}`} className="text-xs font-semibold text-accent">
+                    <h3 className="text-sm font-bold text-foreground">{categoryName(g.category)}</h3>
+                    <Link to={`/category/${g.category}`} className="text-xs font-semibold text-accent">
                       See all
                     </Link>
                   </div>
@@ -249,7 +217,7 @@ const Index = () => {
                       across the full width - as many cards as fit, no empty space at the end. */}
                   <div className="-mx-1 overflow-x-auto scrollbar-hide px-1 md:mx-0 md:overflow-hidden md:px-0">
                     <div className="flex gap-3 md:grid md:grid-rows-1 md:auto-rows-[0] md:gap-x-4 md:gap-y-0 md:overflow-hidden md:[grid-template-columns:repeat(auto-fill,minmax(200px,1fr))]">
-                      {items.map((p) => (
+                      {g.items.map((p) => (
                         <div key={p.id} className="w-[190px] shrink-0 md:w-auto">
                           <ProductCard p={p} />
                         </div>
@@ -260,7 +228,7 @@ const Index = () => {
               ))}
             </div>
           </section>
-        )}
+        ))}
 
         {/* More to love feed */}
         <section className="pb-6">
