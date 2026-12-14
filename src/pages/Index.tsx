@@ -191,7 +191,7 @@ const Index = () => {
                       className="h-full w-full object-cover transition group-hover:scale-105"
                     />
                   </div>
-                  <div className="px-1.5 py-1 text-center text-xs font-bold leading-tight text-foreground group-hover:text-accent">
+                  <div className="px-1 py-0.5 text-center text-[11px] font-bold leading-[1.15] text-foreground group-hover:text-accent">
                     {c.name}
                   </div>
                 </Link>
