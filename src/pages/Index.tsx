@@ -208,7 +208,7 @@ const Index = () => {
                       src={catImages[c.slug] || c.img}
                       alt={c.name}
                       loading="lazy"
-                      className="h-full w-full scale-150 object-cover transition group-hover:scale-[1.6]"
+                      className="h-full w-full object-cover transition group-hover:scale-105"
                     />
                   </div>
                   <div className="px-3 py-1.5 text-center text-sm font-bold leading-tight text-foreground group-hover:text-accent">
