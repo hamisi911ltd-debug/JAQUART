@@ -1,32 +1,16 @@
-import { ChevronRight, ThumbsUp } from "lucide-react";
+import { ThumbsUp } from "lucide-react";
 import { Link } from "react-router-dom";
-import { useState, useEffect, useMemo, useCallback } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { TopBar } from "@/components/TopBar";
 import { BottomNav } from "@/components/BottomNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ProductCard } from "@/components/ProductCard";
 import { useSEO, SITE_URL } from "@/hooks/useSEO";
 import { Pagination } from "@/components/Pagination";
-import { categories, vehicleModels, getProducts, getProductsPage, getProductsSync, transformDatabaseProduct, DEFAULT_PAGE_SIZE, type ProductWithCategory } from "@/data/products";
+import { categories, vehicleModels, getProductsPage, getProductsSync, getCategoryImages, transformDatabaseProduct, DEFAULT_PAGE_SIZE, type ProductWithCategory } from "@/data/products";
 
 // e.g. "Range Rover Sport" -> "range-rover-sport", "F-PACE" -> "f-pace"
 const modelSlug = (m: string) => m.toLowerCase().replace(/\s+/g, "-");
-const categoryName = (slug: string) => categories.find((c) => c.slug === slug)?.name ?? slug;
-
-// Groups one model's already category-sorted results (sort=grouped) into
-// {category, items}[] via a linear scan, the same way SearchPage does for
-// /search?fitment=X — here applied per-model, model by model, so the whole
-// homepage reads "pick a vehicle, see all its parts by system" instead of
-// one flat mixed feed.
-const groupByCategory = (items: ProductWithCategory[]) => {
-  const groups: { category: string; items: ProductWithCategory[] }[] = [];
-  for (const p of items) {
-    const g = groups[groups.length - 1];
-    if (g && g.category === p.category) g.items.push(p);
-    else groups.push({ category: p.category, items: [p] });
-  }
-  return groups;
-};
 
 declare global {
   interface Window { __early?: { mixed?: Promise<any>; trending?: Promise<any> } }
@@ -36,30 +20,9 @@ const Index = () => {
   const [products, setProducts] = useState<ProductWithCategory[]>(getProductsSync() || []);
   const [productsHasMore, setProductsHasMore] = useState(false);
   const [productsPage, setProductsPage] = useState(1);
-  // One model's parts at a time: per model in vehicleModels order, fetch its
-  // parts grouped by category (same "grouped" sort SearchPage uses for
-  // /search?fitment=X), then render "pick a vehicle, see all its parts by
-  // system" top to bottom instead of one flat mixed feed. Models with no
-  // matching stock are left out rather than shown as an empty section.
-  const [byModel, setByModel] = useState<Record<string, ProductWithCategory[]>>({});
+  const [catImages, setCatImages] = useState<Record<string, string>>({});
 
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      const entries = await Promise.all(
-        vehicleModels.map(async (m) => [m, await getProducts({ fitment: m, sort: "grouped", limit: 100 })] as const)
-      );
-      if (!cancelled) setByModel(Object.fromEntries(entries));
-    })();
-    return () => { cancelled = true; };
-  }, []);
-
-  const modelSections = useMemo(
-    () => vehicleModels
-      .map((m) => ({ model: m, groups: groupByCategory(byModel[m] || []) }))
-      .filter((s) => s.groups.length > 0),
-    [byModel]
-  );
+  useEffect(() => { getCategoryImages().then(setCatImages).catch(() => {}); }, []);
 
   // ONE category-mixed request feeds the first page of "More to love". The
   // URL is also <link rel="preload">ed in index.html so it starts
@@ -170,7 +133,7 @@ const Index = () => {
               {vehicleModels.map((m) => (
                 <Link
                   key={m}
-                  to={`/search?fitment=${encodeURIComponent(m)}`}
+                  to={`/vehicle/${modelSlug(m)}`}
                   className="group shrink-0 w-[220px] overflow-hidden rounded-2xl border border-border bg-card shadow-card transition hover:border-accent sm:w-[250px]"
                 >
                   <div className="h-[140px] w-full overflow-hidden bg-white sm:h-[160px]">
@@ -191,44 +154,35 @@ const Index = () => {
           </div>
         </section>
 
-        {/* Shop by model, model by model: one vehicle at a time, all of
-            its parts grouped by system (engine, suspension, brakes...)
-            before moving to the next vehicle — the same "pick a vehicle,
-            see all its parts by system" view /search?fitment=X uses,
-            repeated down the page per model instead of a flat mixed feed. */}
-        {modelSections.map(({ model, groups }) => (
-          <section key={model} className="mb-6 rounded-xl bg-card p-3 shadow-card">
-            <div className="mb-3 flex items-center justify-between gap-2">
-              <h2 className="text-base font-extrabold text-foreground">{model}</h2>
-              <Link to={`/search?fitment=${encodeURIComponent(model)}`} className="flex shrink-0 items-center text-xs font-bold text-accent">
-                See all <ChevronRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
-            <div className="space-y-4">
-              {groups.map((g) => (
-                <div key={g.category}>
-                  <div className="mb-1.5 flex items-center justify-between">
-                    <h3 className="text-sm font-bold text-foreground">{categoryName(g.category)}</h3>
-                    <Link to={`/category/${g.category}`} className="text-xs font-semibold text-accent">
-                      See all
-                    </Link>
+        {/* Shop by category — each vehicle's own page (/vehicle/:slug) is
+            where its parts are now browsed by category; this row is the
+            quick way in when you want a part type rather than a model. */}
+        <section className="py-1 pb-3">
+          <h2 className="mb-3 text-base font-extrabold text-foreground">Shop by Category</h2>
+          <div className="-mx-4 overflow-x-auto scrollbar-hide px-4">
+            <div className="flex gap-4">
+              {categories.map((c) => (
+                <Link
+                  key={c.slug}
+                  to={`/category/${c.slug}`}
+                  className="group shrink-0 w-[180px] overflow-hidden rounded-2xl border border-border bg-card shadow-card transition hover:border-accent"
+                >
+                  <div className="h-[120px] w-full overflow-hidden bg-muted">
+                    <img
+                      src={catImages[c.slug] || c.img}
+                      alt={c.name}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition group-hover:scale-105"
+                    />
                   </div>
-                  {/* Phones: a side-scrolling strip. From tablet width up: ONE row that spreads
-                      across the full width - as many cards as fit, no empty space at the end. */}
-                  <div className="-mx-1 overflow-x-auto scrollbar-hide px-1 md:mx-0 md:overflow-hidden md:px-0">
-                    <div className="flex gap-3 md:grid md:grid-rows-1 md:auto-rows-[0] md:gap-x-4 md:gap-y-0 md:overflow-hidden md:[grid-template-columns:repeat(auto-fill,minmax(200px,1fr))]">
-                      {g.items.map((p) => (
-                        <div key={p.id} className="w-[190px] shrink-0 md:w-auto">
-                          <ProductCard p={p} />
-                        </div>
-                      ))}
-                    </div>
+                  <div className="px-3 py-1.5 text-center text-sm font-bold leading-tight text-foreground group-hover:text-accent">
+                    {c.name}
                   </div>
-                </div>
+                </Link>
               ))}
             </div>
-          </section>
-        ))}
+          </div>
+        </section>
 
         {/* More to love feed */}
         <section className="pb-6">

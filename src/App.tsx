@@ -12,6 +12,7 @@ import Index from "./pages/Index.tsx";
 import NotFound from "./pages/NotFound.tsx";
 const CategoryPage = lazyPage(() => import("./pages/CategoryPage"));
 const CategoriesPage = lazyPage(() => import("./pages/CategoriesPage"));
+const VehiclePage = lazyPage(() => import("./pages/VehiclePage"));
 const ProductPage = lazyPage(() => import("./pages/ProductPage"));
 const CartPage = lazyPage(() => import("./pages/CartPage"));
 const FavoritesPage = lazyPage(() => import("./pages/FavoritesPage"));
@@ -135,6 +136,7 @@ const App = () => {
               <Route path="/" element={<Index />} />
               <Route path="/categories" element={<CategoriesPage />} />
               <Route path="/category/:slug" element={<CategoryPage />} />
+              <Route path="/vehicle/:slug" element={<VehiclePage />} />
               <Route path="/product/:id" element={<ProductPage />} />
               <Route path="/cart" element={<CartPage />} />
               <Route path="/checkout" element={<CheckoutPage />} />

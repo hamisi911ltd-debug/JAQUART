@@ -11,11 +11,13 @@ const SearchPage = () => {
   const [params, setParams] = useSearchParams();
   const initial = params.get("q") ?? "";
   const fitment = params.get("fitment") ?? undefined;
-  // Browsing a specific vehicle's parts: default to grouping by system
-  // (engine, suspension, brakes...) instead of "just listed", so the whole
-  // catalogue for that model reads one system at a time. An explicit ?sort=
-  // still overrides it.
-  const sort = (params.get("sort") ?? (fitment ? "grouped" : undefined)) as GetProductsParams["sort"] | undefined;
+  const category = params.get("category") ?? undefined;
+  // Browsing a specific vehicle's whole catalogue (no category picked yet):
+  // default to grouping by system (engine, suspension, brakes...) instead
+  // of "just listed". Once a category is also picked (from the vehicle's
+  // own page), the results are already one category, so grouping would
+  // just repeat one heading — skip it. An explicit ?sort= still overrides.
+  const sort = (params.get("sort") ?? (fitment && !category ? "grouped" : undefined)) as GetProductsParams["sort"] | undefined;
   const [q, setQ] = useState(initial);
   const [results, setResults] = useState<ProductWithCategory[]>([]);
   const [hasMore, setHasMore] = useState(false);
@@ -23,23 +25,24 @@ const SearchPage = () => {
   const [page, setPage] = useState(1);
   const term = (params.get("q") ?? "").toLowerCase();
 
-  // A new search term, model filter or sort starts back at page 1.
+  // A new search term, model/category filter or sort starts back at page 1.
   useEffect(() => {
     setPage(1);
-  }, [term, sort, fitment]);
+  }, [term, sort, fitment, category]);
 
   useEffect(() => {
     const fetchProducts = async () => {
       setLoading(true);
-      const result = await getProductsPage({ search: term || undefined, sort, fitment }, page);
+      const result = await getProductsPage({ search: term || undefined, sort, fitment, category }, page);
       setResults(result.items);
       setHasMore(result.hasMore);
       setLoading(false);
     };
     fetchProducts();
-  }, [term, sort, fitment, page]);
+  }, [term, sort, fitment, category, page]);
 
   const getTitle = () => {
+    if (fitment && category) return `${fitment} — ${categoryName(category)}`;
     if (fitment) return `${fitment} parts`;
     if (term) return `Results for "${term}"`;
     if (sort === 'trending') return 'Trending Products';
