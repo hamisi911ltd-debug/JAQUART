@@ -17,7 +17,7 @@ export const TopBar = () => {
 
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-card/95 backdrop-blur-lg">
-      <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3">
+      <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-2">
         <Link to="/" aria-label="Jaquart home">
           <Logo />
         </Link>

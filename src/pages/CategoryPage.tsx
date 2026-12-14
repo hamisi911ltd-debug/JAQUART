@@ -182,7 +182,7 @@ const CategoryPage = () => {
         </p>
       ) : (
         <>
-          <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-4 md:grid-cols-6 md:gap-2 lg:grid-cols-7 xl:grid-cols-8">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 md:gap-4 lg:grid-cols-5 xl:grid-cols-6">
             {items.map((p) => <ProductCard key={p.id} p={p} />)}
           </div>
           <Pagination page={page} hasMore={hasMore} onChange={setPage} loading={loading} />

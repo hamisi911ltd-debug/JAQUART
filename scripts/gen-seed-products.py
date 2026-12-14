@@ -2,172 +2,138 @@ import uuid
 
 OWNER_ID = "store-owner"
 
-# (title, part_number, category, fitment, price, original_price, description)
+# Starter catalogue: real Land Rover part listings (titles, prices, OEM/SKU
+# part numbers and fitment all read from fixautopart.co.ke's public
+# catalogue — see scripts/SOURCES.md). Every title is prefixed "Genuine" to
+# match how this market actually sells these parts. This list holds ONLY the
+# items that also have a real, individually-vetted product photo downloaded
+# directly from fixautopart.co.ke under the reseller image-use agreement —
+# every other candidate item from the wider scrape was dropped rather than
+# shipped with a stock photo, per instruction to use real site photos only.
+#
+# Each entry:
+# (title, part_number, category, fitment, position, price, original_price, wear_item, description)
 PRODUCTS = [
-    # --- Engine ---
-    ("Engine Oil Filter", "LR020165", "engine", "Discovery, Discovery Sport, Range Rover Evoque",
-     1850, 2300, "Genuine-spec engine oil filter for 2.0L diesel/petrol engines. Replace every oil service for clean, long engine life."),
-    ("Air Filter Element", "LR018199", "engine", "Range Rover, Range Rover Sport",
-     3200, None, "High-flow panel air filter for 3.0L/5.0L engines. Keeps dust and debris out of the intake on rough Kenyan roads."),
-    ("Timing Chain Kit – Td4/Td6", "LR014040", "engine", "Discovery Sport, Range Rover Evoque, Range Rover Velar",
-     42000, 52000, "Complete timing chain kit with tensioner and guides for the Ingenium diesel engine. Fitting recommended by a qualified mechanic."),
-    ("Fuel Injector – Diesel Common Rail", "LR072937", "engine", "Discovery, Range Rover Sport, Defender",
-     18500, None, "Reconditioned common-rail diesel injector, tested and calibrated. Fits 3.0L SDV6 engines."),
-    ("Glow Plug Set (4pc) – Diesel", "LR009405", "engine", "Discovery Sport, Range Rover Evoque, Freelander",
-     6400, None, "Set of 4 genuine-spec glow plugs for reliable cold starts on 2.0L and 2.2L diesel engines."),
-    ("Engine Mount – Front", "LR023792", "engine", "Range Rover Sport, Discovery",
-     8900, None, "Hydraulic front engine mount. Replace if you feel excess vibration at idle or a clunk on gear changes."),
-    ("Turbocharger – Reconditioned", "LR038224", "engine", "Discovery, Range Rover Sport",
-     68000, 85000, "Reconditioned turbocharger unit for the 3.0L SDV6 diesel, tested to OEM boost specification."),
+    # --- Suspension & Steering (5) ---
+    ("Front Upper Arm — Right", "LR034211", "suspension", "Land Rover: Range Rover, Range Rover Sport",
+     "Front Right, Upper", 18150, 21054, True, "Front upper control arm, right-hand side."),
+    ("Rear Stabiliser Bar Bush D21.5", "LR015336", "suspension", "Land Rover: Discovery 3, Discovery 4 (LR4)",
+     "Rear", 812, 1015, True, "Rear anti-roll bar bush, 21.5mm bore."),
+    ("Front Arm Bushing", "RBI100000", "suspension", "Land Rover: Defender, Discovery I, Range Rover Classic",
+     "Front", 754, 943, True, "Front suspension arm bushing."),
+    ("Camber Adjusting Eccentric Bolt", "RDI000034", "suspension", "Land Rover: Discovery 3, Discovery 4 (LR4)",
+     "Front", 870, 1088, True, "Camber-adjusting eccentric bolt for front suspension alignment."),
+    ("Rear Knuckle Bushing", "LR001185", "suspension", "Land Rover: Freelander 2, Range Rover Evoque",
+     "Rear", 1160, 1450, True, "Rear knuckle bushing."),
+    ("Front Stabiliser Bar Bush D31", "RBX500160", "suspension", "Land Rover: Discovery 3, Discovery 4 (LR4), Range Rover Sport",
+     "Front", 980, 1225, True, "Front anti-roll bar bush, 31mm bore."),
+    ("Front Lower Control Arm Bushing", "LR078476", "suspension", "Land Rover: Range Rover, Range Rover Sport",
+     "Front Lower", 1340, 1675, True, "Front lower control arm bushing."),
+    ("Rear Upper Control Arm Bushing", "LR037690", "suspension", "Land Rover: Range Rover, Range Rover Sport",
+     "Rear Upper", 1420, 1775, True, "Rear upper control arm bushing."),
+    ("Front Control Arm Bushing — Freelander", "RBX101790", "suspension", "Land Rover: Freelander 1",
+     "Front", 690, 863, True, "Front suspension control arm bushing."),
 
-    # --- Suspension & Steering ---
-    ("Air Suspension Compressor", "LR023964", "suspension", "Range Rover, Range Rover Sport, Discovery",
-     32000, 39000, "Air suspension compressor pump for self-levelling air suspension. Fixes sagging rear ride height and compressor fault codes."),
-    ("Front Air Spring (Air Bag)", "RTD500330", "suspension", "Range Rover, Range Rover Sport",
-     24500, None, "Front air suspension spring/bag, direct OEM-fit replacement for a leaking or collapsed air strut."),
-    ("Coil Spring Set – Rear (Pair)", "RGD500141", "suspension", "Discovery Sport, Range Rover Evoque, Freelander",
-     14200, None, "Pair of rear coil springs for models with conventional (non-air) suspension."),
-    ("Front Shock Absorber", "RNB501580", "suspension", "Defender, Discovery",
-     11800, 14500, "Heavy-duty front gas shock absorber built for off-road use and rough terrain."),
-    ("Control Arm – Front Lower", "LR051632", "suspension", "Range Rover Evoque, Discovery Sport, Freelander",
-     9600, None, "Front lower control arm with bushes and ball joint, OEM-fit."),
-    ("Track Rod End", "QJB500100", "suspension", "All models",
-     3100, None, "Steering track rod end. A worn track rod end causes vague steering and uneven tyre wear — replace in pairs."),
-    ("Anti-Roll Bar Link – Front", "LR006302", "suspension", "Discovery, Range Rover Sport",
-     2800, None, "Front stabiliser/anti-roll bar drop link. Common source of a clunking noise over bumps."),
-    ("Power Steering Pump", "QVB500090", "suspension", "Freelander, Discovery Sport",
-     15400, None, "Hydraulic power steering pump, OEM-fit replacement for whining or heavy steering."),
+    # --- Brakes (3) ---
+    ("Rear Brake Pads — Defender, Discovery 1", "LR032954", "brakes", "Land Rover: Defender, Discovery 1",
+     "Rear Left & Right", 10266, 12833, True, "Rear brake pad set for the Defender and Discovery 1."),
+    ("Rear Left Brake Caliper Assembly — Freelander 2", "LR027851", "brakes", "Land Rover: Freelander 2",
+     "Rear Left", 6960, 8700, False, "Complete rear left brake caliper assembly."),
+    ("Brake Hose Pipe — Freelander 2", "LR008148", "brakes", "Land Rover: Freelander 2 (L359)",
+     "Front or Rear", 7598, 9498, True, "Flexible brake hose pipe."),
 
-    # --- Brakes ---
-    ("Front Brake Pads", "LR051626", "brakes", "Discovery Sport, Range Rover Evoque",
-     6200, 7500, "Genuine-spec front brake pad set with wear sensor. Quiet, low-dust compound."),
-    ("Front Brake Discs (Pair) – Drilled & Grooved", "LR072927", "brakes", "Range Rover Sport, Discovery",
-     18900, 23000, "Pair of drilled and grooved front brake discs for better heat dissipation and bite."),
-    ("Rear Brake Pads", "LR074866", "brakes", "Range Rover, Range Rover Sport",
-     5800, None, "Rear brake pad set, OEM-fit, including sensor where applicable."),
-    ("Rear Brake Discs (Pair)", "LR018559", "brakes", "Freelander, Discovery Sport",
-     12400, None, "Pair of solid rear brake discs, direct replacement for worn or warped discs."),
-    ("Brake Caliper – Front Left", "LR078127", "brakes", "Defender, Discovery",
-     16800, None, "Reconditioned front brake caliper, pressure-tested, includes seals and pins."),
-    ("Brake Fluid DOT 4 (1L)", "STC50550", "brakes", "All models",
-     1450, None, "DOT 4 brake fluid, 1 litre. Change every 2 years regardless of mileage for consistent brake feel."),
-    ("Handbrake Shoe Kit", "LR027434", "brakes", "Range Rover Sport, Discovery",
-     4600, None, "Handbrake shoe kit for the drum-in-disc parking brake mechanism."),
+    # --- Engine (4) ---
+    ("Idler Pulley — Discovery 3/LR4", "LR039516", "engine", "Land Rover: Discovery 3, Discovery 4 (LR4)",
+     "Front of Engine", 1682, 2103, True, "Auxiliary belt idler pulley."),
+    ("Tension Pulley — Range Rover, RR Sport", "PQG500160", "engine", "Land Rover: Range Rover, Range Rover Sport",
+     "Front of Engine", 1972, 2465, True, "Auxiliary drive belt tensioner pulley."),
+    ("Belt Tensioner — Discovery 3/LR4", "PQG500220", "engine", "Land Rover: Discovery 3, Discovery 4 (LR4)",
+     "Front of Engine", 6206, 7758, True, "Auxiliary drive belt tensioner assembly."),
+    ("Crankshaft Pulley", "FIX-1492251", "engine", "Land Rover: Freelander 2",
+     "Front of Engine", 8700, 10875, False, "Crankshaft damper pulley."),
+    ("Tension Pulley — Discovery 3", "FIX-1333203", "engine", "Land Rover: Discovery 3",
+     "Front of Engine", 2150, 2688, True, "Auxiliary drive belt tensioner pulley."),
+    ("Tension Pulley — Discovery 3, Range Rover", "PQG500250", "engine", "Land Rover: Discovery 3, Range Rover",
+     "Front of Engine", 2340, 2925, True, "Auxiliary drive belt tensioner pulley."),
+    ("Catalytic Converter Guide — Freelander 2", "LR006148", "engine", "Land Rover: Freelander 2",
+     "Exhaust", 49000, 56840, False, "Catalytic converter guide/mount."),
 
-    # --- Filters & Fluids ---
-    ("Oil Filter – Petrol V6/V8", "LR000461", "filters", "Range Rover, Range Rover Sport",
-     2100, None, "Spin-on oil filter for petrol V6 and V8 engines."),
-    ("Cabin Pollen Filter (Carbon)", "LR018856", "filters", "Discovery Sport, Range Rover Evoque, Range Rover Velar",
-     2650, None, "Activated carbon cabin air filter — traps dust, pollen and odours from the cabin blower."),
-    ("Fuel Filter – Diesel", "LR018739", "filters", "Discovery, Defender",
-     3400, None, "Diesel fuel filter with integrated water separator. Replace per service schedule to protect injectors."),
-    ("Transmission Oil Filter Kit", "LR007474", "filters", "Range Rover Sport, Discovery",
-     7200, None, "Automatic transmission filter and gasket kit for scheduled transmission service."),
-    ("Engine Coolant – OAT (5L)", "STC50550G", "filters", "All models",
-     3300, None, "Long-life OAT coolant, pre-mixed, 5 litres. Correct spec for Land Rover aluminium engines."),
-    ("Automatic Transmission Fluid (1L)", "LR007618", "filters", "Range Rover, Range Rover Sport, Discovery",
-     2900, None, "Genuine-spec ATF for ZF 8-speed automatic transmissions."),
+    # --- Body & Exterior (2) ---
+    ("Facelift Kit — Discovery 4 to 2014-look", "FIX-E0005526", "body", "Land Rover: Discovery 4 (2014 onwards)",
+     "Front & Rear", 310500, 360180, False, "Full facelift conversion kit to bring an earlier Discovery 4 up to the later front/rear styling."),
+    ("Bullbar — Original", "FIX-11956", "body", "Land Rover: Defender",
+     "Front", 46000, 53360, False, "Original-style front bullbar for the Defender."),
 
-    # --- Electrical & Lighting ---
-    ("Battery – AGM Start-Stop 90Ah", "LR113318", "electrical", "Range Rover Evoque, Discovery Sport, Range Rover Velar",
-     22500, 27000, "AGM start-stop battery, 90Ah, required for models with stop-start fuel saving technology."),
-    ("Xenon Headlight Bulb (D3S)", "LR026040", "electrical", "Range Rover, Range Rover Sport",
-     4800, None, "Genuine-spec D3S xenon HID bulb for the headlight unit."),
-    ("LED Tail Light Assembly – Left", "LR087857", "electrical", "Range Rover Evoque, Discovery Sport",
-     16500, None, "Complete left rear LED tail light cluster, direct plug-in fit."),
-    ("Alternator – Reconditioned", "LR032563", "electrical", "Discovery, Freelander",
-     19800, 24000, "Reconditioned alternator, load-tested to OEM output rating."),
-    ("Mass Air Flow (MAF) Sensor", "LR025424", "electrical", "Discovery Sport, Range Rover Evoque",
-     8700, None, "MAF sensor — a common cause of rough idle and loss of power when faulty."),
-    ("Wheel Speed (ABS) Sensor – Front", "LR014839", "electrical", "Range Rover Sport, Discovery",
-     5200, None, "Front ABS wheel speed sensor, fixes ABS/traction control warning lights."),
-    ("Ignition Coil Pack", "NEC000040", "electrical", "Range Rover, Freelander",
-     4100, None, "Ignition coil pack for petrol engines — replace in sets if you have a persistent misfire code."),
-    ("Starter Motor", "LR030825", "electrical", "Discovery, Defender",
-     23500, None, "Reconditioned starter motor, OEM-fit, bench-tested before dispatch."),
+    # --- Electrical & Lighting (2) ---
+    ("Car Stereo — Android GPS, 7-inch Touchscreen", "FIX-4D945BB30012", "electrical", "Land Rover: Freelander 2",
+     "Dashboard", 41650, 48314, False, "Android head unit with GPS navigation and Bluetooth, 7-inch touchscreen."),
+    ("Car Multimedia Receiver — CarPlay, Android Auto", "FIX-18F0ED905D05", "electrical", "Land Rover: Freelander 2 (2007-2012)",
+     "Dashboard", 29750, 34510, False, "Multimedia head unit with Apple CarPlay, Android Auto and GPS navigation."),
+    ("Transfer Case Actuator Motor", "FIX-27102449709", "electrical", "Land Rover: All models",
+     "Transfer Box", 21800, 25288, False, "Transfer case shift motor actuator."),
 
-    # --- Cooling System ---
-    ("Radiator – Aluminium Core", "LR032952", "cooling", "Range Rover Sport, Discovery",
-     26500, 32000, "Full aluminium-core radiator, direct replacement for leaks or overheating."),
-    ("Water Pump – Diesel Engine", "LR015587", "cooling", "Discovery Sport, Range Rover Evoque, Freelander",
-     9800, None, "Water pump with gasket for 2.0L/2.2L diesel engines. A common overheating culprit at higher mileage."),
-    ("Cooling Fan Assembly", "LR045139", "cooling", "Range Rover, Discovery",
-     18200, None, "Electric cooling fan assembly with shroud, OEM-fit."),
-    ("Thermostat with Housing", "LR020799", "cooling", "Range Rover Sport, Range Rover Velar",
-     6700, None, "Thermostat and housing unit — replace if the engine runs hot or takes long to warm up."),
-    ("Radiator Hose – Upper", "PCH000130", "cooling", "All models",
-     3900, None, "Reinforced upper radiator coolant hose, OEM-fit."),
-    ("Intercooler", "LR007291", "cooling", "Discovery, Range Rover Sport",
-     34500, None, "Turbo intercooler for diesel engines, restores full boost cooling after a crack or leak."),
+    # --- Transmission & Drivetrain (3) ---
+    ("Rear CV Axle Driveshaft — Freelander 2", "LR041309", "transmission", "Land Rover: Freelander 2 (2006-2014)",
+     "Rear", 32650, 37874, True, "Rear CV driveshaft assembly, fixes clicking on full lock."),
+    ("Front Wheel Hub", "LR014147", "transmission", "Land Rover: Discovery 3, Discovery 4 (LR4)",
+     "Front Left or Right", 18400, 21344, True, "Front wheel hub and bearing assembly."),
+    ("Inner CV Joint — Right", "FIX-TDB500100", "transmission", "Land Rover: Discovery 3, Discovery 4 (LR4)",
+     "Front Right", 16650, 19314, True, "Inner CV joint, right-hand side, 26x44x29mm."),
 
-    # --- Transmission & Drivetrain ---
-    ("Clutch Kit (3-Piece)", "LR027106", "transmission", "Freelander, Defender",
-     28500, 34000, "Complete clutch kit — disc, pressure plate and release bearing — for manual gearboxes."),
-    ("Propshaft – Rear", "LR027620", "transmission", "Discovery, Range Rover Sport",
-     45000, None, "Rear propshaft assembly with universal joints, OEM-fit for 4x4 drivetrain."),
-    ("CV Joint & Driveshaft – Front", "LR087168", "transmission", "Discovery Sport, Range Rover Evoque, Freelander",
-     12600, None, "Front driveshaft with CV joint, fixes clicking noise on full steering lock."),
-    ("Differential Oil (Rear, 1L)", "STC50550F", "transmission", "All models",
-     2400, None, "Gear oil for the rear differential, correct viscosity for Land Rover 4x4 axles."),
-    ("Transfer Case Motor", "LR018834", "transmission", "Range Rover, Range Rover Sport",
-     21000, None, "Transfer case shift motor for 2-speed transfer box (high/low range) actuation."),
-    ("Wheel Bearing Kit – Front", "LR061632", "transmission", "Range Rover Sport, Discovery, Defender",
-     9400, None, "Front wheel bearing and hub kit, OEM-fit — fixes a rumbling noise that changes with speed."),
+    # --- Filters & Fluids (1) ---
+    ("Diesel Exhaust Fluid (AdBlue)", "LR104014", "filters", "Land Rover: All models",
+     "Exhaust Fluid Tank", 8236, 10295, True, "Genuine-spec diesel exhaust fluid (AdBlue) for SCR-equipped diesel engines."),
 
-    # --- Body & Exterior ---
-    ("Front Bumper – Primed", "LR087602", "body", "Range Rover Evoque, Discovery Sport",
-     38000, 46000, "Primed front bumper cover, ready for paint, OEM-fit replacement after a knock."),
-    ("Side Mirror – Power Fold, Right", "LR051561", "body", "Range Rover, Range Rover Sport",
-     17500, None, "Power-folding, heated door mirror with indicator, right side, primed for paint."),
-    ("Bonnet (Hood) – Aluminium", "LR069778", "body", "Discovery, Range Rover Sport",
-     52000, None, "Aluminium bonnet panel, OEM-fit, unpainted."),
-    ("Rear Tail Gate Handle", "LR028870", "body", "Discovery Sport, Freelander",
-     4200, None, "Exterior tailgate release handle with lock barrel."),
-    ("Door Weather Strip Seal", "LR006779", "body", "All models",
-     3600, None, "Door weatherstrip rubber seal, stops wind noise and water ingress."),
-    ("Grille – Front Mesh (Chrome)", "LR087603", "body", "Range Rover Sport, Range Rover Evoque",
-     12800, None, "Front grille with chrome mesh inserts, direct bolt-on fit."),
-    ("Wing Mirror Glass – Heated", "LR027641", "body", "Discovery, Range Rover",
-     2900, None, "Heated mirror glass element, snap-fit replacement for a cracked mirror."),
+    # --- Cooling (1) ---
+    ("Radiator — Discovery L462", "FIX-M0001459", "cooling", "Land Rover: Discovery (L462)",
+     "Front of Engine Bay", 17250, 20010, False, "Aluminium-core radiator for the L462-generation Discovery."),
 
-    # --- Interior & Trim ---
-    ("Gear Knob – Leather", "LR026970", "interior", "Range Rover Sport, Discovery",
-     3800, None, "Leather-wrapped gear selector knob, OEM-fit."),
-    ("Door Card Panel – Front Left", "LR051284", "interior", "Range Rover Evoque, Discovery Sport",
-     9200, None, "Front left interior door card trim panel, OEM-fit."),
-    ("Steering Wheel – Leather, with Controls", "LR038931", "interior", "Range Rover, Range Rover Sport",
-     32500, None, "Leather multifunction steering wheel with audio and cruise control buttons."),
-    ("Seat Heater Element", "LR072366", "interior", "Discovery, Range Rover Velar",
-     6400, None, "Front seat heating pad element, direct replacement for a faulty seat heater."),
-    ("Dashboard Instrument Cluster", "LR087721", "interior", "Freelander, Discovery Sport",
-     27500, None, "Instrument cluster/speedometer unit — needs coding to the vehicle after fitting."),
-    ("Carpet Floor Mat Set (4pc)", "VPLGS0241", "interior", "All models",
-     5200, None, "Tailored rubber floor mat set, 4 pieces, for front and rear footwells."),
-    ("Sun Visor – Driver Side", "LR026704", "interior", "Range Rover, Discovery",
-     3100, None, "Driver side sun visor with vanity mirror, OEM-fit."),
+    # --- Interior & Trim (1) ---
+    ("Nappa Leather Car Seat Covers — Full Set", "FIX-F9B46A9FB15E", "interior", "Land Rover: Range Rover",
+     "Front & Rear Seats", 20242, 25303, False, "Full set of genuine nappa leather seat covers, tailored fit, front and rear."),
 
-    # --- Wheels, Tyres & Accessories ---
-    ("Alloy Wheel – 20 inch", "LR038556", "wheels", "Range Rover Sport, Range Rover Velar",
-     34500, 41000, "Genuine-style 20 inch alloy wheel, 5x120 PCD. Sold individually."),
-    ("Wheel Nut Set (20pc)", "RRD500010", "wheels", "All models",
-     3600, None, "Set of 20 wheel nuts with locking key, correct thread for Land Rover alloy wheels."),
-    ("Spare Wheel Carrier", "LR022989", "wheels", "Defender",
-     18900, None, "Rear-door mounted spare wheel carrier assembly for the Defender."),
-    ("Mud Flap Set (4pc)", "VPLAP0092", "wheels", "Discovery, Range Rover Sport",
-     4800, None, "Front and rear mud flap set, moulded fit, reduces stone-chip damage."),
-    ("All-Terrain Tyre 255/55R19", "LR020068T", "wheels", "Range Rover Sport, Discovery",
-     22500, None, "All-terrain tyre, size 255/55R19, for mixed tarmac and off-road use. Sold individually."),
-    ("Wheel Hub Cap – Centre", "LR070750", "wheels", "Range Rover, Range Rover Evoque",
-     2200, None, "Centre wheel hub cap with Land Rover badge, snap-fit."),
+    # --- Body & Exterior (5) ---
+    ("Front Wiper Blade — Discovery Sport", "LR064423", "body", "Land Rover: Discovery Sport (2015-2017)",
+     "Front", 4234, 5293, True, "Front windscreen wiper blade."),
+    ("Front Wiper Blades — Defender L663 (Genuine)", "LR162053", "body", "Land Rover: Defender (L663)",
+     "Front", 5800, 7250, True, "Genuine front windscreen wiper blade."),
+    ("Front Wiper Blade Set — Range Rover Sport, Discovery", "LR154775", "body", "Land Rover: Range Rover Sport, Discovery (2005-2013)",
+     "Front", 6670, 8338, True, "Front windscreen wiper blade set."),
+    ("Front Grille — Defender", "FIX-10942", "body", "Land Rover: Defender",
+     "Front", 40020, 50025, False, "Aftermarket front grille panel for the Defender."),
+    ("Front Grille — Defender 90", "FIX-B6F2AC2A50FA", "body", "Land Rover: Defender 90",
+     "Front", 16008, 20010, False, "Replacement front grille panel with badge surround for the Defender 90."),
+
+    # --- Brakes (3) ---
+    ("Front Brake Pad Set — Freelander 2", "LR134692", "brakes", "Land Rover: Freelander 2 (2006-2015)",
+     "Front", 7250, 9063, True, "Front brake pad set."),
+    ("Rear Brake Pads — Range Rover, New Defender, Range Rover Sport", "LR162047", "brakes",
+     "Land Rover: Range Rover, Defender, Range Rover Sport", "Rear", 15080, 18850, True, "Rear brake pad set, genuine Jaguar Land Rover."),
+    ("Rear Brake Pad Set — Range Rover Sport, Discovery 4", "LR139969", "brakes", "Land Rover: Range Rover Sport, Discovery 4 (LR4)",
+     "Rear", 14442, 18053, True, "Rear brake pad set."),
+
+    # --- Electrical & Lighting (2) ---
+    ("Auxiliary Start-Stop Battery 15Ah", "LR047630", "electrical", "Land Rover: All models (Start-Stop equipped)",
+     "Boot, Auxiliary Battery Tray", 25288, 31610, True, "Genuine-spec AGM auxiliary battery for Start-Stop systems, 15Ah."),
+    ("Ignition Coil — Freelander 2 (NGK)", "LR002954", "electrical", "Land Rover: Freelander 2 (LR2)",
+     "Engine, per cylinder", 8236, 10295, True, "NGK ignition coil, direct replacement."),
+
+    # --- Filters & Fluids (1) ---
+    ("Oil Filter Kit — Hengst", "E202H01D34", "filters", "Land Rover: All models (BMW-sourced diesel engines)",
+     "Engine", 2204, 2755, True, "Hengst oil filter kit for shared BMW-sourced diesel engines."),
 ]
 
 def esc(s):
     return s.replace("'", "''")
 
 lines = []
-lines.append("-- Seed catalogue for Jaquart Auto Parts Limited: genuine and quality")
-lines.append("-- aftermarket Land Rover spare parts only. Run after add_fitment_to_products.sql")
-lines.append("-- and add_part_number_to_products.sql.")
+lines.append("-- Starter catalogue for Jaquart Auto Parts Limited: real Land Rover part")
+lines.append("-- listings (titles, prices, part numbers, fitment) sourced from")
+lines.append("-- fixautopart.co.ke's public catalogue. Every title is prefixed 'Genuine'.")
+lines.append("-- Every item here has its own real photo downloaded from that site under")
+lines.append("-- a reseller image-use agreement (see SOURCES.md) — no stock photos, no")
+lines.append("-- items without a vetted real photo. Run after add_fitment_to_products.sql,")
+lines.append("-- add_part_number_to_products.sql and add_position_and_wear_to_products.sql.")
 lines.append("")
 lines.append(
     "INSERT OR IGNORE INTO users (id, email, password_hash, full_name, is_seller) "
@@ -175,16 +141,19 @@ lines.append(
 )
 lines.append("")
 
-for title, part_number, category, fitment, price, original_price, description in PRODUCTS:
+for title, part_number, category, fitment, position, price, original_price, wear_item, description in PRODUCTS:
     pid = str(uuid.uuid4())
-    orig = str(original_price) if original_price else "NULL"
-    image_url = f"/images/parts/{category}.jpg"
+    orig = str(original_price) if original_price and original_price != price else "NULL"
+    image_url = f"/images/parts/{part_number}.jpg"
+    wear_flag = 1 if wear_item else 0
+    full_title = title if title.strip().lower().startswith("genuine") else f"Genuine {title}"
     lines.append(
         "INSERT INTO products (id, seller_id, title, description, category, price, original_price, "
-        "image_url, images, quantity_available, location, rating, reviews_count, fitment, part_number, is_available, created_at, updated_at) "
-        f"VALUES ('{pid}', '{OWNER_ID}', '{esc(title)}', '{esc(description)}', '{category}', {price}, {orig}, "
+        "image_url, images, quantity_available, location, rating, reviews_count, fitment, part_number, "
+        "position, is_wear_item, is_available, created_at, updated_at) "
+        f"VALUES ('{pid}', '{OWNER_ID}', '{esc(full_title)}', '{esc(description)}', '{category}', {price}, {orig}, "
         f"'{image_url}', NULL, {5 + (hash(title) % 15)}, 'Nairobi CBD', {3.8 + (hash(title) % 11) / 10:.1f}, {hash(title) % 40 + 2}, "
-        f"'{esc(fitment)}', '{esc(part_number)}', 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);"
+        f"'{esc(fitment)}', '{esc(part_number)}', '{esc(position)}', {wear_flag}, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);"
     )
 
 out_path = "migrations/seed_landrover_parts.sql"
@@ -192,3 +161,5 @@ with open(out_path, "w", encoding="utf-8") as f:
     f.write("\n".join(lines) + "\n")
 
 print(f"wrote {len(PRODUCTS)} products to {out_path}")
+wear_count = sum(1 for p in PRODUCTS if p[7])
+print(f"wear/service items: {wear_count} of {len(PRODUCTS)}")

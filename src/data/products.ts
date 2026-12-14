@@ -29,10 +29,28 @@ export const landRoverModels = [
   "Freelander",
 ] as const;
 
+// Jaguar model lines we stock parts for, alongside the Land Rover range
+// above — Jaquart covers both marques under the one JLR-group umbrella.
+export const jaguarModels = [
+  "XE",
+  "XF",
+  "XJ",
+  "F-PACE",
+  "F-TYPE",
+  "E-PACE",
+] as const;
+
+// Combined "Shop by model" list across both brands.
+export const vehicleModels = [...landRoverModels, ...jaguarModels] as const;
+
 export type ProductWithCategory = Product & {
   category: string;
-  /** Land Rover model(s) this part fits, e.g. "Defender, Discovery" or "All models". */
+  /** Vehicle model(s) this part fits, e.g. "Land Rover: Defender, Discovery" or "...: All models". */
   fitment?: string;
+  /** Exactly where on the vehicle the part is fitted, e.g. "Front Left", "Rear Axle". */
+  position?: string;
+  /** True for a routine service/consumable item (filters, pads, bushings, fluids) with an expected wear interval. */
+  isWearItem?: boolean;
   description?: string;
   images?: string[];
   seller?: {
@@ -99,6 +117,8 @@ export const transformDatabaseProduct = (dbProduct: any): ProductWithCategory =>
     category: dbProduct.category,
     fitment: dbProduct.fitment || undefined,
     partNumber: dbProduct.part_number || undefined,
+    position: dbProduct.position || undefined,
+    isWearItem: !!dbProduct.is_wear_item,
     description: dbProduct.description,
     images,
     totalReviews: dbProduct.reviews_count || 0,
@@ -108,7 +128,7 @@ export const transformDatabaseProduct = (dbProduct: any): ProductWithCategory =>
 
 export interface GetProductsParams {
   category?: string;
-  /** Land Rover model to filter by, e.g. "Defender" — matches parts fitted to that model or marked "All models". */
+  /** Vehicle model to filter by, e.g. "Defender" or "F-PACE" — matches parts fitted to that model or marked "All models". */
   fitment?: string;
   sort?: "newest" | "trending" | "price_low" | "price_high" | "rating" | "mixed";
   search?: string;

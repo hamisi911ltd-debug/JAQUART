@@ -44,8 +44,9 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
     }
     if (fitment) {
       // A part either lists the model by name in its fitment field, or
-      // fits every model ("All models").
-      query += " AND (fitment LIKE ? OR fitment = 'All models')";
+      // fits every model ("All models", possibly prefixed with a brand
+      // like "Land Rover: All models").
+      query += " AND (fitment LIKE ? OR fitment LIKE '%All models%')";
       params.push(`%${fitment}%`);
     }
     if (sellerId) {
@@ -64,34 +65,39 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
     // pagination consistent between requests.
     const mixed = sort === "mixed";
     if (mixed) {
+      // Service/wear parts first within each category's slot too, so they
+      // keep surfacing to the front of the mixed feed, not just a plain shuffle.
       query = `SELECT * FROM (
-        SELECT *, ROW_NUMBER() OVER (PARTITION BY category ORDER BY id) AS mix_rank
+        SELECT *, ROW_NUMBER() OVER (PARTITION BY category ORDER BY is_wear_item DESC, id) AS mix_rank
         FROM (${query})
       ) ORDER BY mix_rank, category, id`;
     }
 
-    // Sort order
+    // Sort order — service/wear items (brake pads, filters, bushings, fluids,
+    // etc: the things customers actually run out of and reorder) are put
+    // first regardless of sort mode, so they lead the storefront rather than
+    // one-off body/electrical parts.
     switch (mixed ? "none" : sort) {
       case "none":
         break;
       case "trending":
         // Trending: High rating + many reviews
-        query += " ORDER BY (rating * reviews_count) DESC, created_at DESC";
+        query += " ORDER BY is_wear_item DESC, (rating * reviews_count) DESC, created_at DESC";
         break;
       case "newest":
-        query += " ORDER BY created_at DESC";
+        query += " ORDER BY is_wear_item DESC, created_at DESC";
         break;
       case "price_low":
-        query += " ORDER BY price ASC";
+        query += " ORDER BY is_wear_item DESC, price ASC";
         break;
       case "price_high":
-        query += " ORDER BY price DESC";
+        query += " ORDER BY is_wear_item DESC, price DESC";
         break;
       case "rating":
-        query += " ORDER BY rating DESC, reviews_count DESC";
+        query += " ORDER BY is_wear_item DESC, rating DESC, reviews_count DESC";
         break;
       default:
-        query += " ORDER BY created_at DESC";
+        query += " ORDER BY is_wear_item DESC, created_at DESC";
     }
 
     query += " LIMIT ? OFFSET ?";

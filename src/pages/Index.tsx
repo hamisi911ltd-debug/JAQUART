@@ -6,11 +6,12 @@ import { BottomNav } from "@/components/BottomNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ProductCard } from "@/components/ProductCard";
 import { FlashCountdown } from "@/components/FlashCountdown";
-import { HotSaleBanner } from "@/components/HotSaleBanner";
-import { HotDealsCarousel } from "@/components/HotDealsCarousel";
 import { useSEO, SITE_URL } from "@/hooks/useSEO";
 import { Pagination } from "@/components/Pagination";
-import { categories, landRoverModels, getProductsPage, getProductsSync, transformDatabaseProduct, DEFAULT_PAGE_SIZE, type ProductWithCategory } from "@/data/products";
+import { categories, vehicleModels, getProductsPage, getProductsSync, getCategoryImages, transformDatabaseProduct, DEFAULT_PAGE_SIZE, type ProductWithCategory } from "@/data/products";
+
+// e.g. "Range Rover Sport" -> "range-rover-sport", "F-PACE" -> "f-pace"
+const modelSlug = (m: string) => m.toLowerCase().replace(/\s+/g, "-");
 
 declare global {
   interface Window { __early?: { mixed?: Promise<any>; trending?: Promise<any> } }
@@ -21,6 +22,9 @@ const Index = () => {
   const [productsHasMore, setProductsHasMore] = useState(false);
   const [productsPage, setProductsPage] = useState(1);
   const [flashDeals, setFlashDeals] = useState<ProductWithCategory[]>([]);
+  const [catImages, setCatImages] = useState<Record<string, string>>({});
+
+  useEffect(() => { getCategoryImages().then(setCatImages).catch(() => {}); }, []);
   // ONE category-mixed request feeds the Hot Deals cards, the first page of
   // "More to love" and the per-category photos (these used to be three
   // separate requests). The URL is also <link rel="preload">ed in index.html so
@@ -46,7 +50,6 @@ const Index = () => {
   useEffect(() => { loadHome(); }, [loadHome]);
 
   // Hot Deals cards — a category-mixed pool; each card flips to a new product.
-  const hotDeals = useMemo(() => homeMixed.slice(0, 40), [homeMixed]);
 
   // Flash deals = trending products, fetched broadly enough to spread
   // across several categories so they can be shown as one batch per
@@ -155,35 +158,67 @@ const Index = () => {
         {/* Real <h1> for the homepage — visually hidden (the header logo/tagline
             already carries this visually) but every page should have exactly
             one, and the homepage previously had none at all. */}
-        <h1 className="sr-only">Jaquart Auto Parts Limited — Genuine Land Rover Spare Parts, Shop Online</h1>
+        <h1 className="sr-only">Jaquart Auto Parts Limited — Genuine Land Rover & Jaguar Spare Parts, Shop Online</h1>
 
         {/* Shop by model — the fitment filter every Land Rover spares buyer
             actually needs, which neither general-retail competitors nor the
             dealer sites it's benchmarked against offer. */}
         <section className="py-1 pb-3">
-          <h2 className="mb-2.5 text-sm font-extrabold text-foreground">Shop by Model</h2>
+          <h2 className="mb-3 text-base font-extrabold text-foreground">Shop by Model</h2>
           <div className="-mx-4 overflow-x-auto scrollbar-hide px-4">
-            <div className="flex gap-2">
-              {landRoverModels.map((m) => (
+            <div className="flex gap-4">
+              {vehicleModels.map((m) => (
                 <Link
                   key={m}
                   to={`/search?fitment=${encodeURIComponent(m)}`}
-                  className="shrink-0 whitespace-nowrap rounded-full border border-border bg-card px-4 py-2 text-xs font-bold text-foreground shadow-card transition hover:border-accent hover:text-accent"
+                  className="group shrink-0 w-[220px] overflow-hidden rounded-2xl border border-border bg-card shadow-card transition hover:border-accent sm:w-[250px]"
                 >
-                  {m}
+                  <div className="h-[140px] w-full overflow-hidden bg-white sm:h-[160px]">
+                    <img
+                      src={`/images/vehicles/${modelSlug(m)}.jpg`}
+                      alt={m}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition group-hover:scale-105"
+                      onError={(e) => { e.currentTarget.style.display = "none"; }}
+                    />
+                  </div>
+                  <div className="px-3 py-2.5 text-center text-base font-bold text-foreground group-hover:text-accent">
+                    {m}
+                  </div>
                 </Link>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Hot Sale countdown banner */}
-        <div className="-mx-4 mb-3 overflow-hidden md:mx-0 md:rounded-xl">
-          <HotSaleBanner />
-        </div>
-
-        {/* Hot Deals — auto-advancing strip, right below the Hot Sale banner */}
-        <HotDealsCarousel products={hotDeals} />
+        {/* Shop by category — same image-card treatment as Shop by Model,
+            using a real in-stock product photo per category when one exists. */}
+        <section className="py-1 pb-3">
+          <h2 className="mb-3 text-base font-extrabold text-foreground">Shop by Category</h2>
+          <div className="-mx-4 overflow-x-auto scrollbar-hide px-4">
+            <div className="flex gap-4">
+              {categories.map((c) => (
+                <Link
+                  key={c.slug}
+                  to={`/category/${c.slug}`}
+                  className="group shrink-0 w-[180px] overflow-hidden rounded-2xl border border-border bg-card shadow-card transition hover:border-accent"
+                >
+                  <div className="h-[120px] w-full overflow-hidden bg-muted">
+                    <img
+                      src={catImages[c.slug] || c.img}
+                      alt={c.name}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="px-3 py-2.5 text-center text-sm font-bold leading-tight text-foreground group-hover:text-accent">
+                    {c.name}
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
 
         {/* Flash deals — one horizontally-scrollable batch per category */}
         {flashByCategory.length > 0 && (
@@ -205,17 +240,17 @@ const Index = () => {
               {flashByCategory.map(({ category, items }) => (
                 <div key={category.slug}>
                   <div className="mb-1.5 flex items-center justify-between">
-                    <h3 className="text-xs font-bold text-foreground">{category.name}</h3>
-                    <Link to={`/category/${category.slug}`} className="text-[11px] font-semibold text-accent">
+                    <h3 className="text-sm font-bold text-foreground">{category.name}</h3>
+                    <Link to={`/category/${category.slug}`} className="text-xs font-semibold text-accent">
                       See all
                     </Link>
                   </div>
                   {/* Phones: a side-scrolling strip. From tablet width up: ONE row that spreads
                       across the full width - as many cards as fit, no empty space at the end. */}
                   <div className="-mx-1 overflow-x-auto scrollbar-hide px-1 md:mx-0 md:overflow-hidden md:px-0">
-                    <div className="flex gap-2 md:grid md:grid-rows-1 md:auto-rows-[0] md:gap-x-2 md:gap-y-0 md:overflow-hidden md:[grid-template-columns:repeat(auto-fill,minmax(150px,1fr))]">
+                    <div className="flex gap-3 md:grid md:grid-rows-1 md:auto-rows-[0] md:gap-x-4 md:gap-y-0 md:overflow-hidden md:[grid-template-columns:repeat(auto-fill,minmax(200px,1fr))]">
                       {items.map((p) => (
-                        <div key={p.id} className="w-[148px] shrink-0 md:w-auto">
+                        <div key={p.id} className="w-[190px] shrink-0 md:w-auto">
                           <ProductCard p={p} />
                         </div>
                       ))}
@@ -239,7 +274,7 @@ const Index = () => {
             <p className="py-10 text-center text-sm text-muted-foreground">Loading products…</p>
           ) : (
             <>
-              <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-7 xl:grid-cols-8">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 md:gap-4 lg:grid-cols-5 xl:grid-cols-6">
                 {products.map((p, i) => (
                   <ProductCard key={p.id} p={p} priority={i < 6} />
                 ))}

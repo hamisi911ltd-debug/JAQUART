@@ -18,8 +18,12 @@ export interface Product {
   location?: { lat: number; lng: number };
   /** OEM/aftermarket part number, e.g. "LR051626". */
   partNumber?: string;
-  /** Land Rover model(s) this part fits, e.g. "Defender, Discovery" or "All models". */
+  /** Vehicle model(s) this part fits, e.g. "Land Rover: Defender, Discovery" or "Jaguar: All models". */
   fitment?: string;
+  /** Exactly where on the vehicle the part is fitted, e.g. "Front Left". */
+  position?: string;
+  /** True for a routine service/consumable item with an expected wear interval. */
+  isWearItem?: boolean;
   /** Set when sourced on order from a dropship supplier — different delivery
    * timeline than stock already in hand, so it's called out distinctly
    * rather than presented the same as a same-day-available item. */
@@ -45,6 +49,10 @@ export const ProductCard = ({ p, priority = false }: { p: Product; priority?: bo
   // If every photo of a product fails to load, hide the card rather than
   // showing a broken-image icon.
   if (photoFailed) return null;
+
+  // Brand line shown under the title, John Craddock style — derived from the
+  // fitment string, e.g. "Land Rover: Defender, Discovery" -> "Land Rover".
+  const brand = p.fitment?.split(":")[0]?.trim();
 
   return (
     <Link
@@ -78,19 +86,30 @@ export const ProductCard = ({ p, priority = false }: { p: Product; priority?: bo
 
       {/* Body sized by its text: no fixed heights, nothing left empty */}
       <div className="flex flex-1 flex-col gap-1 px-1.5 pb-2 pt-1.5">
-        <h3 className="line-clamp-2 overflow-hidden text-[12px] font-medium leading-[1.25] text-foreground/90 sm:text-[13px]">
-          {p.title}
+        <h3 className="line-clamp-2 overflow-hidden text-[14px] font-bold leading-[1.25] text-foreground sm:text-[15px]">
+          {p.partNumber && (
+            <span className="font-mono font-extrabold text-foreground">{p.partNumber} - </span>
+          )}
+          Genuine {p.title}
         </h3>
 
-        {p.partNumber && (
-          <div className="truncate font-mono text-[9.5px] font-semibold text-muted-foreground">
-            Part No. {p.partNumber}
-          </div>
+        {brand && (
+          <div className="truncate text-[12px] font-bold text-muted-foreground">{brand}</div>
+        )}
+
+        {p.position && (
+          <div className="truncate text-[11px] font-semibold text-muted-foreground">{p.position}</div>
         )}
 
         {p.fitment && (
-          <div className="truncate rounded bg-landrover-green/10 px-1 py-0.5 text-[9.5px] font-bold text-landrover-green">
+          <div className="truncate rounded bg-landrover-green/10 px-1 py-0.5 text-[11px] font-extrabold text-landrover-green">
             Fits: {p.fitment}
+          </div>
+        )}
+
+        {p.isWearItem && (
+          <div className="w-fit truncate rounded bg-accent/10 px-1.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-accent">
+            Service / Wear Item
           </div>
         )}
 
@@ -102,20 +121,20 @@ export const ProductCard = ({ p, priority = false }: { p: Product; priority?: bo
         )}
 
         <div className="mt-auto flex flex-wrap items-baseline gap-x-1.5 gap-y-0">
-          <span className="whitespace-nowrap text-[15px] font-semibold leading-tight text-red-600 sm:text-[16px]">
-            <span className="mr-0.5 text-[10px] font-medium">KES</span>
+          <span className="whitespace-nowrap text-[18px] font-extrabold leading-tight text-red-600 sm:text-[19px]">
+            <span className="mr-0.5 text-[12px] font-bold">KES</span>
             {p.price.toLocaleString()}
           </span>
           {hasWas && (
-            <span className="whitespace-nowrap text-[11px] leading-tight text-muted-foreground line-through">
+            <span className="whitespace-nowrap text-[13px] font-semibold leading-tight text-muted-foreground line-through">
               {p.oldPrice!.toLocaleString()}
             </span>
           )}
         </div>
 
         {p.rating ? (
-          <div className="flex items-center gap-0.5 text-[10px] leading-none text-muted-foreground">
-            <Star className="h-2.5 w-2.5 fill-warning text-warning" />
+          <div className="flex items-center gap-0.5 text-[12px] font-semibold leading-none text-muted-foreground">
+            <Star className="h-3 w-3 fill-warning text-warning" />
             {p.rating.toFixed(1)}
           </div>
         ) : null}

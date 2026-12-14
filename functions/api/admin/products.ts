@@ -136,6 +136,8 @@ export async function onRequestPost(context: { env: Env; request: Request }) {
       longitude?: number;
       fitment?: string;
       part_number?: string;
+      position?: string;
+      is_wear_item?: number;
     };
 
     if (!data.title || !data.description || !data.category || !data.price) {
@@ -154,8 +156,8 @@ export async function onRequestPost(context: { env: Env; request: Request }) {
     const now = new Date().toISOString();
 
     await env.DB.prepare(
-      `INSERT INTO products (id, seller_id, title, description, category, price, original_price, image_url, images, quantity_available, location, latitude, longitude, rating, reviews_count, fitment, part_number, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 0, ?, ?, ?, ?)`
+      `INSERT INTO products (id, seller_id, title, description, category, price, original_price, image_url, images, quantity_available, location, latitude, longitude, rating, reviews_count, fitment, part_number, position, is_wear_item, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 0, ?, ?, ?, ?, ?, ?)`
     ).bind(
       id,
       OWNER_ID,
@@ -172,6 +174,8 @@ export async function onRequestPost(context: { env: Env; request: Request }) {
       data.longitude || null,
       data.fitment || "All models",
       data.part_number || null,
+      data.position || null,
+      data.is_wear_item ? 1 : 0,
       now,
       now
     ).run();
@@ -302,7 +306,7 @@ export async function onRequestPut(context: { env: Env; request: Request }) {
 
   try {
     const body = await request.json();
-    const { id, is_available, title, description, category, price, original_price, image_url, images, quantity_available, location, latitude, longitude, fitment, part_number } = body;
+    const { id, is_available, title, description, category, price, original_price, image_url, images, quantity_available, location, latitude, longitude, fitment, part_number, position, is_wear_item } = body;
 
     if (!id) {
       return new Response(JSON.stringify({
@@ -341,7 +345,7 @@ export async function onRequestPut(context: { env: Env; request: Request }) {
       UPDATE products SET
         title = ?, description = ?, category = ?, price = ?, original_price = ?,
         image_url = ?, images = ?, quantity_available = ?, location = ?,
-        latitude = ?, longitude = ?, fitment = ?, part_number = ?, updated_at = CURRENT_TIMESTAMP
+        latitude = ?, longitude = ?, fitment = ?, part_number = ?, position = ?, is_wear_item = ?, updated_at = CURRENT_TIMESTAMP
       WHERE id = ?
     `).bind(
       title,
@@ -357,6 +361,8 @@ export async function onRequestPut(context: { env: Env; request: Request }) {
       longitude || null,
       fitment || "All models",
       part_number || null,
+      position || null,
+      is_wear_item ? 1 : 0,
       id
     ).run();
 

@@ -3,7 +3,7 @@ import { PageShell } from "@/components/PageShell";
 import { ProductCard } from "@/components/ProductCard";
 import { Pagination } from "@/components/Pagination";
 import { useState, useEffect } from "react";
-import { getProductsPage, landRoverModels, type ProductWithCategory, type GetProductsParams } from "@/data/products";
+import { getProductsPage, vehicleModels, type ProductWithCategory, type GetProductsParams } from "@/data/products";
 
 const SearchPage = () => {
   const [params, setParams] = useSearchParams();
@@ -34,7 +34,7 @@ const SearchPage = () => {
   }, [term, sort, fitment, page]);
 
   const getTitle = () => {
-    if (fitment) return `Land Rover ${fitment} parts`;
+    if (fitment) return `${fitment} parts`;
     if (term) return `Results for "${term}"`;
     if (sort === 'trending') return 'Trending Products';
     if (sort === 'newest') return 'Just Listed';
@@ -64,7 +64,7 @@ const SearchPage = () => {
       </form>
       <div className="mb-4 -mx-4 overflow-x-auto scrollbar-hide px-4">
         <div className="flex gap-2">
-          {landRoverModels.map((m) => (
+          {vehicleModels.map((m) => (
             <button
               key={m}
               onClick={() => toggleModel(m)}
@@ -85,7 +85,7 @@ const SearchPage = () => {
         <p className="rounded-xl bg-card p-8 text-center text-sm text-muted-foreground shadow-card">No matches. Try a different keyword.</p>
       ) : (
         <>
-          <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-4 md:grid-cols-6 md:gap-2 lg:grid-cols-7 xl:grid-cols-8">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 md:gap-4 lg:grid-cols-5 xl:grid-cols-6">
             {results.map((p) => <ProductCard key={p.id} p={p} />)}
           </div>
           <Pagination page={page} hasMore={hasMore} onChange={setPage} loading={loading} />

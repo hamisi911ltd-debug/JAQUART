@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { MessageCircle, ShieldCheck, Truck, Wallet } from "lucide-react";
-import { landRoverModels, categories } from "@/data/products";
+import { vehicleModels, categories } from "@/data/products";
 import { Logo } from "@/components/Logo";
 
 export const CONTACT_PHONE_DISPLAY = "0143 531 813";
@@ -27,8 +27,9 @@ export const SiteFooter = () => (
             <Logo />
           </div>
           <p className="mt-4 text-sm leading-relaxed text-primary-foreground/70">
-            Genuine and quality aftermarket spare parts for the full Land Rover range. We stock parts by model and
-            part number, deliver within Nairobi CBD and Mombasa CBD, and take secure M-Pesa payment on every order.
+            Genuine and quality aftermarket spare parts for the full Land Rover and Jaguar range. We stock parts by
+            model, position and part number, deliver within Nairobi CBD and Mombasa CBD, and take secure M-Pesa
+            payment on every order.
           </p>
           <a
             href={`https://wa.me/${CONTACT_WHATSAPP}`}
@@ -42,7 +43,7 @@ export const SiteFooter = () => (
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-accent">Shop by model</p>
             <ul className="mt-3 space-y-1.5 text-sm text-primary-foreground/80">
-              {landRoverModels.slice(0, 6).map((m) => (
+              {vehicleModels.slice(0, 6).map((m) => (
                 <li key={m}>
                   <Link to={`/search?fitment=${encodeURIComponent(m)}`} className="hover:text-white hover:underline">
                     {m}

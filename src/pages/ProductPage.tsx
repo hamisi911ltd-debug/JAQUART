@@ -1,6 +1,6 @@
 import { useNavigate, useParams, Link } from "react-router-dom";
 import { PageShell } from "@/components/PageShell";
-import { findProduct, products, categories } from "@/data/products";
+import { findProduct, getProducts, categories } from "@/data/products";
 import { ProductCard } from "@/components/ProductCard";
 import { sizedImage } from "@/lib/imageUrl";
 import { DELIVERY_NOTICE } from "@/data/deliveryAreas";
@@ -9,7 +9,7 @@ import { ShareProduct } from "@/components/ShareProduct";
 import { ProductDetails } from "@/components/ProductDetails";
 import { useShop } from "@/store/shop";
 import { useSEO, SITE_URL } from "@/hooks/useSEO";
-import { MapPin, ShieldCheck, Star, Truck, Wallet, Zap, User, ChevronLeft, ChevronRight, Boxes, ImagePlus, Loader2, X } from "lucide-react";
+import { MapPin, ShieldCheck, Star, Truck, Wallet, Zap, User, ChevronLeft, ChevronRight, Boxes, ImagePlus, Loader2, X, Wrench, Car, CheckCircle2 } from "lucide-react";
 import { compressReviewPhoto } from "@/lib/reviewPhoto";
 import { useState, useEffect, useRef } from "react";
 import { toast } from "sonner";
@@ -31,6 +31,7 @@ const ProductPage = () => {
   const [reviewPhotoUrl, setReviewPhotoUrl] = useState<string | null>(null);
   const [submittingReview, setSubmittingReview] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [related, setRelated] = useState<any[]>([]);
   const touchStartX = useRef<number | null>(null);
 
   // Admin WhatsApp number
@@ -46,6 +47,16 @@ const ProductPage = () => {
     };
     loadProduct();
   }, [id]);
+
+  // Related parts: other real, in-stock items from the same category.
+  useEffect(() => {
+    const loadRelated = async () => {
+      if (!p?.category) return;
+      const items = await getProducts({ category: p.category, limit: 12 });
+      setRelated(items.filter((x) => x.id !== p.id).slice(0, 6));
+    };
+    loadRelated();
+  }, [p?.category, p?.id]);
 
   // Load reviews for the product
   useEffect(() => {
@@ -197,7 +208,9 @@ const ProductPage = () => {
   }
 
   const discount = p.oldPrice ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
-  const related = products.filter((x) => x.category === p.category && x.id !== p.id).slice(0, 4);
+  const fitmentModels = p.fitment
+    ? p.fitment.split(":").slice(1).join(":").split(",").map((m: string) => m.trim()).filter(Boolean)
+    : [];
   
   // Get all images (main image + additional images if available)
   // The main photo is usually also the first of the gallery - list each photo once.
@@ -313,7 +326,17 @@ const ProductPage = () => {
           {/* Product Details */}
           <div className="flex flex-col gap-3 md:gap-4 max-w-full overflow-hidden min-w-0">
             <div className="min-w-0">
-              <h1 className="text-xl md:text-2xl font-extrabold text-foreground break-words">{p.title}</h1>
+              <h1 className="text-xl md:text-2xl font-extrabold text-foreground break-words">
+                {p.partNumber && (
+                  <span className="font-mono">{p.partNumber} - </span>
+                )}
+                Genuine {p.title}
+              </h1>
+              {p.fitment?.split(":")[0]?.trim() && (
+                <div className="mt-0.5 text-sm font-medium text-muted-foreground">
+                  {p.fitment.split(":")[0].trim()}
+                </div>
+              )}
               <div className="mt-2 flex items-center gap-3 text-sm text-muted-foreground flex-wrap">
                 {p.rating > 0 && (
                   <span className="flex items-center gap-1"><Star className="h-4 w-4 fill-warning text-warning" /> {Number(p.rating).toFixed(1)}</span>
@@ -331,21 +354,67 @@ const ProductPage = () => {
               </div>
             )}
 
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="inline-flex items-center gap-1 rounded-full bg-accent/10 px-2.5 py-1 text-[11px] font-bold text-accent">
-              <Boxes className="h-3 w-3" /> Quality Checked
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="group inline-flex items-center gap-1.5 rounded-full border border-landrover-green/25 bg-landrover-green/10 px-3 py-1.5 text-[11px] font-bold text-landrover-green shadow-sm transition-transform hover:scale-105">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-landrover-green opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-landrover-green" />
+              </span>
+              <ShieldCheck className="h-3.5 w-3.5" /> Quality Checked
             </span>
             {p.partNumber && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-1 font-mono text-[11px] font-bold text-foreground">
-                Part No. {p.partNumber}
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/15 bg-primary/5 px-3 py-1.5 font-mono text-[11px] font-bold text-primary shadow-sm transition-transform hover:scale-105">
+                <Boxes className="h-3.5 w-3.5" /> Part No. {p.partNumber}
+              </span>
+            )}
+            {p.isWearItem && (
+              <span className="inline-flex items-center gap-1.5 rounded-full gradient-flash px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-white shadow-accent transition-transform hover:scale-105">
+                <Zap className="h-3.5 w-3.5" /> Service / Wear Item
               </span>
             )}
           </div>
 
-          {p.fitment && (
-            <div className="rounded-xl bg-landrover-green/10 p-3 text-sm">
-              <span className="font-bold text-landrover-green">Fits: </span>
-              <span className="text-foreground">{p.fitment}</span>
+          {p.position && (
+            <div className="relative overflow-hidden rounded-2xl border border-landrover-green/20 bg-gradient-to-br from-landrover-green/10 via-landrover-green/5 to-transparent p-4 shadow-sm">
+              <div className="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-landrover-green/10 blur-xl" />
+              <div className="relative flex items-start gap-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-landrover-green text-white shadow-md">
+                  <Wrench className="h-4 w-4" />
+                </span>
+                <div>
+                  <div className="text-[11px] font-extrabold uppercase tracking-wide text-landrover-green">Fitting Position</div>
+                  <div className="text-sm font-bold text-foreground">{p.position}</div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {fitmentModels.length > 0 && (
+            <div className="overflow-hidden rounded-2xl border border-border shadow-sm">
+              <div className="flex items-center justify-between gap-2 bg-primary px-4 py-3">
+                <h3 className="flex items-center gap-2 text-sm font-extrabold text-primary-foreground">
+                  <Car className="h-4 w-4" /> Vehicle Fitment
+                </h3>
+                <span className="rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-bold text-primary-foreground">
+                  Fits {fitmentModels.length} model{fitmentModels.length > 1 ? "s" : ""}
+                </span>
+              </div>
+              <div className="grid grid-cols-2 gap-2 bg-card p-3">
+                {fitmentModels.map((model: string, i: number) => (
+                  <div
+                    key={i}
+                    className="group rounded-xl border border-border bg-background px-3 py-2.5 transition-all hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-accent"
+                  >
+                    <div className="flex items-start gap-1.5">
+                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" />
+                      <div>
+                        <div className="text-sm font-bold leading-tight text-foreground">{model}</div>
+                        <div className="text-xs text-muted-foreground">All engines</div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           )}
 
@@ -654,8 +723,8 @@ const ProductPage = () => {
 
       {related.length > 0 && (
         <section className="mt-6 md:mt-10">
-          <h2 className="mb-3 text-lg font-extrabold">You might also like</h2>
-          <div className="grid grid-cols-2 gap-1 md:grid-cols-6 md:gap-2">
+          <h2 className="mb-3 text-lg font-extrabold">Related Parts</h2>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 md:gap-4 lg:grid-cols-6">
             {related.map((r) => <ProductCard key={r.id} p={r} />)}
           </div>
         </section>

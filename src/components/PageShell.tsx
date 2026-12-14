@@ -22,8 +22,8 @@ export const PageShell = ({ title, children, back = true, seoTitle, noIndex = fa
   return (
     <div className="min-h-screen bg-background pb-24">
       <TopBar />
-      <main className="mx-auto max-w-7xl px-4 py-5">
-        <div className="mb-4 flex items-center gap-3">
+      <main className="mx-auto max-w-7xl px-4 py-3 md:py-5">
+        <div className={`flex items-center gap-3 ${title ? "mb-4" : "mb-2"}`}>
           {back && (
             <button onClick={() => navigate(-1)} aria-label="Back" className="flex h-9 w-9 items-center justify-center rounded-full bg-muted hover:bg-secondary">
               <ArrowLeft className="h-4 w-4" />

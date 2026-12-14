@@ -22,8 +22,8 @@ const categories = [
   { slug: "wheels", name: "Wheels, Tyres & Accessories" },
 ];
 
-// Kept in sync with landRoverModels in src/data/products.ts.
-const landRoverModels = [
+// Kept in sync with vehicleModels in src/data/products.ts.
+const vehicleModels = [
   "Defender",
   "Discovery",
   "Discovery Sport",
@@ -32,6 +32,12 @@ const landRoverModels = [
   "Range Rover Evoque",
   "Range Rover Velar",
   "Freelander",
+  "XE",
+  "XF",
+  "XJ",
+  "F-PACE",
+  "F-TYPE",
+  "E-PACE",
 ];
 
 const AdminProductForm = () => {
@@ -50,6 +56,8 @@ const AdminProductForm = () => {
     location: null as { lat: number; lng: number } | null,
     fitment: ["All models"] as string[],
     partNumber: "",
+    position: "",
+    isWearItem: false,
   });
 
   const [photoUrls, setPhotoUrls] = useState<string[]>([]);
@@ -94,6 +102,8 @@ const AdminProductForm = () => {
             ? product.fitment.split(",").map((m: string) => m.trim()).filter(Boolean)
             : ["All models"],
           partNumber: product.part_number || "",
+          position: product.position || "",
+          isWearItem: !!product.is_wear_item,
         });
         setPhotoUrls(images);
       } catch (error) {
@@ -171,6 +181,8 @@ const AdminProductForm = () => {
         longitude: form.location?.lng || null,
         fitment: form.fitment.length > 0 ? form.fitment.join(", ") : "All models",
         part_number: form.partNumber.trim() || null,
+        position: form.position.trim() || null,
+        is_wear_item: form.isWearItem ? 1 : 0,
       };
 
       const response = isEdit
@@ -272,14 +284,34 @@ const AdminProductForm = () => {
             />
           </Field>
 
-          <Field label="Part Number">
+          <div className="grid gap-4 md:grid-cols-2">
+            <Field label="Part Number">
+              <input
+                value={form.partNumber}
+                onChange={(e) => setForm({ ...form, partNumber: e.target.value })}
+                placeholder="e.g. LR051626"
+                className="input font-mono"
+              />
+            </Field>
+            <Field label="Position on Vehicle">
+              <input
+                value={form.position}
+                onChange={(e) => setForm({ ...form, position: e.target.value })}
+                placeholder="e.g. Front Left"
+                className="input"
+              />
+            </Field>
+          </div>
+
+          <label className="flex items-center gap-2 text-sm font-medium text-foreground">
             <input
-              value={form.partNumber}
-              onChange={(e) => setForm({ ...form, partNumber: e.target.value })}
-              placeholder="e.g. LR051626"
-              className="input font-mono"
+              type="checkbox"
+              checked={form.isWearItem}
+              onChange={(e) => setForm({ ...form, isWearItem: e.target.checked })}
+              className="h-4 w-4 rounded border-border"
             />
-          </Field>
+            Routine service / wear item (filters, pads, bushings, fluids, belts)
+          </label>
 
           <div className="grid gap-4 md:grid-cols-2">
             <Field label="Current Price (KES)">
@@ -346,7 +378,7 @@ const AdminProductForm = () => {
               >
                 All models
               </button>
-              {landRoverModels.map((m) => (
+              {vehicleModels.map((m) => (
                 <button
                   key={m}
                   type="button"
