@@ -40,7 +40,7 @@ const badgeStyles: Record<string, string> = {
 // Laid out like a marketplace listing (AliExpress-style): photo with a discount tag
 // in its corner, a two-line name in normal weight, then the price in red with the
 // crossed-out original price right beside it. Tap anywhere to open the product.
-export const ProductCard = ({ p, priority = false, compact = false }: { p: Product; priority?: boolean; compact?: boolean }) => {
+export const ProductCard = ({ p, priority = false }: { p: Product; priority?: boolean }) => {
   const [photoFailed, setPhotoFailed] = useState(false);
   // A crossed-out price is only ever a REAL original price; nothing is invented.
   const hasWas = !!p.oldPrice && p.oldPrice > p.price;
@@ -85,35 +85,35 @@ export const ProductCard = ({ p, priority = false, compact = false }: { p: Produ
       </div>
 
       {/* Body sized by its text: no fixed heights, nothing left empty */}
-      <div className={`flex flex-1 flex-col gap-1 px-1.5 ${compact ? "pb-1.5 pt-1" : "pb-2 pt-1.5"}`}>
-        <h3 className={`overflow-hidden font-bold text-foreground ${compact ? "line-clamp-1 text-[12px] leading-[1.2]" : "line-clamp-2 text-[14px] leading-[1.25] sm:text-[15px]"}`}>
+      <div className="flex flex-1 flex-col gap-1 px-1.5 pb-2 pt-1.5">
+        <h3 className="line-clamp-2 overflow-hidden text-[14px] font-bold leading-[1.25] text-foreground sm:text-[15px]">
           {p.partNumber && (
             <span className="font-mono font-extrabold text-foreground">{p.partNumber} - </span>
           )}
           Genuine {p.title}
         </h3>
 
-        {!compact && brand && (
+        {brand && (
           <div className="truncate text-[12px] font-bold text-muted-foreground">{brand}</div>
         )}
 
-        {!compact && p.position && (
+        {p.position && (
           <div className="truncate text-[11px] font-semibold text-muted-foreground">{p.position}</div>
         )}
 
-        {!compact && p.fitment && (
+        {p.fitment && (
           <div className="truncate rounded bg-landrover-green/10 px-1 py-0.5 text-[11px] font-extrabold text-landrover-green">
             Fits: {p.fitment}
           </div>
         )}
 
-        {!compact && p.isWearItem && (
+        {p.isWearItem && (
           <div className="w-fit truncate rounded bg-accent/10 px-1.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-accent">
             Service / Wear Item
           </div>
         )}
 
-        {!compact && p.shippingNote && (
+        {p.shippingNote && (
           <div className="flex items-center gap-1 text-[9px] font-semibold text-accent">
             <Truck className="h-2.5 w-2.5 shrink-0" />
             <span className="truncate">Ships in 2-4 weeks</span>
@@ -121,18 +121,18 @@ export const ProductCard = ({ p, priority = false, compact = false }: { p: Produ
         )}
 
         <div className="mt-auto flex flex-wrap items-baseline gap-x-1.5 gap-y-0">
-          <span className={`whitespace-nowrap font-extrabold leading-tight text-red-600 ${compact ? "text-[14px]" : "text-[18px] sm:text-[19px]"}`}>
+          <span className="whitespace-nowrap text-[18px] font-extrabold leading-tight text-red-600 sm:text-[19px]">
             <span className="mr-0.5 text-[12px] font-bold">KES</span>
             {p.price.toLocaleString()}
           </span>
-          {hasWas && !compact && (
+          {hasWas && (
             <span className="whitespace-nowrap text-[13px] font-semibold leading-tight text-muted-foreground line-through">
               {p.oldPrice!.toLocaleString()}
             </span>
           )}
         </div>
 
-        {!compact && p.rating ? (
+        {p.rating ? (
           <div className="flex items-center gap-0.5 text-[12px] font-semibold leading-none text-muted-foreground">
             <Star className="h-3 w-3 fill-warning text-warning" />
             {p.rating.toFixed(1)}

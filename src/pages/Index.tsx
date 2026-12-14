@@ -7,10 +7,11 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { ProductCard } from "@/components/ProductCard";
 import { useSEO, SITE_URL } from "@/hooks/useSEO";
 import { Pagination } from "@/components/Pagination";
-import { vehicleModels, getProducts, getProductsPage, getProductsSync, transformDatabaseProduct, DEFAULT_PAGE_SIZE, type ProductWithCategory } from "@/data/products";
+import { categories, vehicleModels, getProducts, getProductsPage, getProductsSync, transformDatabaseProduct, DEFAULT_PAGE_SIZE, type ProductWithCategory } from "@/data/products";
 
 // e.g. "Range Rover Sport" -> "range-rover-sport", "F-PACE" -> "f-pace"
 const modelSlug = (m: string) => m.toLowerCase().replace(/\s+/g, "-");
+const categoryName = (slug: string) => categories.find((c) => c.slug === slug)?.name ?? slug;
 
 // Groups one model's already category-sorted results (sort=grouped) into
 // {category, items}[] via a linear scan, the same way SearchPage does for
@@ -190,39 +191,44 @@ const Index = () => {
           </div>
         </section>
 
-        {/* Shop by model, model by model: one vehicle at a time. Each
-            vehicle's parts (still ordered by system — engine, suspension,
-            brakes...) are packed into a fixed 3-row horizontally-scrolling
-            block instead of one vertical row per category, so browsing all
-            17 models no longer means a huge amount of vertical scrolling —
-            every model takes the same, small amount of page height, however
-            many parts or categories it has. */}
-        {modelSections.map(({ model, groups }) => {
-          const items = groups.flatMap((g) => g.items);
-          return (
-            <section key={model} className="mb-4 rounded-xl bg-card p-3 shadow-card">
-              <div className="mb-2 flex items-center justify-between gap-2">
-                <h2 className="text-base font-extrabold text-foreground">{model}</h2>
-                <Link to={`/search?fitment=${encodeURIComponent(model)}`} className="flex shrink-0 items-center text-xs font-bold text-accent">
-                  See all <ChevronRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-              {/* Fixed 3 rows, flowing into columns, horizontally scrollable.
-                  Compact cards (no fitment/position/rating lines) keep each
-                  row short, so 3 of them stay a small, fixed height no
-                  matter how many parts or categories this model has. */}
-              <div className="-mx-1 overflow-x-auto scrollbar-hide px-1">
-                <div className="grid grid-flow-col grid-rows-3 gap-2" style={{ width: "max-content" }}>
-                  {items.map((p) => (
-                    <div key={p.id} className="w-[108px]">
-                      <ProductCard p={p} compact />
+        {/* Shop by model, model by model: one vehicle at a time, all of
+            its parts grouped by system (engine, suspension, brakes...)
+            before moving to the next vehicle — the same "pick a vehicle,
+            see all its parts by system" view /search?fitment=X uses,
+            repeated down the page per model instead of a flat mixed feed. */}
+        {modelSections.map(({ model, groups }) => (
+          <section key={model} className="mb-6 rounded-xl bg-card p-3 shadow-card">
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <h2 className="text-base font-extrabold text-foreground">{model}</h2>
+              <Link to={`/search?fitment=${encodeURIComponent(model)}`} className="flex shrink-0 items-center text-xs font-bold text-accent">
+                See all <ChevronRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+            <div className="space-y-4">
+              {groups.map((g) => (
+                <div key={g.category}>
+                  <div className="mb-1.5 flex items-center justify-between">
+                    <h3 className="text-sm font-bold text-foreground">{categoryName(g.category)}</h3>
+                    <Link to={`/category/${g.category}`} className="text-xs font-semibold text-accent">
+                      See all
+                    </Link>
+                  </div>
+                  {/* Phones: a side-scrolling strip. From tablet width up: ONE row that spreads
+                      across the full width - as many cards as fit, no empty space at the end. */}
+                  <div className="-mx-1 overflow-x-auto scrollbar-hide px-1 md:mx-0 md:overflow-hidden md:px-0">
+                    <div className="flex gap-3 md:grid md:grid-rows-1 md:auto-rows-[0] md:gap-x-4 md:gap-y-0 md:overflow-hidden md:[grid-template-columns:repeat(auto-fill,minmax(200px,1fr))]">
+                      {g.items.map((p) => (
+                        <div key={p.id} className="w-[190px] shrink-0 md:w-auto">
+                          <ProductCard p={p} />
+                        </div>
+                      ))}
                     </div>
-                  ))}
+                  </div>
                 </div>
-              </div>
-            </section>
-          );
-        })}
+              ))}
+            </div>
+          </section>
+        ))}
 
         {/* More to love feed */}
         <section className="pb-6">
