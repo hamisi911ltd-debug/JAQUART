@@ -1,4 +1,4 @@
-// Product photo URLs come in three shapes; this picks the right size of each.
+// Product photo URLs come in four shapes; this picks the right size of each.
 //
 //  1. Our own storage, two sizes:  /api/images/products/<name>-1200-<rand>.webp
 //     (the product page size) with a card-size twin at  ...-400-<rand>.webp
@@ -7,11 +7,16 @@
 //     serve a right-sized copy (see functions/api/images/products/[[key]].ts).
 //  3. The source site's image server (https://img.kilimall.com/...), which we
 //     only reach through the allow-listed relay /api/img (cached 30 days).
+//  4. Scraped parts photos checked straight into /images/parts/<sku>.jpg at
+//     full (~1000x1000) resolution - every one of those also has a pre-built
+//     ...-400.jpg twin sitting next to it, so a card can ask for that instead
+//     of downloading the full-size original it doesn't need.
 //
 // Anything else (placeholder, other hosts) is returned untouched.
 const PLACEHOLDER = "/placeholder.svg";
 const SOURCE_HOST = /^https:\/\/(img|image)\.kilimall\.com\//;
 const LEGACY_STORED = /^\/api\/images\/products\/km-\d+-\d+o?-[a-z0-9]+\.\w+$/i;
+const LOCAL_PART_PHOTO = /^\/images\/parts\/([^/]+)\.(jpe?g|png|webp)$/i;
 
 export const sizedImage = (url: string | undefined | null, width: number): string => {
   if (!url) return PLACEHOLDER;
@@ -22,6 +27,10 @@ export const sizedImage = (url: string | undefined | null, width: number): strin
   }
   if (SOURCE_HOST.test(url)) {
     return `/api/img?u=${encodeURIComponent(url.split("?")[0])}&w=${width}`;
+  }
+  const localMatch = url.match(LOCAL_PART_PHOTO);
+  if (localMatch && width <= 600 && !localMatch[1].endsWith("-400")) {
+    return `/images/parts/${localMatch[1]}-400.${localMatch[2]}`;
   }
   return url;
 };
