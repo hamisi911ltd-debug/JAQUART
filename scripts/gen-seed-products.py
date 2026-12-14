@@ -118,9 +118,20 @@ PRODUCTS = [
     ("Ignition Coil — Freelander 2 (NGK)", "LR002954", "electrical", "Land Rover: Freelander 2 (LR2)",
      "Engine, per cylinder", 8236, 10295, True, "NGK ignition coil, direct replacement."),
 
-    # --- Filters & Fluids (1) ---
+    # --- Filters & Fluids (3) ---
     ("Oil Filter Kit — Hengst", "E202H01D34", "filters", "Land Rover: All models (BMW-sourced diesel engines)",
      "Engine", 2204, 2755, True, "Hengst oil filter kit for shared BMW-sourced diesel engines."),
+    ("Fuel Filter", "LR009705", "filters", "Land Rover: Discovery 3, Discovery 4, Range Rover Sport",
+     "Engine, Fuel Line", 6200, 8500, True, "Fuel filter, direct OE-spec replacement."),
+    ("Air Filter — MAHLE", "LR152100", "filters", "Land Rover: Defender (L663), Range Rover, Range Rover Sport",
+     "Engine Bay, Intake", 2500, None, True, "MAHLE air filter element, genuine fit."),
+
+    # --- Wheels, Tyres & Accessories (2) ---
+    ("Spare Tyre Winch — Anti-Theft", "LR024145", "wheels", "Land Rover: Discovery 3, Discovery 4, Range Rover Sport",
+     "Underbody, Spare Wheel Carrier", 16000, 18500, False, "Anti-theft spare tyre winch mechanism for the underslung spare wheel carrier."),
+    ("Wheel Nuts — Alloy Stainless Steel Set", "LR068126", "wheels",
+     "Land Rover: Discovery 3, Discovery 4, Range Rover, Range Rover Sport",
+     "Wheel Hub", 700, None, True, "M14x1.5 alloy stainless steel wheel nut, 60-degree seat."),
 ]
 
 def esc(s):

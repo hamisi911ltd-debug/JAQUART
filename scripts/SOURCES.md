@@ -118,3 +118,32 @@ reseeded — they had slipped past the subagent's own vetting pass:
 Lesson for future passes: a subagent's own report saying "no watermark" is
 not sufficient — every new image still needs a direct visual open-and-check
 in the owner's own session before being wired into the seed script.
+
+## 2026-12-14 — betalogic.co.ke pass (Wheels, Tyres & Accessories + Filters & Fluids)
+
+fixautopart.co.ke's Land Rover catalogue was already confirmed exhaustively
+searched (no real wheel/tyre/rim product exists there; Filters & Fluids only
+had one AdBlue fluid + one oil filter kit). This pass used betalogic.co.ke
+instead — previously bot-blocked for automated `curl`/`WebFetch`, but
+reachable through the Chrome browser extension's real browser session.
+Searched `?s=wheel`, `?s=wheel+nut`, `?s=tyre`, `?s=LR009705`, `?s=LR152100`
+across betalogic.co.ke's ~380 Land Rover parts. Four candidates accepted,
+each visually checked for watermarks (none found — only genuine
+manufacturer markings, e.g. "LAND ROVER" cast into the fuel filter cap and
+"MAHLE LX 4397 Made in Austria" printed on the air filter):
+
+- `LR024145` — Spare Tyre Winch (Anti-Theft). Fits Discovery 3, Discovery 4,
+  Range Rover Sport (L320). Category: wheels.
+- `LR068126` — Wheel Nuts, alloy stainless steel, M14x1.5. Fits Discovery 3,
+  Discovery 4, Range Rover, Range Rover Sport. Category: wheels.
+- `LR009705` — Fuel Filter. Fits Discovery 3, Discovery 4, Range Rover Sport.
+  Category: filters.
+- `LR152100` — Air Filter (MAHLE). Fits Defender (L663), Range Rover, Range
+  Rover Sport. Category: filters.
+
+Images were captured by navigating a Chrome tab directly to each
+betalogic.co.ke image URL (direct `curl` download is bot-blocked there,
+same as noted above for betalogic.co.ke/polishventure.com) and
+screenshotting it, then cropped/resized to 1000×1000 to match the existing
+product-photo convention. All four read back and visually confirmed clean
+before being wired into `scripts/gen-seed-products.py`.
