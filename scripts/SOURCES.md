@@ -219,3 +219,67 @@ Each was fetched via Commons' `Special:FilePath` redirect, screenshotted,
 auto-cropped to remove the browser's letterboxing, and saved without
 further re-cropping (these are landscape hero shots for "Shop by Model"
 cards, not the square product-photo convention used for parts).
+
+## 2026-12-15 — major Land Rover inventory expansion (54 new items)
+
+A subagent did a full page-by-page sweep of betalogic.co.ke's entire catalogue
+(~380 Land Rover products across 16 listing pages, not just keyword search),
+staging 57 candidates with photos via the Chrome browser extension (plain
+`curl`/`WebFetch` is still bot-blocked there). fixautopart.co.ke was
+spot-checked rather than re-crawled, since prior passes already confirmed its
+catalogue exhausted for wheels/tyres and thin for filters/interior.
+
+Every staged photo was then personally re-opened and checked in this session
+before anything was wired into the catalogue — per the standing policy that a
+subagent's own "no watermark" report is not sufficient on its own. This
+caught a real defect the subagent's own report didn't catch: every staged
+photo had the browser's mouse cursor arrow baked into the image (consistently
+at the same screen position, from the capture method used), which was fixed
+by inpainting that exact patch out of all 57 images (OpenCV `cv2.inpaint`,
+Telea algorithm) before any further review.
+
+**Rejected after personal review (3, in addition to the subagent's own 2
+rejections):**
+- `LR077702` (Radiator Hose) — claimed genuine Land Rover retail packaging
+  strip, but the tag text is too blurry/low-resolution in the source photo to
+  actually read and confirm — rejected since the claim can't be visually
+  verified, not because it's confirmed bad.
+- `DNJ000081` (Headlight Washer Jet) — the site's own image filename
+  (`DNJ000091.jpg`) is one digit off from the listed part number
+  (`DNJ000081`); dropped rather than risk listing a part under the wrong SKU.
+- `LR032632` (Panoramic Roof Glass) — background is a warehouse/cardboard
+  setting, not plain white; every other product photo in the catalogue has a
+  plain white background, so this was dropped for visual consistency rather
+  than made an exception for a single high-value item.
+- Two composite source images (`LR006349`, `XFG000062`) that the subagent had
+  pre-cropped to remove a lifestyle-photo portion were re-checked: one crop
+  was clean, the other (`XFG000062`) still had a visible sliver of the other
+  photo at the edge and was re-cropped tighter before acceptance.
+
+**Accepted: 54 new products**, bringing the catalogue from 124 to 178 items:
+- Cooling System: 17 (was 1 item — radiators, hoses, water pumps, thermostat
+  housings, coolant expansion tanks)
+- Electrical & Lighting: 16 (mirrors, fog light covers, tailgate switches,
+  washer jets, door speaker, window switches)
+- Filters & Fluids: 10 (oil/fuel/pollen filters, several showing genuine
+  "LAND ROVER" or co-branded "JAGUAR"/"LAND ROVER" markings cast or printed
+  directly on the part — manufacturer's own marking, not a reseller
+  watermark, per policy)
+- Body & Exterior: 4 (door handle cover, bumper grille, front grille, tow
+  hook cover)
+- Transmission & Drivetrain: 1 (front wheel hub — categorized under
+  Transmission per the existing convention that groups wheel bearings/hubs
+  there rather than under Wheels/Tyres)
+- Interior & Trim: 3 (seat belt buckles — was only 2 items in the whole
+  catalogue before this)
+- Engine Parts: 3 (spark plugs, wear items)
+
+A few source-site quirks carried over faithfully rather than treated as
+errors: the site reuses one photo across mirrored-pair SKUs in a handful of
+cases (`LR009291`/`LR009305`, `LR051336`/`LR051337`,
+`YUD500950PVJ`/`YUD501570PVJ`, `LR032080`/`LR025605`) and across two listings
+where one SKU's image filename doesn't match its own part number but clearly
+shows the same part style (`PCF500050` serves `LR020367.jpg`,
+`LR025965` serves `LR025955.jpg`, `XQM500300` serves `XQM500290.jpg`,
+`LR013883` serves `LR086040-Switch.jpg`) — these were kept since the part
+itself is correctly identified, only the source site's own filename differs.
