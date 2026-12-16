@@ -364,7 +364,7 @@ describe("WhatsApp receipt after payment", () => {
       .filter((c) => String(c[0]).includes("api.twilio.com"))
       .map((c) => new URLSearchParams(String((c[1] as any).body)));
     // the shop owner is messaged too, with client details and the original Kilimall link
-    const adminMsg = bodies.find((b) => b.get("To") === "whatsapp:+254143531813");
+    const adminMsg = bodies.find((b) => b.get("To") === "whatsapp:+254743308687");
     expect(adminMsg).toBeTruthy();
     expect(adminMsg!.get("Body")).toContain("PAID ORDER");
     expect(adminMsg!.get("Body")).toContain("Kimathi House, Nairobi CBD");

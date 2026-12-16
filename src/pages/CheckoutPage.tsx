@@ -1,101 +1,16 @@
-import { useState, useEffect, type FormEvent } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { toast } from "sonner";
 import { PageShell } from "@/components/PageShell";
 import { useShop } from "@/store/shop";
-import { CheckCircle2, MapPin, Loader2, Smartphone, Download, AlertTriangle } from "lucide-react";
-import { OrderPayment } from "@/components/OrderPayment";
-import { downloadReceipt, type ReceiptData } from "@/lib/receipt";
-import { DELIVERY_AREAS, DELIVERY_COUNTIES, DELIVERY_FEE, DELIVERY_NOTICE, isValidKenyanPhone } from "@/data/deliveryAreas";
-
-const DETAILS_KEY = "jaquart_delivery_details";
-const fieldClass = "w-full rounded-lg border border-border bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary/40";
-
-interface Order {
-  id: string;
-  orderNumber: string;
-  customer: {
-    name: string;
-    email: string;
-    phone: string;
-  };
-  items: Array<{
-    productId: string;
-    productTitle: string;
-    price: number;
-    quantity: number;
-    seller?: {
-      name: string;
-      email: string;
-      phone: string;
-      campus: string;
-    };
-  }>;
-  total: number;
-  deliveryAddress: string;
-  location?: { lat: number; lng: number };
-  status: 'pending' | 'processing' | 'shipped' | 'delivered' | 'cancelled';
-  createdAt: string;
-  updatedAt: string;
-}
+import { CheckCircle2, MessageCircle } from "lucide-react";
+import { CONTACT_WHATSAPP } from "@/components/SiteFooter";
 
 const CheckoutPage = () => {
-  const { cart, cartTotal, clearCart, removeFromCart, user } = useShop();
+  const { cart, cartTotal, clearCart } = useShop();
   const navigate = useNavigate();
-  // Delivery details, collected the way Kilimall's checkout does: who is
-  // receiving it, how to reach them, and exactly where it's going.
-  const saved = (() => {
-    try { return JSON.parse(localStorage.getItem(DETAILS_KEY) || "{}"); } catch { return {}; }
-  })();
-  const [recipientName, setRecipientName] = useState<string>(saved.recipientName || user?.name || "");
-  const [phone, setPhone] = useState<string>(saved.phone || user?.phone || "");
-  const [altPhone, setAltPhone] = useState<string>(saved.altPhone || "");
-  // A county saved from an earlier order that we no longer deliver to is dropped.
-  const [county, setCounty] = useState<string>((DELIVERY_COUNTIES as readonly string[]).includes(saved.county) ? saved.county : "");
-  // Delivery is to the CBD of the chosen city, so there is no separate town to type.
-  const town = "CBD";
-  const [address, setAddress] = useState<string>(saved.address || "");
-  const [deliveryNote, setDeliveryNote] = useState("");
-  const [done, setDone] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-  const [orderNumber, setOrderNumber] = useState("");
-  const [orderId, setOrderId] = useState("");
-  const [receipt, setReceipt] = useState<ReceiptData | null>(null);
-  // Live check of every cart item against the original listing, so the customer knows before paying.
-  const [stockCheck, setStockCheck] = useState<{ state: "checking" | "done"; soldOut: Array<{ id: string; title: string }> }>({ state: "checking", soldOut: [] });
-  const cartKey = cart.map((c) => c.product.id).join(",");
-  useEffect(() => {
-    if (!cartKey) return;
-    let cancelled = false;
-    setStockCheck({ state: "checking", soldOut: [] });
-    fetch("/api/availability", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ product_ids: cartKey.split(",") }),
-    })
-      .then((r) => (r.ok ? r.json() : { items: [] }))
-      .then((data) => {
-        if (cancelled) return;
-        const soldOut = (data.items || [])
-          .filter((i: { status: string }) => i.status === "unavailable")
-          .map((i: { product_id: string; title: string }) => ({ id: i.product_id, title: i.title }));
-        setStockCheck({ state: "done", soldOut });
-      })
-      .catch(() => { if (!cancelled) setStockCheck({ state: "done", soldOut: [] }); });
-    return () => { cancelled = true; };
-  }, [cartKey]);
+  const [sent, setSent] = useState(false);
 
-  const ADMIN_WHATSAPP = "254143531813";
-
-  // Flat delivery fee on every order.
-  const getDeliveryFee = (subtotal: number): number => (subtotal > 0 ? DELIVERY_FEE : 0);
-
-  const deliveryFee = getDeliveryFee(cartTotal);
-  const orderTotal = cartTotal + deliveryFee;
-
-  // No longer needed: getCurrentLocation and openLocationSettings are handled by LocationPicker
-
-  if (cart.length === 0 && !done) {
+  if (cart.length === 0 && !sent) {
     return (
       <PageShell title="Checkout" noIndex>
         <p className="rounded-xl bg-card p-6 text-center text-sm text-muted-foreground shadow-card">Your cart is empty.</p>
@@ -103,66 +18,18 @@ const CheckoutPage = () => {
     );
   }
 
-  if (done) {
+  if (sent) {
     return (
-      <PageShell title="Order confirmed" noIndex>
+      <PageShell title="Order sent" noIndex>
         <div className="rounded-2xl bg-card p-8 text-center shadow-elevated">
           <CheckCircle2 className="mx-auto h-14 w-14 text-success" />
           <h2 className="mt-3 text-xl font-extrabold">Asante sana!</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Order #{orderNumber} has been placed successfully!
+            Your order was opened in WhatsApp. Send the message and our team will confirm availability, payment and delivery with you directly there.
           </p>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Enter your M-Pesa PIN on the prompt we sent to your phone. Your order is confirmed once the payment goes through.
-          </p>
-          {orderId && (
-            <div className="mt-4">
-              <OrderPayment
-                orderId={orderId}
-                autoStart
-                onPaid={() => setReceipt((r) => {
-                  if (!r) return r;
-                  const paidReceipt = { ...r, paid: true };
-                  downloadReceipt(paidReceipt).catch(() => {});
-                  return paidReceipt;
-                })}
-              />
-            </div>
-          )}
-          {receipt && (
-            <p className="mt-3 text-xs text-muted-foreground">
-              We will also send your receipt to your WhatsApp as soon as the payment is confirmed.
-            </p>
-          )}
-          {receipt && (
+          <div className="mt-5 flex justify-center">
             <button
-              onClick={() => downloadReceipt(receipt).catch(() => toast.error("Could not create the receipt"))}
-              className="mt-4 inline-flex items-center gap-2 rounded-full border-2 border-primary px-6 py-2.5 text-sm font-bold text-primary hover:bg-primary/5"
-            >
-              <Download className="h-4 w-4" /> Download receipt (PDF)
-            </button>
-          )}
-          {receipt?.paid && (
-            <a
-              href={`https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(
-                `Hello Jaquart, I have paid for order #${receipt.orderNumber} (KES ${(receipt.items.reduce((t, i) => t + i.price * i.qty, 0) + receipt.deliveryFee).toLocaleString("en-KE")}). Please confirm my order.`
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 inline-block rounded-full bg-green-600 px-6 py-2.5 text-sm font-bold text-white hover:bg-green-700"
-            >
-              Confirm my paid order on WhatsApp
-            </a>
-          )}
-          <div className="mt-5 flex gap-3 justify-center">
-            <button 
-              onClick={() => navigate("/orders")} 
-              className="rounded-full bg-primary px-6 py-2.5 text-sm font-bold text-primary-foreground hover:bg-primary-glow"
-            >
-              Track Order
-            </button>
-            <button 
-              onClick={() => navigate("/")} 
+              onClick={() => navigate("/")}
               className="rounded-full gradient-accent px-6 py-2.5 text-sm font-bold text-accent-foreground shadow-accent"
             >
               Continue shopping
@@ -173,226 +40,31 @@ const CheckoutPage = () => {
     );
   }
 
-  const submit = async (e: FormEvent) => {
-    e.preventDefault();
+  const orderViaWhatsapp = () => {
+    const lines = cart.map(({ product, qty }) =>
+      `• ${product.title} x${qty} - KES ${(product.price * qty).toLocaleString("en-KE")}`
+    );
+    const message = [
+      "Hello Jaquart, I'd like to order:",
+      ...lines,
+      "",
+      `Total: KES ${cartTotal.toLocaleString("en-KE")}`,
+      "",
+      "Please confirm availability, payment and delivery.",
+    ].join("\n");
 
-    if (submitting) return;
-
-    if (stockCheck.soldOut.length > 0) {
-      toast.error("Some items in your cart are out of stock. Please remove them to continue.");
-      return;
-    }
-
-    if (!isValidKenyanPhone(phone)) {
-      toast.error("Enter a valid phone number, e.g. 0712 345 678 - it's the number we'll send the M-Pesa request to");
-      return;
-    }
-    if (altPhone.trim() && !isValidKenyanPhone(altPhone)) {
-      toast.error("The alternative phone number isn't valid");
-      return;
-    }
-    if (!county) {
-      toast.error(DELIVERY_NOTICE);
-      return;
-    }
-
-    if (address.trim().length < 5) {
-      toast.error("Please enter the building, street or landmark in the CBD where we should deliver");
-      return;
-    }
-
-    setSubmitting(true);
-
-    // Generate order number
-    const newOrderNumber = `CM${Date.now().toString().slice(-8)}`;
-    setOrderNumber(newOrderNumber);
-
-    // Prepare order data for API - no account needed: an unsigned-in shopper
-    // checks out as a guest, identified by the name/phone typed in here.
-    const orderData = {
-      buyer_id: user?.id || "guest",
-      items: cart.map(({ product, qty }) => ({
-        product_id: product.id,
-        quantity: qty,
-        price: product.price,
-      })),
-      total_amount: orderTotal,
-      order_number: newOrderNumber,
-      payment_method: "mpesa",
-      delivery_address: address,
-      recipient_name: recipientName.trim(),
-      alt_phone: altPhone.trim() || undefined,
-      county,
-      town,
-      delivery_note: deliveryNote.trim() || undefined,
-      buyer_phone: phone.trim(),
-      notes: `Customer: ${recipientName.trim() || "Guest"}`,
-    };
-
-    try {
-      // Save order to database via checkout API
-      const response = await fetch('/api/checkout', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(orderData),
-      });
-
-      if (!response.ok) {
-        const failure = await response.json().catch(() => ({}));
-        throw new Error(failure.error || 'Failed to save order');
-      }
-
-      const result = await response.json();
-      if (result.order_number) setOrderNumber(result.order_number);
-
-      // The receipt: built from the order as the server priced it, and downloaded straight away.
-      const receiptData: ReceiptData = {
-        orderNumber: result.order_number || newOrderNumber,
-        date: new Date(),
-        customerName: recipientName.trim() || "Guest",
-        phone: phone.trim(),
-        address: [address.trim(), `${county} CBD`].filter(Boolean).join(", "),
-        items: cart.map(({ product, qty }) => ({ title: product.title, qty, price: product.price })),
-        deliveryFee: result.delivery_fee ?? deliveryFee,
-        paymentMethod: "M-Pesa",
-        paid: false,
-      };
-      setReceipt(receiptData);
-      downloadReceipt(receiptData).catch((err) => console.error("Receipt failed:", err));
-
-      try {
-        localStorage.setItem(DETAILS_KEY, JSON.stringify({
-          recipientName: recipientName.trim(), phone: phone.trim(), altPhone: altPhone.trim(),
-          county, address: address.trim(),
-        }));
-      } catch { /* storage unavailable - not essential */ }
-
-      // --- M-Pesa: the next screen sends the payment prompt straight away and
-      // follows it until the customer has paid (see OrderPayment). ---
-      setOrderId(result.order_id);
-      toast.success("Order placed successfully!");
-      await clearCart();
-      setDone(true);
-      setSubmitting(false);
-
-    } catch (error) {
-      console.error('Error placing order:', error);
-      toast.error(error instanceof Error && error.message ? error.message : "Failed to place order. Please try again.");
-      setSubmitting(false);
-    }
+    window.open(`https://wa.me/${CONTACT_WHATSAPP}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    clearCart();
+    setSent(true);
   };
 
   return (
     <PageShell title="Checkout" noIndex>
       <div className="min-h-screen pb-4">
-        <form onSubmit={submit} className="grid gap-3 lg:gap-6 lg:grid-cols-[1fr_320px] max-w-7xl mx-auto">
-          <div className="space-y-3 lg:space-y-4 overflow-hidden">
-            {/* Live availability on the original listing */}
-            {stockCheck.state === "checking" ? (
-              <div className="flex items-center gap-2 rounded-lg bg-muted px-3 py-2 text-xs font-semibold text-muted-foreground">
-                <Loader2 className="h-4 w-4 animate-spin" /> Checking that your items are in stock...
-              </div>
-            ) : stockCheck.soldOut.length > 0 ? (
-              <div className="rounded-lg bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">
-                <p className="flex items-center gap-2 font-bold"><AlertTriangle className="h-4 w-4" /> Out of stock right now</p>
-                <ul className="mt-1 list-disc pl-5 text-xs">
-                  {stockCheck.soldOut.map((i) => (
-                    <li key={i.id} className="mt-1">
-                      {i.title}{" "}
-                      <button type="button" onClick={() => removeFromCart(i.id)} className="font-bold underline">Remove from cart</button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : (
-              <div className="flex items-center gap-2 rounded-lg bg-green-50 px-3 py-2 text-xs font-semibold text-green-700 dark:bg-green-950 dark:text-green-300">
-                <CheckCircle2 className="h-4 w-4" /> All items are in stock
-              </div>
-            )}
-            {/* Delivery details */}
-            <div className="rounded-lg lg:rounded-xl bg-card p-3 lg:p-4 shadow-card">
-              <h2 className="text-sm lg:text-base font-bold mb-1">Delivery Details</h2>
-              <p className="mb-2 lg:mb-3 rounded-lg bg-accent/10 px-3 py-1.5 text-xs font-semibold text-accent">{DELIVERY_NOTICE}</p>
-              <div className="grid gap-2.5 sm:grid-cols-2">
-                <label className="text-xs font-semibold text-muted-foreground sm:col-span-2">
-                  Full name of person receiving the order
-                  <input value={recipientName} onChange={(e) => setRecipientName(e.target.value)} required
-                    autoComplete="name" placeholder="e.g. Jane Wanjiku" className={`mt-1 ${fieldClass}`} />
-                </label>
-                <label className="text-xs font-semibold text-muted-foreground">
-                  Phone number (M-Pesa request goes here)
-                  <input value={phone} onChange={(e) => setPhone(e.target.value)} required type="tel"
-                    inputMode="tel" autoComplete="tel" placeholder="07XX XXX XXX" className={`mt-1 ${fieldClass}`} />
-                </label>
-                <label className="text-xs font-semibold text-muted-foreground">
-                  Alternative phone (optional)
-                  <input value={altPhone} onChange={(e) => setAltPhone(e.target.value)} type="tel"
-                    inputMode="tel" placeholder="07XX XXX XXX" className={`mt-1 ${fieldClass}`} />
-                </label>
-                <label className="text-xs font-semibold text-muted-foreground sm:col-span-2">
-                  Delivery area
-                  <select value={county} onChange={(e) => setCounty(e.target.value)} required className={`mt-1 ${fieldClass}`}>
-                    <option value="">Select where to deliver</option>
-                    {DELIVERY_AREAS.map((a) => <option key={a.county} value={a.county}>{a.label}</option>)}
-                  </select>
-                </label>
-                <label className="text-xs font-semibold text-muted-foreground sm:col-span-2">
-                  Building / street / landmark in the CBD
-                  <input value={address} onChange={(e) => setAddress(e.target.value)} required
-                    placeholder="e.g. Kimathi House, Kimathi Street, near Archives" className={`mt-1 ${fieldClass}`} />
-                </label>
-                <label className="text-xs font-semibold text-muted-foreground sm:col-span-2">
-                  Delivery note for the rider (optional)
-                  <input value={deliveryNote} onChange={(e) => setDeliveryNote(e.target.value)}
-                    placeholder="e.g. Call when you arrive, gate is blue" className={`mt-1 ${fieldClass}`} />
-                </label>
-              </div>
-            </div>
-
-            {/* Payment Method */}
-            <div className="rounded-lg lg:rounded-xl bg-card p-3 lg:p-4 shadow-card">
-              <h2 className="text-sm lg:text-base font-bold mb-2 lg:mb-3">Payment Method</h2>
-              <div className="flex w-full items-center gap-3 rounded-lg border border-accent bg-accent/5 p-3 text-left ring-1 ring-accent">
-                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-green-100 text-green-600 dark:bg-green-950">
-                  <Smartphone className="h-4 w-4" />
-                </div>
-                <div className="flex-1">
-                  <div className="text-sm font-bold">M-Pesa</div>
-                  <div className="text-xs text-muted-foreground">You get an M-Pesa prompt on your phone right after you place the order</div>
-                </div>
-              </div>
-            </div>
-
-            {/* Order Confirmation */}
-            <div className="rounded-lg lg:rounded-xl bg-card p-3 lg:p-4 shadow-card">
-              <h2 className="text-sm lg:text-base font-bold mb-2 lg:mb-3">Confirm Order Details</h2>
-              <div className="space-y-1.5 lg:space-y-2 text-xs lg:text-sm">
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Deliver to:</span>
-                  <span className="font-semibold truncate ml-2 max-w-[200px]">{recipientName || '—'}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Phone:</span>
-                  <span className="font-semibold">{phone || '—'}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Area:</span>
-                  <span className="font-semibold truncate ml-2 max-w-[200px]">{county ? `${county} CBD` : '—'}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Items:</span>
-                  <span className="font-semibold">{cart.length} item{cart.length > 1 ? 's' : ''}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Order Summary Sidebar - Fixed height and scrollable */}
-          <aside className="lg:sticky lg:top-20 h-fit max-h-[calc(100vh-6rem)] rounded-lg lg:rounded-xl bg-card p-3 lg:p-4 shadow-elevated overflow-hidden flex flex-col">
+        <div className="max-w-lg mx-auto space-y-3">
+          <div className="rounded-lg lg:rounded-xl bg-card p-3 lg:p-4 shadow-card">
             <h2 className="text-sm lg:text-base font-bold mb-2 lg:mb-3">Order Summary</h2>
-            
-            {/* Scrollable items list */}
-            <ul className="flex-1 space-y-1.5 lg:space-y-2 text-xs lg:text-sm max-h-32 lg:max-h-48 overflow-y-auto mb-3">
+            <ul className="space-y-1.5 lg:space-y-2 text-xs lg:text-sm max-h-64 overflow-y-auto">
               {cart.map(({ product, qty }) => (
                 <li key={product.id} className="flex justify-between gap-2 py-1">
                   <span className="line-clamp-2 text-xs">{product.title} × {qty}</span>
@@ -400,37 +72,24 @@ const CheckoutPage = () => {
                 </li>
               ))}
             </ul>
-            
-            {/* Pricing breakdown */}
-            <div className="space-y-1.5 lg:space-y-2 text-xs lg:text-sm border-t border-border pt-2 lg:pt-3">
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">Subtotal</span>
-                <span className="font-semibold">KES {cartTotal.toLocaleString()}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">Delivery</span>
-                <span className="font-semibold">KES {deliveryFee}</span>
-              </div>
-              <div className="text-xs text-muted-foreground">Flat delivery fee on every order</div>
-            </div>
-            
-            {/* Total and button */}
             <div className="mt-2 lg:mt-3 flex justify-between border-t border-border pt-2 lg:pt-3 text-sm lg:text-base font-bold">
               <span>Total</span>
-              <span className="text-accent">KES {orderTotal.toLocaleString()}</span>
+              <span className="text-accent">KES {cartTotal.toLocaleString()}</span>
             </div>
-            
-            <button
-              type="submit"
-              disabled={submitting}
-              className="mt-3 lg:mt-4 flex w-full items-center justify-center gap-2 rounded-full gradient-accent py-2 lg:py-2.5 text-xs lg:text-sm font-bold text-accent-foreground shadow-accent hover:scale-[1.02] transition disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
-              Place Order
-            </button>
-            
-          </aside>
-        </form>
+          </div>
+
+          <div className="rounded-lg lg:rounded-xl bg-card p-3 lg:p-4 shadow-card text-sm text-muted-foreground">
+            We don't take payment or delivery details here. Place your order on WhatsApp and our team will confirm
+            availability, payment (M-Pesa) and delivery with you directly there.
+          </div>
+
+          <button
+            onClick={orderViaWhatsapp}
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-green-600 py-2.5 lg:py-3 text-sm lg:text-base font-bold text-white shadow-accent hover:bg-green-700 transition"
+          >
+            <MessageCircle className="h-4 w-4" /> Order via WhatsApp
+          </button>
+        </div>
       </div>
     </PageShell>
   );

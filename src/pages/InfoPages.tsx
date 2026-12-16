@@ -65,12 +65,8 @@ export const ContactPage = () => (
         <p><WhatsAppLink /> - the fastest way to reach us. Please include your order number (it looks like CM12345678) if your question is about an order.</p>
       </section>
       <section>
-        <h2>Delivery areas</h2>
-        <p>Nairobi CBD and Mombasa CBD.</p>
-      </section>
-      <section>
-        <h2>Track your order</h2>
-        <p>Sign in and open <Link to="/orders" className="font-semibold text-accent underline">My Orders</Link> to see every update, including rider details when your order is on its way.</p>
+        <h2>Where we're based</h2>
+        <p>Syokimau. Place your order on <WhatsAppLink /> and we'll arrange payment and delivery with you directly.</p>
       </section>
       <section>
         <h2>Before you ask</h2>

@@ -1,5 +1,4 @@
 import { ThumbsUp } from "lucide-react";
-import { Link } from "react-router-dom";
 import { useState, useEffect, useCallback, useMemo } from "react";
 import { TopBar } from "@/components/TopBar";
 import { BottomNav } from "@/components/BottomNav";
@@ -7,7 +6,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { ProductCard } from "@/components/ProductCard";
 import { useSEO, SITE_URL } from "@/hooks/useSEO";
 import { Pagination } from "@/components/Pagination";
-import { categories, getProductsPage, getProductsSync, getCategoryImages, transformDatabaseProduct, type ProductWithCategory } from "@/data/products";
+import { categories, getProductsPage, getProductsSync, transformDatabaseProduct, type ProductWithCategory } from "@/data/products";
 
 declare global {
   interface Window { __early?: { mixed?: Promise<any>; trending?: Promise<any> } }
@@ -17,9 +16,6 @@ const Index = () => {
   const [products, setProducts] = useState<ProductWithCategory[]>(getProductsSync() || []);
   const [productsHasMore, setProductsHasMore] = useState(false);
   const [productsPage, setProductsPage] = useState(1);
-  const [catImages, setCatImages] = useState<Record<string, string>>({});
-
-  useEffect(() => { getCategoryImages().then(setCatImages).catch(() => {}); }, []);
 
   // ONE category-grouped request feeds the first page of "More to love". The
   // URL is also <link rel="preload">ed in index.html so it starts
@@ -135,34 +131,6 @@ const Index = () => {
             already carries this visually) but every page should have exactly
             one, and the homepage previously had none at all. */}
         <h1 className="sr-only">Jaquart Auto Parts Limited — Genuine Land Rover & Jaguar Spare Parts, Shop Online</h1>
-
-        {/* Shop by category */}
-        <section className="py-1 pb-3">
-          <h2 className="mb-3 text-base font-extrabold text-foreground">Shop by Category</h2>
-          <div className="-mx-4 overflow-x-auto scrollbar-hide px-4">
-            <div className="flex gap-3">
-              {categories.map((c) => (
-                <Link
-                  key={c.slug}
-                  to={`/category/${c.slug}`}
-                  className="group shrink-0 w-[140px] overflow-hidden rounded-2xl border border-border bg-card shadow-card transition hover:border-accent"
-                >
-                  <div className="h-[95px] w-full overflow-hidden bg-muted">
-                    <img
-                      src={catImages[c.slug] || c.img}
-                      alt={c.name}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="px-1 py-0.5 text-center text-[11px] font-bold leading-[1.15] text-foreground group-hover:text-accent">
-                    {c.name}
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
 
         {/* More to love feed */}
         <section className="pb-6">

@@ -1,7 +1,7 @@
 import { ReactNode, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
-  LayoutDashboard, Package, ShoppingBag, Users2,
+  LayoutDashboard, Package, Users2,
   LogOut, Menu, X, Bell, Search, ChevronDown, Shield,
 } from "lucide-react";
 import logo from "@/assets/jaquart-logo.png";
@@ -46,13 +46,6 @@ const AdminLayout = ({ children }: AdminLayoutProps) => {
       path: '/admin/products',
       description: 'Product Listings',
       permission: 'products' as PermissionArea,
-    },
-    {
-      icon: ShoppingBag,
-      label: 'Orders',
-      path: '/admin/orders',
-      description: 'Order Management',
-      permission: 'orders' as PermissionArea,
     },
     {
       icon: Users2,

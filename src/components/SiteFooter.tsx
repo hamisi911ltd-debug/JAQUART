@@ -3,8 +3,8 @@ import { MessageCircle, ShieldCheck, Truck, Wallet } from "lucide-react";
 import { vehicleModels, categories } from "@/data/products";
 import { Logo } from "@/components/Logo";
 
-export const CONTACT_PHONE_DISPLAY = "0143 531 813";
-export const CONTACT_WHATSAPP = "254143531813";
+export const CONTACT_PHONE_DISPLAY = "0743 308 687";
+export const CONTACT_WHATSAPP = "254743308687";
 
 const helpLinks = [
   { to: "/about", label: "About us" },
@@ -27,9 +27,8 @@ export const SiteFooter = () => (
             <Logo />
           </div>
           <p className="mt-2.5 text-sm leading-snug text-primary-foreground/70">
-            Genuine and quality aftermarket spare parts for the full Land Rover and Jaguar range. We stock parts by
-            model, position and part number, deliver within Nairobi CBD and Mombasa CBD, and take secure M-Pesa
-            payment on every order.
+            Genuine and quality aftermarket spare parts for the full Land Rover and Jaguar range. Based in Syokimau -
+            stock parts by model, position and part number, and order on WhatsApp to arrange payment and delivery.
           </p>
           <a
             href={`https://wa.me/${CONTACT_WHATSAPP}`}
@@ -83,8 +82,8 @@ export const SiteFooter = () => (
         <p>&copy; {new Date().getFullYear()} Jaquart Auto Parts Limited. All rights reserved.</p>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
           <span className="flex items-center gap-1.5"><ShieldCheck className="h-3.5 w-3.5 text-landrover-green" /> Quality checked parts</span>
-          <span className="flex items-center gap-1.5"><Truck className="h-3.5 w-3.5 text-landrover-green" /> Nairobi &amp; Mombasa delivery</span>
-          <span className="flex items-center gap-1.5"><Wallet className="h-3.5 w-3.5 text-landrover-green" /> Secure M-Pesa payment</span>
+          <span className="flex items-center gap-1.5"><Truck className="h-3.5 w-3.5 text-landrover-green" /> Based in Syokimau</span>
+          <span className="flex items-center gap-1.5"><Wallet className="h-3.5 w-3.5 text-landrover-green" /> Order &amp; pay via WhatsApp</span>
         </div>
       </div>
     </div>

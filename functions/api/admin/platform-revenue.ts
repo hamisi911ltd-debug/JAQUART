@@ -1,6 +1,6 @@
 // Cloudflare Pages Function - Admin summary of platform revenue
 // (delivery fees + commission kept from paid orders, never passed to sellers)
-import { isOwner } from "../_lib/ownerAuth";
+import { hasPermission } from "../_lib/teamAuth";
 
 interface Env {
   DB: D1Database;
@@ -9,7 +9,7 @@ interface Env {
 export async function onRequestGet(context: { env: Env; request: Request }) {
   const { env, request } = context;
 
-  if (!(await isOwner(request, env))) {
+  if (!(await hasPermission(request, env, "orders"))) {
     return new Response(JSON.stringify({ error: "Unauthorized" }), {
       status: 401,
       headers: { "Content-Type": "application/json" },
