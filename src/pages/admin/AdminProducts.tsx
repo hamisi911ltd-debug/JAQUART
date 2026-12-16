@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Search, Filter, CheckCircle, XCircle, Eye, Trash2, Pencil, Plus, Upload, Images, Download, Copy, CheckSquare, Square } from "lucide-react";
 import AdminLayout from "@/components/admin/AdminLayout";
 import { ShareProduct } from "@/components/ShareProduct";
-import { categories as storeCategories } from "@/data/products";
+import { categories as storeCategories, vehicleModels } from "@/data/products";
 import { toast } from "sonner";
 import { adminGet, adminPost, adminPut, adminDelete } from "@/utils/adminApi";
 
@@ -23,6 +23,8 @@ interface Product {
   created_at: string;
   updated_at: string;
   description?: string;
+  fitment?: string;
+  part_number?: string;
   // Where it was imported from (see functions/api/admin/products.ts)
   src_source?: string | null;
   src_listing_id?: string | null;
@@ -38,6 +40,8 @@ const AdminProducts = () => {
   const [products, setProducts] = useState<Product[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [filterStatus, setFilterStatus] = useState<string>("all");
+  const [filterCategory, setFilterCategory] = useState<string>("all");
+  const [filterModel, setFilterModel] = useState<string>("all");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [clearing, setClearing] = useState(false);
@@ -405,11 +409,14 @@ const AdminProducts = () => {
   };
 
   const filteredProducts = products.filter(product => {
-    const matchesSearch = product.title.toLowerCase().includes(searchQuery.toLowerCase());
+    const q = searchQuery.toLowerCase();
+    const matchesSearch = !q || product.title.toLowerCase().includes(q) || (product.part_number || "").toLowerCase().includes(q);
     const matchesFilter = filterStatus === 'all' ||
                          (filterStatus === 'approved' && product.is_available) ||
                          (filterStatus === 'rejected' && !product.is_available);
-    return matchesSearch && matchesFilter;
+    const matchesCategory = filterCategory === 'all' || product.category === filterCategory;
+    const matchesModel = filterModel === 'all' || (product.fitment || "").toLowerCase().includes(filterModel.toLowerCase());
+    return matchesSearch && matchesFilter && matchesCategory && matchesModel;
   });
 
   const getStatusColor = (isAvailable: boolean) => {
@@ -578,6 +585,49 @@ const AdminProducts = () => {
                 <option value="rejected">Rejected</option>
               </select>
             </div>
+            <div className="relative">
+              <select
+                value={filterModel}
+                onChange={(e) => setFilterModel(e.target.value)}
+                className="w-full sm:w-auto pl-3 pr-8 py-2 md:py-3 text-sm md:text-base rounded-lg md:rounded-xl border border-border bg-background focus:ring-2 focus:ring-accent/40 outline-none appearance-none cursor-pointer"
+              >
+                <option value="all">All Models</option>
+                {vehicleModels.map((m) => <option key={m} value={m}>{m}</option>)}
+              </select>
+            </div>
+          </div>
+
+          {/* Category navigation - click a category to filter the list, like the storefront's category rail */}
+          <div className="mt-3 md:mt-4 flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => setFilterCategory('all')}
+              className={`rounded-full border px-3 py-1.5 text-xs md:text-sm font-semibold transition ${
+                filterCategory === 'all'
+                  ? 'border-accent bg-accent text-accent-foreground'
+                  : 'border-border bg-background text-foreground hover:bg-secondary'
+              }`}
+            >
+              All Categories ({products.length})
+            </button>
+            {storeCategories.map((c) => {
+              const count = products.filter((p) => p.category === c.slug).length;
+              if (count === 0) return null;
+              return (
+                <button
+                  key={c.slug}
+                  type="button"
+                  onClick={() => setFilterCategory(c.slug)}
+                  className={`rounded-full border px-3 py-1.5 text-xs md:text-sm font-semibold transition ${
+                    filterCategory === c.slug
+                      ? 'border-accent bg-accent text-accent-foreground'
+                      : 'border-border bg-background text-foreground hover:bg-secondary'
+                  }`}
+                >
+                  {c.name} ({count})
+                </button>
+              );
+            })}
           </div>
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mt-4 md:mt-6 pt-4 md:pt-6 border-t border-border/50">
