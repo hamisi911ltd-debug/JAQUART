@@ -1,0 +1,33 @@
+{
+  "name": "Jaquart Admin",
+  "short_name": "Jaquart Admin",
+  "description": "Jaquart Auto Parts Limited - Admin Panel",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "background_color": "#ffffff",
+  "theme_color": "#E31E24",
+  "orientation": "portrait-primary",
+  "start_url": "/admin",
+  "scope": "/admin",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

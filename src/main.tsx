@@ -5,6 +5,20 @@ import "./index.css";
 // Cache version for force refresh
 const CACHE_VERSION = 'v3.2-reload-loop-fix';
 
+// Admin screens stay open for long working sessions (editing products, etc.) across
+// the many deploys a busy day can bring. Auto-reloading mid-task - even once - shows
+// up to the admin as the page unexpectedly blinking away their work. Shoppers still
+// get the always-fresh-assets behavior below; admin tabs just pick up the new version
+// on their next natural navigation instead.
+const isAdminPath = window.location.pathname.startsWith('/admin');
+
+// Installing from an admin tab should offer "Jaquart Admin", not the shopper-facing
+// manifest - swap the <link rel="manifest"> before the browser reads it.
+if (isAdminPath) {
+  const manifestLink = document.querySelector<HTMLLinkElement>('link[rel="manifest"]');
+  if (manifestLink) manifestLink.href = '/manifest-admin.json';
+}
+
 // Register Service Worker for PWA with cache busting
 if ('serviceWorker' in navigator) {
   // Was this page already controlled by a service worker when it opened? A visitor's FIRST visit is
@@ -27,7 +41,7 @@ if ('serviceWorker' in navigator) {
           const newWorker = registration.installing;
           if (newWorker) {
             newWorker.addEventListener('statechange', () => {
-              if (newWorker.state === 'installed' && navigator.serviceWorker.controller && !sessionStorage.getItem(RELOAD_GUARD)) {
+              if (newWorker.state === 'installed' && navigator.serviceWorker.controller && !isAdminPath && !sessionStorage.getItem(RELOAD_GUARD)) {
                 // New version available, force refresh
                 sessionStorage.setItem(RELOAD_GUARD, '1');
                 console.log('🔄 New version available, refreshing...');
@@ -49,7 +63,7 @@ if ('serviceWorker' in navigator) {
       
     // Listen for service worker updates
     navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (!hadController || sessionStorage.getItem(RELOAD_GUARD)) return; // first install: the page is already current
+      if (!hadController || isAdminPath || sessionStorage.getItem(RELOAD_GUARD)) return; // first install: the page is already current
       sessionStorage.setItem(RELOAD_GUARD, '1');
       console.log('🔄 Service Worker updated, reloading page...');
       window.location.reload();

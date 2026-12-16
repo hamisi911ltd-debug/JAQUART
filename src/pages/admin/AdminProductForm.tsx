@@ -3,7 +3,6 @@ import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "sonner";
 import { Camera, X, Loader2, ArrowLeft } from "lucide-react";
 import AdminLayout from "@/components/admin/AdminLayout";
-import { LocationPicker } from "@/components/LocationPicker";
 import { uploadImages, validateImage } from "@/lib/uploadImage";
 import { adminGet, adminPost, adminPut } from "@/utils/adminApi";
 import { categories, vehicleModels } from "@/data/products";
@@ -21,7 +20,6 @@ const AdminProductForm = () => {
     category: categories[0].slug,
     description: "",
     quantity: "1",
-    location: null as { lat: number; lng: number } | null,
     fitment: ["All models"] as string[],
     partNumber: "",
     position: "",
@@ -63,9 +61,6 @@ const AdminProductForm = () => {
           category: product.category || categories[0].slug,
           description: product.description || "",
           quantity: String(product.quantity_available ?? "1"),
-          location: product.latitude && product.longitude
-            ? { lat: product.latitude, lng: product.longitude }
-            : null,
           fitment: product.fitment
             ? product.fitment.split(",").map((m: string) => m.trim()).filter(Boolean)
             : ["All models"],
@@ -144,9 +139,6 @@ const AdminProductForm = () => {
         image_url: photoUrls[0] || null,
         images: photoUrls.length > 0 ? JSON.stringify(photoUrls) : null,
         quantity_available: parseInt(form.quantity, 10) || 1,
-        location: form.location ? `${form.location.lat},${form.location.lng}` : null,
-        latitude: form.location?.lat || null,
-        longitude: form.location?.lng || null,
         fitment: form.fitment.length > 0 ? form.fitment.join(", ") : "All models",
         part_number: form.partNumber.trim() || null,
         position: form.position.trim() || null,
@@ -369,13 +361,6 @@ const AdminProductForm = () => {
               ))}
             </div>
           </Field>
-
-          <LocationPicker
-            title="Product Location"
-            description="Share the pickup/delivery origin location for this product"
-            onLocationCapture={(loc) => setForm({ ...form, location: loc })}
-            initialLocation={form.location}
-          />
 
           <Field label="Description">
             <textarea

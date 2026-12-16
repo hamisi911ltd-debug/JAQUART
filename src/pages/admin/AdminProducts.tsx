@@ -559,96 +559,113 @@ const AdminProducts = () => {
           </div>
         </div>
 
-        {/* Filters */}
-        <div className="bg-card rounded-xl md:rounded-2xl p-4 md:p-6 shadow-lg border border-border/50 mb-4 md:mb-6">
-          <div className="flex flex-col sm:flex-row gap-3 md:gap-4">
-            <div className="flex-1 relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 md:h-5 md:w-5 text-muted-foreground" />
-              <input
-                type="text"
-                placeholder="Search products..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 md:pl-10 pr-3 md:pr-4 py-2 md:py-3 text-sm md:text-base rounded-lg md:rounded-xl border border-border bg-background focus:ring-2 focus:ring-accent/40 outline-none"
-              />
-            </div>
-            <div className="relative">
-              <Filter className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 md:h-5 md:w-5 text-muted-foreground" />
-              <select
-                value={filterStatus}
-                onChange={(e) => setFilterStatus(e.target.value)}
-                className="w-full sm:w-auto pl-9 md:pl-10 pr-8 py-2 md:py-3 text-sm md:text-base rounded-lg md:rounded-xl border border-border bg-background focus:ring-2 focus:ring-accent/40 outline-none appearance-none cursor-pointer"
+        <div className="flex flex-col gap-4 md:gap-6 lg:flex-row lg:items-start">
+          {/* Category side navigation - click a category to filter the list below */}
+          <aside className="shrink-0 rounded-xl md:rounded-2xl bg-card p-3 md:p-4 shadow-lg border border-border/50 lg:w-60 lg:sticky lg:top-14">
+            <h2 className="mb-2 px-1 text-xs font-bold uppercase tracking-wide text-muted-foreground">Categories</h2>
+            <nav className="flex flex-row flex-wrap gap-1.5 lg:flex-col lg:flex-nowrap lg:gap-1">
+              <button
+                type="button"
+                onClick={() => setFilterCategory('all')}
+                className={`flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-xs md:text-sm font-semibold transition text-left ${
+                  filterCategory === 'all'
+                    ? 'bg-accent text-accent-foreground'
+                    : 'text-foreground hover:bg-secondary'
+                }`}
               >
-                <option value="all">All Status</option>
-                <option value="approved">Approved</option>
-                <option value="pending">Pending</option>
-                <option value="rejected">Rejected</option>
-              </select>
-            </div>
-            <div className="relative">
-              <select
-                value={filterModel}
-                onChange={(e) => setFilterModel(e.target.value)}
-                className="w-full sm:w-auto pl-3 pr-8 py-2 md:py-3 text-sm md:text-base rounded-lg md:rounded-xl border border-border bg-background focus:ring-2 focus:ring-accent/40 outline-none appearance-none cursor-pointer"
-              >
-                <option value="all">All Models</option>
-                {vehicleModels.map((m) => <option key={m} value={m}>{m}</option>)}
-              </select>
-            </div>
-          </div>
+                <span>All Categories</span>
+                <span className="text-[10px] opacity-70">{products.length}</span>
+              </button>
+              {storeCategories.map((c) => {
+                const count = products.filter((p) => p.category === c.slug).length;
+                if (count === 0) return null;
+                return (
+                  <button
+                    key={c.slug}
+                    type="button"
+                    onClick={() => setFilterCategory(c.slug)}
+                    className={`flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-xs md:text-sm font-semibold transition text-left ${
+                      filterCategory === c.slug
+                        ? 'bg-accent text-accent-foreground'
+                        : 'text-foreground hover:bg-secondary'
+                    }`}
+                  >
+                    <span>{c.name}</span>
+                    <span className="text-[10px] opacity-70">{count}</span>
+                  </button>
+                );
+              })}
+            </nav>
+          </aside>
 
-          {/* Category navigation - click a category to filter the list, like the storefront's category rail */}
-          <div className="mt-3 md:mt-4 flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => setFilterCategory('all')}
-              className={`rounded-full border px-3 py-1.5 text-xs md:text-sm font-semibold transition ${
-                filterCategory === 'all'
-                  ? 'border-accent bg-accent text-accent-foreground'
-                  : 'border-border bg-background text-foreground hover:bg-secondary'
-              }`}
-            >
-              All Categories ({products.length})
-            </button>
-            {storeCategories.map((c) => {
-              const count = products.filter((p) => p.category === c.slug).length;
-              if (count === 0) return null;
-              return (
-                <button
-                  key={c.slug}
-                  type="button"
-                  onClick={() => setFilterCategory(c.slug)}
-                  className={`rounded-full border px-3 py-1.5 text-xs md:text-sm font-semibold transition ${
-                    filterCategory === c.slug
-                      ? 'border-accent bg-accent text-accent-foreground'
-                      : 'border-border bg-background text-foreground hover:bg-secondary'
-                  }`}
-                >
-                  {c.name} ({count})
-                </button>
-              );
-            })}
-          </div>
+          <div className="min-w-0 flex-1">
+            {/* Filters */}
+            <div className="bg-card rounded-xl md:rounded-2xl p-4 md:p-6 shadow-lg border border-border/50 mb-4 md:mb-6">
+              <div className="flex flex-col sm:flex-row gap-3 md:gap-4">
+                <div className="flex-1 relative">
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 md:h-5 md:w-5 text-muted-foreground" />
+                  <input
+                    type="text"
+                    placeholder="Search products..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="w-full pl-9 md:pl-10 pr-3 md:pr-4 py-2 md:py-3 text-sm md:text-base rounded-lg md:rounded-xl border border-border bg-background focus:ring-2 focus:ring-accent/40 outline-none"
+                  />
+                </div>
+                <div className="relative">
+                  <Filter className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 md:h-5 md:w-5 text-muted-foreground" />
+                  <select
+                    value={filterStatus}
+                    onChange={(e) => setFilterStatus(e.target.value)}
+                    className="w-full sm:w-auto pl-9 md:pl-10 pr-8 py-2 md:py-3 text-sm md:text-base rounded-lg md:rounded-xl border border-border bg-background focus:ring-2 focus:ring-accent/40 outline-none appearance-none cursor-pointer"
+                  >
+                    <option value="all">All Status</option>
+                    <option value="approved">Approved</option>
+                    <option value="pending">Pending</option>
+                    <option value="rejected">Rejected</option>
+                  </select>
+                </div>
+                <div className="relative">
+                  <select
+                    value={filterModel}
+                    onChange={(e) => setFilterModel(e.target.value)}
+                    className="w-full sm:w-auto pl-3 pr-8 py-2 md:py-3 text-sm md:text-base rounded-lg md:rounded-xl border border-border bg-background focus:ring-2 focus:ring-accent/40 outline-none appearance-none cursor-pointer"
+                  >
+                    <option value="all">All Models</option>
+                    {vehicleModels.map((m) => <option key={m} value={m}>{m}</option>)}
+                  </select>
+                </div>
+                <div className="relative">
+                  <select
+                    value={filterCategory}
+                    onChange={(e) => setFilterCategory(e.target.value)}
+                    className="w-full sm:w-auto pl-3 pr-8 py-2 md:py-3 text-sm md:text-base rounded-lg md:rounded-xl border border-border bg-background focus:ring-2 focus:ring-accent/40 outline-none appearance-none cursor-pointer"
+                  >
+                    <option value="all">All Categories</option>
+                    {storeCategories.map((c) => <option key={c.slug} value={c.slug}>{c.name}</option>)}
+                  </select>
+                </div>
+              </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mt-4 md:mt-6 pt-4 md:pt-6 border-t border-border/50">
-            <div className="text-center sm:text-left">
-              <p className="text-xs md:text-sm text-muted-foreground">Total Products</p>
-              <p className="text-lg md:text-2xl font-bold text-foreground">{products.length}</p>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mt-4 md:mt-6 pt-4 md:pt-6 border-t border-border/50">
+                <div className="text-center sm:text-left">
+                  <p className="text-xs md:text-sm text-muted-foreground">Total Products</p>
+                  <p className="text-lg md:text-2xl font-bold text-foreground">{products.length}</p>
+                </div>
+                <div className="text-center sm:text-left">
+                  <p className="text-xs md:text-sm text-muted-foreground">Approved</p>
+                  <p className="text-lg md:text-2xl font-bold text-green-600">{products.filter(p => p.is_available).length}</p>
+                </div>
+                <div className="text-center sm:text-left">
+                  <p className="text-xs md:text-sm text-muted-foreground">Rejected</p>
+                  <p className="text-lg md:text-2xl font-bold text-red-600">{products.filter(p => !p.is_available).length}</p>
+                </div>
+                <div className="text-center sm:text-left">
+                  <p className="text-xs md:text-sm text-muted-foreground">Total Revenue</p>
+                  <p className="text-lg md:text-2xl font-bold text-accent">KES {products.reduce((sum, p) => sum + p.price, 0).toLocaleString()}</p>
+                </div>
+              </div>
             </div>
-            <div className="text-center sm:text-left">
-              <p className="text-xs md:text-sm text-muted-foreground">Approved</p>
-              <p className="text-lg md:text-2xl font-bold text-green-600">{products.filter(p => p.is_available).length}</p>
-            </div>
-            <div className="text-center sm:text-left">
-              <p className="text-xs md:text-sm text-muted-foreground">Rejected</p>
-              <p className="text-lg md:text-2xl font-bold text-red-600">{products.filter(p => !p.is_available).length}</p>
-            </div>
-            <div className="text-center sm:text-left">
-              <p className="text-xs md:text-sm text-muted-foreground">Total Revenue</p>
-              <p className="text-lg md:text-2xl font-bold text-accent">KES {products.reduce((sum, p) => sum + p.price, 0).toLocaleString()}</p>
-            </div>
-          </div>
-        </div>
 
         {/* Bulk selection bar */}
         {filteredProducts.length > 0 && (
@@ -830,6 +847,8 @@ const AdminProducts = () => {
             <p className="text-sm md:text-base text-muted-foreground">No products found matching your criteria</p>
           </div>
         )}
+          </div>
+        </div>
       </div>
     </AdminLayout>
   );
