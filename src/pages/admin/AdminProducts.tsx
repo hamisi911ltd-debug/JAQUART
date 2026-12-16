@@ -677,10 +677,10 @@ const AdminProducts = () => {
         )}
 
         {/* Products Grid - Mobile Responsive */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-3 md:gap-4">
           {filteredProducts.map((product) => (
             <div key={product.id} className={`bg-card rounded-xl md:rounded-2xl shadow-lg border overflow-hidden hover:shadow-xl transition-all ${selectedIds.has(product.id) ? 'border-accent ring-2 ring-accent' : 'border-border/50'}`}>
-              <div className="relative h-36 sm:h-40 md:h-48 bg-secondary flex items-center justify-center">
+              <div className="relative aspect-square bg-secondary">
                 <button
                   onClick={() => toggleSelected(product.id)}
                   className="absolute top-2 left-2 z-10 flex h-6 w-6 items-center justify-center rounded-md bg-white/90 dark:bg-gray-900/90 shadow"
@@ -695,7 +695,7 @@ const AdminProducts = () => {
                 {product.image_url ? (
                   <img src={product.image_url} alt={product.title} className="h-full w-full object-cover" />
                 ) : (
-                  <div className="text-4xl md:text-6xl text-muted-foreground">📦</div>
+                  <div className="flex h-full w-full items-center justify-center text-4xl md:text-6xl text-muted-foreground">📦</div>
                 )}
               </div>
               <div className="p-3 md:p-5">
@@ -734,40 +734,40 @@ const AdminProducts = () => {
                   variant="icon"
                   className="mb-2"
                 />
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   <Link
                     to={`/admin/products/edit/${product.id}`}
-                    className="px-2 md:px-4 py-2 bg-secondary hover:bg-secondary/80 text-foreground rounded-lg md:rounded-xl transition-colors"
+                    className="flex items-center justify-center gap-1.5 px-3 md:px-4 py-2.5 md:py-3 bg-secondary hover:bg-secondary/80 text-foreground rounded-lg md:rounded-xl transition-colors"
                     title="Edit Product"
                   >
-                    <Pencil className="h-3 w-3 md:h-4 md:w-4" />
+                    <Pencil className="h-4 w-4 md:h-5 md:w-5" />
                   </Link>
                   <button
                     onClick={() => handleToggleAvailability(product.id, product.is_available)}
-                    className={`flex-1 flex items-center justify-center gap-1 md:gap-2 px-2 md:px-4 py-2 rounded-lg md:rounded-xl text-xs md:text-sm transition-colors ${
-                      product.is_available 
-                        ? 'bg-red-500 hover:bg-red-600 text-white' 
+                    className={`flex-1 flex items-center justify-center gap-1.5 md:gap-2 px-3 md:px-4 py-2.5 md:py-3 rounded-lg md:rounded-xl text-sm md:text-base font-semibold transition-colors ${
+                      product.is_available
+                        ? 'bg-red-500 hover:bg-red-600 text-white'
                         : 'bg-green-500 hover:bg-green-600 text-white'
                     }`}
                   >
                     {product.is_available ? (
                       <>
-                        <XCircle className="h-3 w-3 md:h-4 md:w-4" />
-                        <span className="hidden sm:inline">Reject</span>
+                        <XCircle className="h-4 w-4 md:h-5 md:w-5" />
+                        Reject
                       </>
                     ) : (
                       <>
-                        <CheckCircle className="h-3 w-3 md:h-4 md:w-4" />
-                        <span className="hidden sm:inline">Approve</span>
+                        <CheckCircle className="h-4 w-4 md:h-5 md:w-5" />
+                        Approve
                       </>
                     )}
                   </button>
-                  <button 
+                  <button
                     onClick={() => handleDeleteProduct(product.id)}
-                    className="px-2 md:px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg md:rounded-xl transition-colors"
+                    className="flex items-center justify-center gap-1.5 px-3 md:px-4 py-2.5 md:py-3 bg-red-600 hover:bg-red-700 text-white rounded-lg md:rounded-xl transition-colors"
                     title="Delete Product"
                   >
-                    <Trash2 className="h-3 w-3 md:h-4 md:w-4" />
+                    <Trash2 className="h-4 w-4 md:h-5 md:w-5" />
                   </button>
                 </div>
               </div>
