@@ -181,8 +181,6 @@ PRODUCTS = [
      "Front Left or Right", 18400, 21344, True, "Front wheel hub and bearing assembly."),
     ("Inner CV Joint, Right", "FIX-TDB500100", "transmission", "Land Rover: Discovery 3, Discovery 4 (LR4)",
      "Front Right", 16650, 19314, True, "Inner CV joint, right-hand side, 26x44x29mm."),
-    ("Inner CV Joint, Left", "TDB500110", "transmission", "Land Rover: Discovery 3, Discovery 4 (LR4)",
-     "Front Left", 9750, 11310, True, "Inner CV joint, left-hand side, 26x44x29mm."),
     ("Outer CV Joint, Rear", "LR001160", "transmission", "Land Rover: Freelander 2",
      "Rear", 5450, 6322, True, "Outer CV joint, rear driveshaft."),
     ("Inner CV Joint, Left", "LR062665", "transmission", "Land Rover: Freelander 2",
