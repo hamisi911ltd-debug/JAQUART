@@ -1,9 +1,8 @@
 import { ReactNode, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
-  LayoutDashboard, Users, Package, ShoppingBag, Users2,
+  LayoutDashboard, Package, ShoppingBag, Users2,
   LogOut, Menu, X, Bell, Search, ChevronDown, Shield,
-  Activity, Settings, BarChart3, Database, Star
 } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { toast } from "sonner";
@@ -42,34 +41,6 @@ const AdminLayout = ({ children }: AdminLayoutProps) => {
       permission: null as PermissionArea | null,
     },
     {
-      icon: Activity,
-      label: 'Activity Monitor',
-      path: '/admin/activity',
-      description: 'Live Activity Feed',
-      permission: null,
-    },
-    {
-      icon: Settings,
-      label: 'System Control',
-      path: '/admin/control',
-      description: 'Admin Actions',
-      permission: null,
-    },
-    {
-      icon: Database,
-      label: 'Database Viewer',
-      path: '/admin/database',
-      description: 'Direct DB Access',
-      permission: null,
-    },
-    {
-      icon: Users,
-      label: 'Users',
-      path: '/admin/users',
-      description: 'Manage Users',
-      permission: 'users' as PermissionArea,
-    },
-    {
       icon: Package,
       label: 'Products',
       path: '/admin/products',
@@ -82,13 +53,6 @@ const AdminLayout = ({ children }: AdminLayoutProps) => {
       path: '/admin/orders',
       description: 'Order Management',
       permission: 'orders' as PermissionArea,
-    },
-    {
-      icon: Star,
-      label: 'Reviews',
-      path: '/admin/reviews',
-      description: 'Customer Reviews',
-      permission: 'products' as PermissionArea,
     },
     {
       icon: Users2,
@@ -110,18 +74,18 @@ const AdminLayout = ({ children }: AdminLayoutProps) => {
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       {/* Mobile-First Top Navigation Bar */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm">
-        <div className="flex items-center justify-between px-3 md:px-4 py-2 md:py-3">
+        <div className="flex items-center justify-between px-3 md:px-4 py-1 md:py-1.5">
           {/* Left Section - Mobile Optimized */}
           <div className="flex items-center gap-2 md:gap-4">
             <button
               onClick={() => setSidebarOpen(!sidebarOpen)}
-              className="hidden lg:flex items-center justify-center w-8 h-8 md:w-10 md:h-10 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+              className="hidden lg:flex items-center justify-center w-7 h-7 md:w-8 md:h-8 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
             >
-              <Menu className="h-4 w-4 md:h-5 md:w-5 text-gray-600 dark:text-gray-300" />
+              <Menu className="h-4 w-4 text-gray-600 dark:text-gray-300" />
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden flex items-center justify-center w-8 h-8 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+              className="lg:hidden flex items-center justify-center w-7 h-7 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
             >
               {mobileMenuOpen ? (
                 <X className="h-4 w-4 text-gray-600 dark:text-gray-300" />
@@ -131,21 +95,21 @@ const AdminLayout = ({ children }: AdminLayoutProps) => {
             </button>
             <div className="flex items-center gap-1 md:gap-2">
               <Logo />
-              <div className="flex items-center gap-1 md:gap-2 ml-1 md:ml-2 px-2 md:px-3 py-1 md:py-1.5 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full">
-                <Shield className="h-3 w-3 md:h-4 md:w-4 text-white" />
-                <span className="text-xs md:text-xs font-bold text-white">ADMIN</span>
+              <div className="flex items-center gap-1 md:gap-2 ml-1 md:ml-2 px-2 md:px-3 py-0.5 md:py-1 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full">
+                <Shield className="h-3 w-3 text-white" />
+                <span className="text-xs font-bold text-white">ADMIN</span>
               </div>
             </div>
           </div>
 
           {/* Right Section - Mobile Optimized */}
           <div className="flex items-center gap-1 md:gap-3">
-            <button className="hidden md:flex items-center justify-center w-8 h-8 md:w-10 md:h-10 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
-              <Search className="h-4 w-4 md:h-5 md:w-5 text-gray-600 dark:text-gray-300" />
+            <button className="hidden md:flex items-center justify-center w-7 h-7 md:w-8 md:h-8 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+              <Search className="h-4 w-4 text-gray-600 dark:text-gray-300" />
             </button>
-            <button className="flex items-center justify-center w-8 h-8 md:w-10 md:h-10 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors relative">
-              <Bell className="h-4 w-4 md:h-5 md:w-5 text-gray-600 dark:text-gray-300" />
-              <span className="absolute top-1 right-1 md:top-2 md:right-2 w-1.5 h-1.5 md:w-2 md:h-2 bg-red-500 rounded-full"></span>
+            <button className="flex items-center justify-center w-7 h-7 md:w-8 md:h-8 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors relative">
+              <Bell className="h-4 w-4 text-gray-600 dark:text-gray-300" />
+              <span className="absolute top-1 right-1 w-1.5 h-1.5 bg-red-500 rounded-full"></span>
             </button>
             <div className="hidden md:flex items-center gap-2 md:gap-3 pl-2 md:pl-3 border-l border-gray-200 dark:border-gray-700">
               <div className="text-right">
@@ -154,16 +118,16 @@ const AdminLayout = ({ children }: AdminLayoutProps) => {
               </div>
               <button
                 onClick={handleLogout}
-                className="flex items-center justify-center w-8 h-8 md:w-10 md:h-10 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors group"
+                className="flex items-center justify-center w-7 h-7 md:w-8 md:h-8 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors group"
                 title="Logout"
               >
-                <LogOut className="h-4 w-4 md:h-5 md:w-5 text-gray-600 dark:text-gray-300 group-hover:text-red-600 dark:group-hover:text-red-400" />
+                <LogOut className="h-4 w-4 text-gray-600 dark:text-gray-300 group-hover:text-red-600 dark:group-hover:text-red-400" />
               </button>
             </div>
             {/* Mobile Logout Button */}
             <button
               onClick={handleLogout}
-              className="md:hidden flex items-center justify-center w-8 h-8 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors group"
+              className="md:hidden flex items-center justify-center w-7 h-7 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors group"
               title="Logout"
             >
               <LogOut className="h-4 w-4 text-gray-600 dark:text-gray-300 group-hover:text-red-600 dark:group-hover:text-red-400" />
@@ -174,7 +138,7 @@ const AdminLayout = ({ children }: AdminLayoutProps) => {
 
       {/* Sidebar - Desktop */}
       <aside
-        className={`hidden lg:flex lg:flex-col fixed left-0 top-12 md:top-16 bottom-0 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 transition-all duration-300 z-40 ${
+        className={`hidden lg:flex lg:flex-col fixed left-0 top-10 bottom-0 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 transition-all duration-300 z-40 ${
           sidebarOpen ? 'w-64' : 'w-16 md:w-20'
         }`}
       >
@@ -231,7 +195,7 @@ const AdminLayout = ({ children }: AdminLayoutProps) => {
       {mobileMenuOpen && (
         <div className="lg:hidden fixed inset-0 z-40 bg-black/50" onClick={() => setMobileMenuOpen(false)}>
           <aside
-            className="fixed left-0 top-12 md:top-16 bottom-0 w-72 sm:w-80 bg-white dark:bg-gray-800 shadow-xl flex flex-col"
+            className="fixed left-0 top-10 bottom-0 w-72 sm:w-80 bg-white dark:bg-gray-800 shadow-xl flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
             <nav className="flex-1 min-h-0 overflow-y-auto p-3 md:p-4 space-y-1 md:space-y-2">
@@ -280,7 +244,7 @@ const AdminLayout = ({ children }: AdminLayoutProps) => {
 
       {/* Main Content */}
       <main
-        className={`pt-16 transition-all duration-300 ${
+        className={`pt-10 transition-all duration-300 ${
           sidebarOpen ? 'lg:pl-64' : 'lg:pl-20'
         }`}
       >

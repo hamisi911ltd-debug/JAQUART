@@ -9,6 +9,15 @@ export default defineConfig(({ mode }) => ({
   server: {
     host: "::",
     port: 8080,
+    proxy: {
+      // The API lives in Cloudflare Pages Functions (functions/), which plain
+      // `vite` doesn't serve. Run `npx wrangler pages dev --port=8788` alongside
+      // this dev server so /api requests reach the real Functions + D1 locally.
+      "/api": {
+        target: "http://localhost:8793",
+        changeOrigin: true,
+      },
+    },
   },
   plugins: [
     react(),

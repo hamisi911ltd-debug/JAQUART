@@ -27,18 +27,13 @@ const NotificationsPage = lazyPage(() => import("./pages/NotificationsPage"));
 const CheckoutPage = lazyPage(() => import("./pages/CheckoutPage"));
 const TempDashboard = lazyPage(() => import("./pages/admin/TempDashboard"));
 const ComprehensiveMonitor = lazyPage(() => import("./pages/admin/ComprehensiveMonitor"));
-const ActivityMonitor = lazyPage(() => import("./pages/admin/ActivityMonitor"));
-const SystemControl = lazyPage(() => import("./pages/admin/SystemControl"));
-const DatabaseViewer = lazyPage(() => import("./pages/admin/DatabaseViewer"));
 const DirectApiTest = lazyPage(() => import("./pages/admin/DirectApiTest"));
 
-const AdminUsers = lazyPage(() => import("./pages/admin/AdminUsers"));
 const AdminProducts = lazyPage(() => import("./pages/admin/AdminProducts"));
 const AdminProductForm = lazyPage(() => import("./pages/admin/AdminProductForm"));
 const AdminBulkImport = lazyPage(() => import("./pages/admin/AdminBulkImport"));
 const AdminPhotoImport = lazyPage(() => import("./pages/admin/AdminPhotoImport"));
 const AdminOrders = lazyPage(() => import("./pages/admin/AdminOrders"));
-const AdminReviews = lazyPage(() => import("./pages/admin/AdminReviews"));
 const AdminTeam = lazyPage(() => import("./pages/admin/AdminTeam"));
 const AdminLogin = lazyPage(() => import("./pages/admin/AdminLogin"));
 import AdminRoute from "./components/AdminRoute";
@@ -101,15 +96,11 @@ const App = () => {
         // Admin screens: load them all in the background so the sidebar never waits.
         import("./pages/admin/AdminProducts");
         import("./pages/admin/AdminOrders");
-        import("./pages/admin/AdminUsers");
         import("./pages/admin/AdminTeam");
         import("./pages/admin/AdminBulkImport");
         import("./pages/admin/AdminPhotoImport");
         import("./pages/admin/AdminProductForm");
         import("./pages/admin/TempDashboard");
-        import("./pages/admin/ActivityMonitor");
-        import("./pages/admin/SystemControl");
-        import("./pages/admin/DatabaseViewer");
         return;
       }
       import("./pages/ProductPage");
@@ -164,19 +155,14 @@ const App = () => {
               {/* Permission-scoped pages: open to the main admin AND any
                   team member who's been granted that specific area (see
                   Admin -> Team). */}
-              <Route path="/admin/users" element={<AdminRoute requirePermission="users"><AdminUsers /></AdminRoute>} />
               <Route path="/admin/products" element={<AdminRoute requirePermission="products"><AdminProducts /></AdminRoute>} />
               <Route path="/admin/products/new" element={<AdminRoute requirePermission="products"><AdminProductForm /></AdminRoute>} />
               <Route path="/admin/products/edit/:id" element={<AdminRoute requirePermission="products"><AdminProductForm /></AdminRoute>} />
               <Route path="/admin/products/bulk-import" element={<AdminRoute requirePermission="products"><AdminBulkImport /></AdminRoute>} />
               <Route path="/admin/products/import-photos" element={<AdminRoute requirePermission="products"><AdminPhotoImport /></AdminRoute>} />
-              <Route path="/admin/reviews" element={<AdminRoute requirePermission="products"><AdminReviews /></AdminRoute>} />
               <Route path="/admin/orders" element={<AdminRoute requirePermission="orders"><AdminOrders /></AdminRoute>} />
               {/* Owner-only pages: no permission a team member can hold opens these. */}
               <Route path="/admin" element={<AdminRoute ownerOnly><ComprehensiveMonitor /></AdminRoute>} />
-              <Route path="/admin/activity" element={<AdminRoute ownerOnly><ActivityMonitor /></AdminRoute>} />
-              <Route path="/admin/control" element={<AdminRoute ownerOnly><SystemControl /></AdminRoute>} />
-              <Route path="/admin/database" element={<AdminRoute ownerOnly><DatabaseViewer /></AdminRoute>} />
               <Route path="/admin/team" element={<AdminRoute ownerOnly><AdminTeam /></AdminRoute>} />
               <Route path="/admin/test" element={<AdminRoute ownerOnly><DirectApiTest /></AdminRoute>} />
               <Route path="/admin/diagnostic" element={<AdminRoute ownerOnly><TempDashboard /></AdminRoute>} />

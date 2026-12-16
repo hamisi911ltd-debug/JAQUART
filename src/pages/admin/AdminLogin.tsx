@@ -12,22 +12,9 @@ const AdminLogin = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
-  const [isRedirecting, setIsRedirecting] = useState(false);
 
   // Remove the old site-wide cookie from the previous login system as soon as this page opens.
   useEffect(() => { clearLegacyAdminCookie(); }, []);
-
-  useEffect(() => {
-    const hostname = window.location.hostname;
-    // Only redirect from main production domain, not from development or mobile environments
-    const isMainProductionDomain = hostname === "jaquartautoparts.co.ke" || hostname === "www.jaquartautoparts.co.ke" ||
-      hostname === "urbanstore.co.ke" || hostname === "www.urbanstore.co.ke"; // legacy domain from the brief Urban Store rebrand, remove once fully reverted
-
-    if (isMainProductionDomain) {
-      setIsRedirecting(true);
-      window.location.href = `https://admin.jaquartautoparts.co.ke/admin/login`;
-    }
-  }, []);
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -116,17 +103,6 @@ const AdminLogin = () => {
       setIsLoading(false);
     }
   };
-
-  if (isRedirecting) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-red-900 via-red-800 to-red-900">
-        <div className="bg-white rounded-3xl p-8 shadow-2xl max-w-md text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-red-600 mx-auto mb-4"></div>
-          <p className="text-gray-700">Redirecting to admin portal...</p>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-red-900 via-red-800 to-red-900">

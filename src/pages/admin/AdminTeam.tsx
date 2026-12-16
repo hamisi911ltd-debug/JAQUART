@@ -7,7 +7,6 @@ import { toast } from "sonner";
 const PERMISSION_OPTIONS: { value: string; label: string; description: string }[] = [
   { value: "products", label: "Products", description: "Add, edit, import and delete product listings" },
   { value: "orders", label: "Orders", description: "Confirm orders, request M-Pesa payment, update status" },
-  { value: "users", label: "Users", description: "View and activate/deactivate customer accounts" },
 ];
 
 interface TeamMember {
@@ -57,7 +56,7 @@ const AdminTeam = () => {
   };
 
   const copyCredentials = (memberEmail: string, pwd: string) => {
-    navigator.clipboard.writeText(`Admin login: admin.jaquartautoparts.co.ke\nEmail: ${memberEmail}\nPassword: ${pwd}`);
+    navigator.clipboard.writeText(`Admin login: jaquartautoparts.co.ke/admin/login\nEmail: ${memberEmail}\nPassword: ${pwd}`);
     toast.success('Login details copied - send them to your team member');
   };
 
@@ -290,7 +289,7 @@ const AdminTeam = () => {
         </div>
 
         <p className="mt-4 text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1.5">
-          <Copy className="h-3.5 w-3.5" /> Login page: admin.jaquartautoparts.co.ke — team members enter their email + password (you leave email blank). Click a permission badge above to grant or remove it any time.
+          <Copy className="h-3.5 w-3.5" /> Login page: jaquartautoparts.co.ke/admin/login — team members enter their email + password (you leave email blank). Click a permission badge above to grant or remove it any time.
         </p>
       </div>
     </AdminLayout>

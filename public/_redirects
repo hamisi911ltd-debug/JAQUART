@@ -1,6 +1,2 @@
-# Redirect admin routes from the main domain to the admin subdomain
-https://jaquartautoparts.co.ke/admin/* https://admin.jaquartautoparts.co.ke/admin/:splat 301!
-https://*.pages.dev/admin/* https://admin.jaquartautoparts.co.ke/admin/:splat 301!
-
-# Allow admin routes only on admin subdomain
+# Admin routes are served directly on the main domain (no subdomain)
 /admin/* /admin/:splat 200
