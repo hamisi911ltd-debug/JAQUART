@@ -4,7 +4,7 @@ import {
   LayoutDashboard, Package, ShoppingBag, Users2,
   LogOut, Menu, X, Bell, Search, ChevronDown, Shield,
 } from "lucide-react";
-import { Logo } from "@/components/Logo";
+import logo from "@/assets/jaquart-logo.png";
 import { toast } from "sonner";
 import { clearAdminSession, isOwnerAdmin, getAdminDisplayName, canAccess, type PermissionArea } from "@/utils/adminAuth";
 
@@ -74,7 +74,7 @@ const AdminLayout = ({ children }: AdminLayoutProps) => {
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       {/* Mobile-First Top Navigation Bar */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm">
-        <div className="flex items-center justify-between px-3 md:px-4 py-1 md:py-1.5">
+        <div className="flex items-center justify-between px-3 md:px-4 h-10">
           {/* Left Section - Mobile Optimized */}
           <div className="flex items-center gap-2 md:gap-4">
             <button
@@ -94,7 +94,7 @@ const AdminLayout = ({ children }: AdminLayoutProps) => {
               )}
             </button>
             <div className="flex items-center gap-1 md:gap-2">
-              <Logo />
+              <img src={logo} alt="Jaquart Auto Parts Limited" className="h-7 w-auto shrink-0 object-contain" />
               <div className="flex items-center gap-1 md:gap-2 ml-1 md:ml-2 px-2 md:px-3 py-0.5 md:py-1 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full">
                 <Shield className="h-3 w-3 text-white" />
                 <span className="text-xs font-bold text-white">ADMIN</span>
