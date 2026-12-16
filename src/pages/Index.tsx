@@ -12,6 +12,13 @@ declare global {
   interface Window { __early?: { mixed?: Promise<any>; trending?: Promise<any> } }
 }
 
+// The homepage is curated to one model for now: a part fits if its fitment
+// text names Discovery 4 specifically, or is "All models".
+const fitsDiscovery4 = (p: ProductWithCategory) => {
+  const f = (p.fitment || "").toLowerCase();
+  return f.includes("discovery 4") || f.includes("all models");
+};
+
 const Index = () => {
   const [products, setProducts] = useState<ProductWithCategory[]>(getProductsSync() || []);
   const [productsHasMore, setProductsHasMore] = useState(false);
@@ -49,7 +56,7 @@ const Index = () => {
   useEffect(() => {
     if (productsPage !== 1) return;
     if (homeMixed.length === 0) return;
-    setProducts(homeMixed);
+    setProducts(homeMixed.filter(fitsDiscovery4));
     setProductsHasMore(false);
   }, [productsPage, homeMixed]);
 
@@ -60,7 +67,7 @@ const Index = () => {
         return;
       }
       const result = await getProductsPage({ sort: "grouped" }, productsPage);
-      setProducts(result.items);
+      setProducts(result.items.filter(fitsDiscovery4));
       setProductsHasMore(result.hasMore);
     };
     if (productsPage !== 1) refreshProductList();
@@ -76,12 +83,17 @@ const Index = () => {
     };
   }, [productsPage, loadHome]);
 
+  // Fast-wearing / routinely replaced parts (filters, pads, etc.) lead the
+  // homepage in their own row; the category rows below cover the rest.
+  const wearItems = useMemo(() => products.filter((p) => p.isWearItem), [products]);
+
   // Group this page's products by category, in the same order as the
   // category rail above, so "More to love" reads as one row per system
   // (engine, interior, ...) instead of unrelated parts side by side.
   const productRows = useMemo(() => {
     const byCategory = new Map<string, ProductWithCategory[]>();
     for (const p of products) {
+      if (p.isWearItem) continue;
       const list = byCategory.get(p.category);
       if (list) list.push(p); else byCategory.set(p.category, [p]);
     }
@@ -145,6 +157,20 @@ const Index = () => {
           ) : (
             <>
               <div className="space-y-5">
+                {wearItems.length > 0 && (
+                  <div>
+                    <h3 className="mb-2 px-0.5 text-sm font-bold text-foreground">Frequently Replaced Parts</h3>
+                    <div className="-mx-4 overflow-x-auto scrollbar-hide px-4">
+                      <div className="flex gap-3">
+                        {wearItems.map((p, i) => (
+                          <div key={p.id} className="w-[160px] shrink-0 sm:w-[190px]">
+                            <ProductCard p={p} priority={i < 3} />
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
                 {productRows.map((row) => (
                   <div key={row.slug}>
                     <h3 className="mb-2 px-0.5 text-sm font-bold text-foreground">{row.name}</h3>

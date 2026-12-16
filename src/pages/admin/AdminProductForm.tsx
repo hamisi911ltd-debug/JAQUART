@@ -6,39 +6,7 @@ import AdminLayout from "@/components/admin/AdminLayout";
 import { LocationPicker } from "@/components/LocationPicker";
 import { uploadImages, validateImage } from "@/lib/uploadImage";
 import { adminGet, adminPost, adminPut } from "@/utils/adminApi";
-
-// Kept in sync with categories in src/data/products.ts (the customer-facing
-// category list) — same slugs, same order.
-const categories = [
-  { slug: "engine", name: "Engine Parts" },
-  { slug: "suspension", name: "Suspension & Steering" },
-  { slug: "brakes", name: "Brakes" },
-  { slug: "filters", name: "Filters & Fluids" },
-  { slug: "electrical", name: "Electrical & Lighting" },
-  { slug: "cooling", name: "Cooling System" },
-  { slug: "transmission", name: "Transmission & Drivetrain" },
-  { slug: "body", name: "Body & Exterior" },
-  { slug: "interior", name: "Interior & Trim" },
-  { slug: "wheels", name: "Wheels, Tyres & Accessories" },
-];
-
-// Kept in sync with vehicleModels in src/data/products.ts.
-const vehicleModels = [
-  "Defender",
-  "Discovery",
-  "Discovery Sport",
-  "Range Rover",
-  "Range Rover Sport",
-  "Range Rover Evoque",
-  "Range Rover Velar",
-  "Freelander",
-  "XE",
-  "XF",
-  "XJ",
-  "F-PACE",
-  "F-TYPE",
-  "E-PACE",
-];
+import { categories, vehicleModels } from "@/data/products";
 
 const AdminProductForm = () => {
   const navigate = useNavigate();
