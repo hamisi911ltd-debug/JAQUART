@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { ProductCard } from "@/components/ProductCard";
 import { useSEO, SITE_URL } from "@/hooks/useSEO";
 import { Pagination } from "@/components/Pagination";
-import { categories, getProductsPage, getProductsSync, transformDatabaseProduct, type ProductWithCategory } from "@/data/products";
+import { getProductsPage, getProductsSync, transformDatabaseProduct, type ProductWithCategory } from "@/data/products";
 
 declare global {
   interface Window { __early?: { mixed?: Promise<any>; trending?: Promise<any> } }
@@ -84,23 +84,13 @@ const Index = () => {
   }, [productsPage, loadHome]);
 
   // Fast-wearing / routinely replaced parts (filters, pads, etc.) lead the
-  // homepage in their own row; the category rows below cover the rest.
+  // homepage; everything else follows in one grid. With the catalogue now
+  // curated to a single model, splitting the rest into one horizontal-scroll
+  // row per category left most rows with only one or two items - a wide
+  // mostly-empty strip on desktop. A single wrapping grid always fills each
+  // line edge to edge regardless of how few items a category has.
   const wearItems = useMemo(() => products.filter((p) => p.isWearItem), [products]);
-
-  // Group this page's products by category, in the same order as the
-  // category rail above, so "More to love" reads as one row per system
-  // (engine, interior, ...) instead of unrelated parts side by side.
-  const productRows = useMemo(() => {
-    const byCategory = new Map<string, ProductWithCategory[]>();
-    for (const p of products) {
-      if (p.isWearItem) continue;
-      const list = byCategory.get(p.category);
-      if (list) list.push(p); else byCategory.set(p.category, [p]);
-    }
-    return categories
-      .map((c) => ({ slug: c.slug, name: c.name, items: byCategory.get(c.slug) || [] }))
-      .filter((row) => row.items.length > 0);
-  }, [products]);
+  const otherItems = useMemo(() => products.filter((p) => !p.isWearItem), [products]);
 
   useSEO({
     title: "",
@@ -160,31 +150,23 @@ const Index = () => {
                 {wearItems.length > 0 && (
                   <div>
                     <h3 className="mb-2 px-0.5 text-sm font-bold text-foreground">Frequently Replaced Parts</h3>
-                    <div className="-mx-4 overflow-x-auto scrollbar-hide px-4">
-                      <div className="flex gap-3">
-                        {wearItems.map((p, i) => (
-                          <div key={p.id} className="w-[160px] shrink-0 sm:w-[190px]">
-                            <ProductCard p={p} priority={i < 3} />
-                          </div>
-                        ))}
-                      </div>
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+                      {wearItems.map((p, i) => (
+                        <ProductCard key={p.id} p={p} priority={i < 3} />
+                      ))}
                     </div>
                   </div>
                 )}
-                {productRows.map((row) => (
-                  <div key={row.slug}>
-                    <h3 className="mb-2 px-0.5 text-sm font-bold text-foreground">{row.name}</h3>
-                    <div className="-mx-4 overflow-x-auto scrollbar-hide px-4">
-                      <div className="flex gap-3">
-                        {row.items.map((p, i) => (
-                          <div key={p.id} className="w-[160px] shrink-0 sm:w-[190px]">
-                            <ProductCard p={p} priority={i < 3} />
-                          </div>
-                        ))}
-                      </div>
+                {otherItems.length > 0 && (
+                  <div>
+                    <h3 className="mb-2 px-0.5 text-sm font-bold text-foreground">More Parts</h3>
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+                      {otherItems.map((p) => (
+                        <ProductCard key={p.id} p={p} />
+                      ))}
                     </div>
                   </div>
-                ))}
+                )}
               </div>
               <Pagination page={productsPage} hasMore={productsHasMore} onChange={setProductsPage} />
             </>
