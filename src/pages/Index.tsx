@@ -7,10 +7,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { ProductCard } from "@/components/ProductCard";
 import { useSEO, SITE_URL } from "@/hooks/useSEO";
 import { Pagination } from "@/components/Pagination";
-import { categories, landRoverModels, jaguarModels, getProductsPage, getProductsSync, getCategoryImages, transformDatabaseProduct, type ProductWithCategory } from "@/data/products";
-
-// e.g. "Range Rover Sport" -> "range-rover-sport", "F-PACE" -> "f-pace"
-const modelSlug = (m: string) => m.toLowerCase().replace(/\s+/g, "-");
+import { categories, getProductsPage, getProductsSync, getCategoryImages, transformDatabaseProduct, type ProductWithCategory } from "@/data/products";
 
 declare global {
   interface Window { __early?: { mixed?: Promise<any>; trending?: Promise<any> } }
@@ -139,72 +136,7 @@ const Index = () => {
             one, and the homepage previously had none at all. */}
         <h1 className="sr-only">Jaquart Auto Parts Limited — Genuine Land Rover & Jaguar Spare Parts, Shop Online</h1>
 
-        {/* Shop by model — the fitment filter every Land Rover spares buyer
-            actually needs, which neither general-retail competitors nor the
-            dealer sites it's benchmarked against offer. Land Rover leads,
-            full-width and on its own, since it's the large majority of the
-            catalogue; Jaguar gets its own smaller row below. */}
-        <section className="py-1 pb-3">
-          <h2 className="mb-3 text-base font-extrabold text-foreground">Shop Land Rover by Model</h2>
-          <div className="-mx-4 overflow-x-auto scrollbar-hide px-4">
-            <div className="flex gap-3">
-              {landRoverModels.map((m) => (
-                <Link
-                  key={m}
-                  to={`/vehicle/${modelSlug(m)}`}
-                  className="group shrink-0 w-[140px] overflow-hidden rounded-2xl border border-border bg-card shadow-card transition hover:border-accent"
-                >
-                  <div className="h-[95px] w-full overflow-hidden bg-white">
-                    <img
-                      src={`/images/vehicles/${modelSlug(m)}.jpg`}
-                      alt={m}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition group-hover:scale-105"
-                      onError={(e) => { e.currentTarget.style.display = "none"; }}
-                    />
-                  </div>
-                  <div className="px-1.5 py-1 text-center text-xs font-bold leading-tight text-foreground group-hover:text-accent">
-                    {m}
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Jaguar — secondary row, smaller presence since Land Rover parts
-            are the bulk of the catalogue. */}
-        <section className="py-1 pb-3">
-          <h2 className="mb-3 text-sm font-bold text-muted-foreground">Shop Jaguar by Model</h2>
-          <div className="-mx-4 overflow-x-auto scrollbar-hide px-4">
-            <div className="flex gap-2.5">
-              {jaguarModels.map((m) => (
-                <Link
-                  key={m}
-                  to={`/vehicle/${modelSlug(m)}`}
-                  className="group shrink-0 w-[110px] overflow-hidden rounded-xl border border-border bg-card shadow-card transition hover:border-accent"
-                >
-                  <div className="h-[75px] w-full overflow-hidden bg-white">
-                    <img
-                      src={`/images/vehicles/${modelSlug(m)}.jpg`}
-                      alt={m}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition group-hover:scale-105"
-                      onError={(e) => { e.currentTarget.style.display = "none"; }}
-                    />
-                  </div>
-                  <div className="px-1 py-0.5 text-center text-[11px] font-bold leading-tight text-foreground group-hover:text-accent">
-                    {m}
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Shop by category — each vehicle's own page (/vehicle/:slug) is
-            where its parts are now browsed by category; this row is the
-            quick way in when you want a part type rather than a model. */}
+        {/* Shop by category */}
         <section className="py-1 pb-3">
           <h2 className="mb-3 text-base font-extrabold text-foreground">Shop by Category</h2>
           <div className="-mx-4 overflow-x-auto scrollbar-hide px-4">
