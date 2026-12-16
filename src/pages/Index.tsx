@@ -1,12 +1,13 @@
-import { ThumbsUp } from "lucide-react";
-import { useState, useEffect, useCallback, useMemo } from "react";
+import { Search, ThumbsUp } from "lucide-react";
+import { useState, useEffect, useCallback, useMemo, type FormEvent } from "react";
+import { useNavigate } from "react-router-dom";
 import { TopBar } from "@/components/TopBar";
 import { BottomNav } from "@/components/BottomNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ProductCard } from "@/components/ProductCard";
 import { useSEO, SITE_URL } from "@/hooks/useSEO";
 import { Pagination } from "@/components/Pagination";
-import { getProductsPage, getProductsSync, transformDatabaseProduct, type ProductWithCategory } from "@/data/products";
+import { getProductsPage, getProductsSync, transformDatabaseProduct, vehicleModels, categories, type ProductWithCategory } from "@/data/products";
 
 declare global {
   interface Window { __early?: { mixed?: Promise<any>; trending?: Promise<any> } }
@@ -20,6 +21,20 @@ const fitsDiscovery4 = (p: ProductWithCategory) => {
 };
 
 const Index = () => {
+  const navigate = useNavigate();
+  const [searchQ, setSearchQ] = useState("");
+  const [searchVehicle, setSearchVehicle] = useState("");
+  const [searchCategory, setSearchCategory] = useState("");
+
+  const submitSearch = (e: FormEvent) => {
+    e.preventDefault();
+    const params = new URLSearchParams();
+    if (searchQ.trim()) params.set("q", searchQ.trim());
+    if (searchVehicle) params.set("fitment", searchVehicle);
+    if (searchCategory) params.set("category", searchCategory);
+    navigate(params.toString() ? `/search?${params.toString()}` : "/search");
+  };
+
   const [products, setProducts] = useState<ProductWithCategory[]>(getProductsSync() || []);
   const [productsHasMore, setProductsHasMore] = useState(false);
   const [productsPage, setProductsPage] = useState(1);
@@ -133,6 +148,50 @@ const Index = () => {
             already carries this visually) but every page should have exactly
             one, and the homepage previously had none at all. */}
         <h1 className="sr-only">Jaquart Auto Parts Limited — Genuine Land Rover & Jaguar Spare Parts, Shop Online</h1>
+
+        {/* Advanced search: name/part number plus vehicle & category dropdowns */}
+        <section className="pt-3 pb-5">
+          <form
+            onSubmit={submitSearch}
+            className="grid gap-2 rounded-2xl border border-border bg-card p-3 shadow-card sm:grid-cols-[1fr_auto_auto_auto] sm:items-center"
+          >
+            <div className="flex items-center rounded-full border border-border bg-background px-3">
+              <Search className="h-4 w-4 shrink-0 text-accent" />
+              <input
+                value={searchQ}
+                onChange={(e) => setSearchQ(e.target.value)}
+                placeholder="Search by part name or part number…"
+                className="w-full bg-transparent py-2.5 pl-2 text-sm outline-none placeholder:text-muted-foreground/70"
+              />
+            </div>
+            <select
+              value={searchVehicle}
+              onChange={(e) => setSearchVehicle(e.target.value)}
+              className="rounded-full border border-border bg-background px-3 py-2.5 text-sm text-foreground outline-none"
+            >
+              <option value="">All vehicles</option>
+              {vehicleModels.map((m) => (
+                <option key={m} value={m}>{m}</option>
+              ))}
+            </select>
+            <select
+              value={searchCategory}
+              onChange={(e) => setSearchCategory(e.target.value)}
+              className="rounded-full border border-border bg-background px-3 py-2.5 text-sm text-foreground outline-none"
+            >
+              <option value="">All categories</option>
+              {categories.map((c) => (
+                <option key={c.slug} value={c.slug}>{c.name}</option>
+              ))}
+            </select>
+            <button
+              type="submit"
+              className="rounded-full gradient-accent px-5 py-2.5 text-sm font-bold text-accent-foreground shadow-accent hover:scale-105 transition-transform"
+            >
+              Search
+            </button>
+          </form>
+        </section>
 
         {/* More to love feed */}
         <section className="pb-6">
