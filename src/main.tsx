@@ -11,7 +11,11 @@ if ('serviceWorker' in navigator) {
   // not: the worker installs and takes control a moment later, and reloading the page for that
   // (as this used to) made every new visitor download the whole shop twice.
   const hadController = !!navigator.serviceWorker.controller;
-  let reloading = false;
+  // A plain in-memory flag here isn't enough: it resets on every reload, so if an update is
+  // still detected right after reloading (e.g. mid-deploy, or a CDN edge still serving the
+  // previous sw.js), controllerchange fires again and the page reloads again - forever. This
+  // persists across the reload so it only ever force-reloads once per tab session.
+  const RELOAD_GUARD = 'cm:sw-reloaded';
   window.addEventListener('load', () => {
     navigator.serviceWorker
       .register('/sw.js?' + CACHE_VERSION)
@@ -23,8 +27,9 @@ if ('serviceWorker' in navigator) {
           const newWorker = registration.installing;
           if (newWorker) {
             newWorker.addEventListener('statechange', () => {
-              if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+              if (newWorker.state === 'installed' && navigator.serviceWorker.controller && !sessionStorage.getItem(RELOAD_GUARD)) {
                 // New version available, force refresh
+                sessionStorage.setItem(RELOAD_GUARD, '1');
                 console.log('🔄 New version available, refreshing...');
                 newWorker.postMessage({ type: 'SKIP_WAITING' });
                 window.location.reload();
@@ -44,8 +49,8 @@ if ('serviceWorker' in navigator) {
       
     // Listen for service worker updates
     navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (!hadController || reloading) return; // first install: the page is already current
-      reloading = true;
+      if (!hadController || sessionStorage.getItem(RELOAD_GUARD)) return; // first install: the page is already current
+      sessionStorage.setItem(RELOAD_GUARD, '1');
       console.log('🔄 Service Worker updated, reloading page...');
       window.location.reload();
     });
