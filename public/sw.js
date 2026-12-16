@@ -15,7 +15,7 @@
 // HTML under the script's URL, so loading that page's code failed forever and
 // admin sidebar links did nothing. Responses that are HTML for a non-HTML
 // request are now never stored, and a bad cached entry is thrown away.
-const CACHE_NAME = 'campusmart-v4-safe-assets';
+const CACHE_NAME = 'campusmart-v5-safe-assets';
 
 self.addEventListener('install', () => {
   self.skipWaiting();

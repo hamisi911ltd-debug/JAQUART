@@ -3,7 +3,7 @@ import App from "./App.tsx";
 import "./index.css";
 
 // Cache version for force refresh
-const CACHE_VERSION = 'v3.1-mobile-lucky-codes';
+const CACHE_VERSION = 'v3.2-reload-loop-fix';
 
 // Register Service Worker for PWA with cache busting
 if ('serviceWorker' in navigator) {
