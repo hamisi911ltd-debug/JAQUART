@@ -56,20 +56,25 @@ export const ProductCard = ({ p, priority = false }: { p: Product; priority?: bo
       </div>
 
       {/* Body sized by its text: no fixed heights, nothing left empty */}
-      <div className="flex flex-1 flex-col gap-1 pb-2 pt-1.5">
-        <h3 className="line-clamp-2 overflow-hidden text-[13px] font-semibold leading-snug text-foreground sm:text-[14px]">
-          Genuine {p.title}
+      <div className="flex flex-1 flex-col gap-1.5 pb-2 pt-2">
+        <h3 className="line-clamp-2 overflow-hidden text-[14px] font-bold leading-snug text-foreground sm:text-[16px]">
+          {p.title}
         </h3>
 
         {(p.partNumber || p.position) && (
-          <div className="flex flex-wrap items-center gap-1">
+          <div className="flex flex-wrap items-center gap-1.5">
             {p.partNumber && (
-              <span className="rounded bg-accent/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-accent">
+              <span className="rounded bg-accent px-2 py-1 font-mono text-[11px] font-extrabold tracking-wide text-accent-foreground sm:text-[12px]">
                 {p.partNumber}
               </span>
             )}
+            {p.images && p.images.length > 0 && (
+              <span className="rounded bg-muted px-2 py-1 text-[11px] font-bold text-muted-foreground sm:text-[12px]">
+                +{p.images.length}
+              </span>
+            )}
             {p.position && (
-              <span className="rounded border border-border px-1.5 py-0.5 text-[10px] font-semibold text-muted-foreground">
+              <span className="rounded border border-border px-2 py-1 text-[11px] font-bold text-muted-foreground sm:text-[12px]">
                 {p.position}
               </span>
             )}
@@ -77,19 +82,19 @@ export const ProductCard = ({ p, priority = false }: { p: Product; priority?: bo
         )}
 
         {p.fitment && (
-          <div className="truncate text-[11px] text-muted-foreground">Fits {p.fitment}</div>
+          <div className="truncate text-[12px] font-medium text-muted-foreground sm:text-[13px]">Fits {p.fitment}</div>
         )}
 
         {p.shippingNote && (
-          <div className="truncate text-[10px] text-muted-foreground">Ships in 2-4 weeks</div>
+          <div className="truncate text-[11px] text-muted-foreground">Ships in 2-4 weeks</div>
         )}
 
-        <div className="mt-auto flex flex-wrap items-baseline gap-x-1.5 gap-y-0">
-          <span className="whitespace-nowrap text-[15px] font-bold leading-tight text-foreground sm:text-[16px]">
-            KES {p.price.toLocaleString()}
+        <div className="mt-auto flex flex-wrap items-baseline gap-x-2 gap-y-0">
+          <span className="whitespace-nowrap text-[18px] font-extrabold leading-tight text-foreground sm:text-[20px]">
+            KSh{p.price.toLocaleString()}
           </span>
           {hasWas && (
-            <span className="whitespace-nowrap text-[12px] leading-tight text-muted-foreground line-through">
+            <span className="whitespace-nowrap text-[13px] font-semibold leading-tight text-muted-foreground line-through">
               {p.oldPrice!.toLocaleString()}
             </span>
           )}
