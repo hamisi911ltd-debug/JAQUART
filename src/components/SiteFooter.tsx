@@ -3,8 +3,8 @@ import { MessageCircle, ShieldCheck, Truck, Wallet } from "lucide-react";
 import { vehicleModels, categories } from "@/data/products";
 import { Logo } from "@/components/Logo";
 
-export const CONTACT_PHONE_DISPLAY = "0743 308 687";
-export const CONTACT_WHATSAPP = "254743308687";
+export const CONTACT_PHONE_DISPLAY = "0187 216 011";
+export const CONTACT_WHATSAPP = "254187216011";
 
 const helpLinks = [
   { to: "/about", label: "About us" },

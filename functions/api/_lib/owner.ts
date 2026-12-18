@@ -9,7 +9,7 @@ export const OWNER_ID = "store-owner";
 
 const OWNER_NAME = "Jaquart";
 const OWNER_EMAIL = "store-owner@jaquart.local";
-const OWNER_PHONE = "254743308687";
+const OWNER_PHONE = "254187216011";
 /** Where order alerts go (E.164), once an order is paid. */
 export const ADMIN_PHONE_E164 = "+" + OWNER_PHONE;
 

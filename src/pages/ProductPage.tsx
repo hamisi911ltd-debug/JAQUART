@@ -35,7 +35,7 @@ const ProductPage = () => {
   const touchStartX = useRef<number | null>(null);
 
   // Admin WhatsApp number
-  const ADMIN_WHATSAPP = "254743308687"; // Format: country code + number without leading 0
+  const ADMIN_WHATSAPP = "254187216011"; // Format: country code + number without leading 0
 
   // Load product data
   useEffect(() => {

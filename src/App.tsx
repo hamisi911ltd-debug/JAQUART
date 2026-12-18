@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { CookieBanner } from "@/components/CookieBanner";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { WhatsAppFloatButton } from "@/components/WhatsAppFloatButton";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -76,6 +77,14 @@ const TermsPage = lazyPage(() => import("./pages/InfoPages").then((m) => ({ defa
 
 
 const queryClient = new QueryClient();
+
+// The WhatsApp shortcut is for shoppers; admin screens have their own tools and
+// shouldn't carry a floating chat button over their tables/forms.
+const StorefrontWhatsAppButton = () => {
+  const location = useLocation();
+  if (location.pathname.startsWith("/admin")) return null;
+  return <WhatsAppFloatButton />;
+};
 
 // Pages other than the homepage load on demand, so opening the site only
 // downloads the code the homepage needs (admin screens, checkout, charts etc.
@@ -172,6 +181,7 @@ const App = () => {
             </Suspense>
           </ShopProvider>
           <CookieBanner />
+          <StorefrontWhatsAppButton />
         </BrowserRouter>
       </div>
     </TooltipProvider>
