@@ -1,0 +1,17 @@
+INSERT INTO products (id, seller_id, title, description, category, price, original_price,
+  image_url, images, quantity_available, location, rating, reviews_count, fitment, part_number,
+  position, is_wear_item, is_available, created_at, updated_at) VALUES
+('c6a1b001-0008-4a01-9a01-000000000001', 'store-owner', 'Genuine Lower Control Arm Bushing', 'Front lower control arm rubber bushing.', 'suspension', 2800, 3400,
+ '/images/parts/RGX500111.jpg', NULL, 10, 'Nairobi CBD', 4.3, 6, 'Land Rover: Range Rover, Range Rover Sport, Discovery 3/4 (lower control arm bushing)', 'RGX500111', 'Front', 1, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('c6a1b001-0008-4a01-9a01-000000000002', 'store-owner', 'Genuine Alternator Assembly', 'Alternator / generator assembly, 12V.', 'engine', 28000, 34000,
+ '/images/parts/YLE500390.jpg', NULL, 3, 'Nairobi CBD', 4.3, 5, 'Land Rover: Discovery 4', 'YLE500390', 'Engine', 0, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('c6a1b001-0008-4a01-9a01-000000000003', 'store-owner', 'Genuine Engine Oil Cooler Assembly', 'Engine oil cooler assembly.', 'engine', 16000, 19500,
+ '/images/parts/PBC500051.jpg', NULL, 5, 'Nairobi CBD', 4.3, 6, 'Land Rover: Range Rover Sport 2005-2009 (4.2L Supercharged V8)', 'PBC500051', 'Engine', 0, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('c6a1b001-0008-4a01-9a01-000000000004', 'store-owner', 'Genuine Outer Tie Rod End', 'Outside steering tie rod end, left or right.', 'suspension', 3500, 4300,
+ '/images/parts/QJB500050.jpg', NULL, 10, 'Nairobi CBD', 4.3, 7, 'Land Rover: Range Rover (L322) 2002-2012', 'QJB500050', 'Front', 1, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('c6a1b001-0008-4a01-9a01-000000000005', 'store-owner', 'Genuine Left Rear Tail Lamp Assembly', 'Left rear outer tail lamp assembly.', 'lighting', 22000, 26000,
+ '/images/parts/XFB500370.jpg', NULL, 4, 'Nairobi CBD', 4.3, 5, 'Land Rover: Range Rover (L322) 2002-2009', 'XFB500370', 'Rear', 0, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('c6a1b001-0008-4a01-9a01-000000000006', 'store-owner', 'Genuine Oil Filter Housing with Coolers', 'Oil filter housing assembly with integrated oil and fuel coolers, 2.7 TDV6.', 'engine', 14000, 17000,
+ '/images/parts/LR009570.jpg', NULL, 6, 'Nairobi CBD', 4.3, 6, 'Land Rover: Discovery 3, Discovery 4, Range Rover Sport (2.7L TDV6)', 'LR009570', 'Engine', 1, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('c6a1b001-0008-4a01-9a01-000000000007', 'store-owner', 'Genuine Front Air Suspension Spring', 'Front air suspension spring assembly.', 'suspension', 32000, 38000,
+ '/images/parts/LR051702.jpg', NULL, 3, 'Nairobi CBD', 4.3, 5, 'Land Rover: Range Rover (L322) 2010-2012 (front air suspension spring)', 'LR051702', 'Front', 1, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
