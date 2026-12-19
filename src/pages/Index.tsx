@@ -20,6 +20,27 @@ const fitsDiscovery4 = (p: ProductWithCategory) => {
   return f.includes("discovery 4") || f.includes("all models");
 };
 
+// Requested service checklist (routine consumables), in the order they
+// should lead the homepage. Front/rear counterparts of the same part are
+// listed as consecutive entries so they land next to each other in the grid
+// with nothing in between, once sorted by forefrontRank() below.
+const FOREFRONT_ORDER: ((p: ProductWithCategory) => boolean)[] = [
+  (p) => /\bair (filter|cleaner)\b/i.test(p.title) && !/cabin|pollen/i.test(p.title),
+  (p) => /\bpollen\b/i.test(p.title) || /cabin (air )?filter/i.test(p.title),
+  (p) => /diesel filter/i.test(p.title) || /fuel filter/i.test(p.title),
+  (p) => /brake pad/i.test(p.title) && /front/i.test(`${p.title} ${p.position ?? ""}`),
+  (p) => /brake pad/i.test(p.title) && /rear/i.test(`${p.title} ${p.position ?? ""}`),
+  (p) => /wear (sensor|warning wire|wire)/i.test(p.title) && /front/i.test(`${p.title} ${p.position ?? ""}`),
+  (p) => /wear (sensor|warning wire|wire)/i.test(p.title) && /rear/i.test(`${p.title} ${p.position ?? ""}`),
+  (p) => /brake disc/i.test(p.title) && /front/i.test(`${p.title} ${p.position ?? ""}`),
+  (p) => /brake disc/i.test(p.title) && /rear/i.test(`${p.title} ${p.position ?? ""}`),
+];
+
+const forefrontRank = (p: ProductWithCategory) => {
+  const i = FOREFRONT_ORDER.findIndex((test) => test(p));
+  return i === -1 ? FOREFRONT_ORDER.length : i;
+};
+
 const Index = () => {
   const navigate = useNavigate();
   const [searchQ, setSearchQ] = useState("");
@@ -104,7 +125,10 @@ const Index = () => {
   // row per category left most rows with only one or two items - a wide
   // mostly-empty strip on desktop. A single wrapping grid always fills each
   // line edge to edge regardless of how few items a category has.
-  const wearItems = useMemo(() => products.filter((p) => p.isWearItem), [products]);
+  const wearItems = useMemo(
+    () => products.filter((p) => p.isWearItem).sort((a, b) => forefrontRank(a) - forefrontRank(b)),
+    [products],
+  );
   const otherItems = useMemo(() => products.filter((p) => !p.isWearItem), [products]);
 
   useSEO({
