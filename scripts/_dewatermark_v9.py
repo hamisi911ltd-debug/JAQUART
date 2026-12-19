@@ -57,24 +57,27 @@ def dewatermark(src_path, box):
     return result
 
 
-def overlay_patch(bgr, box):
-    """Stamp an opaque Jaquart patch directly over the watermark's own
-    location so any residual trace left by inpainting is fully hidden,
-    not just faded."""
+def overlay_patch(bgr, box, patch_ratio=0.5, alpha=120):
+    """Stamp a slim, translucent Jaquart ribbon over just the watermark
+    text's own line (not the full scrub box), so the product photo stays
+    visible around it while the watermark itself is fully hidden."""
     img = Image.fromarray(cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB))
     draw = ImageDraw.Draw(img, 'RGBA')
     x0, y0, x1, y1 = box
     bh = y1 - y0
-    draw.rectangle([x0, y0, x1, y1], fill=(15, 15, 15, 235))
+    cy_mid = (y0 + y1) // 2
+    ph = max(22, int(bh * patch_ratio))
+    py0, py1 = cy_mid - ph // 2, cy_mid + ph // 2
+    draw.rectangle([x0, py0, x1, py1], fill=(12, 12, 12, alpha))
     try:
-        font = ImageFont.truetype("arialbd.ttf", max(18, min(40, bh // 2)))
+        font = ImageFont.truetype("arialbd.ttf", max(16, min(34, ph * 2 // 3)))
     except Exception:
         font = ImageFont.load_default()
     text = "JAQUART"
     bbox = draw.textbbox((0, 0), text, font=font)
     tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
     step_x = tw + 60
-    cy = (y0 + y1) // 2 - th // 2
+    cy = (py0 + py1) // 2 - th // 2
     x = x0 - (step_x // 2)
     while x < x1:
         draw.text((x, cy), text, font=font, fill=(255, 255, 255, 235))
@@ -119,26 +122,30 @@ def dewatermark_diag(bgr, p1, p2, thickness):
     return cv2.inpaint(bgr, mask, 9, cv2.INPAINT_NS)
 
 
-def overlay_patch_diag(bgr, p1, p2, thickness):
-    pts, angle = _diag_polygon(p1, p2, thickness)
+def overlay_patch_diag(bgr, p1, p2, thickness, patch_ratio=0.5, alpha=120):
+    """Slim, translucent ribbon that follows the watermark's diagonal line
+    but only as thick as needed to cover the text itself, so the product
+    photo shows through around and faintly beneath it."""
+    pt = max(22, int(thickness * patch_ratio))
+    pts, angle = _diag_polygon(p1, p2, pt)
     img = Image.fromarray(cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)).convert('RGBA')
     overlay = Image.new('RGBA', img.size, (0, 0, 0, 0))
-    ImageDraw.Draw(overlay).polygon(pts, fill=(15, 15, 15, 235))
+    ImageDraw.Draw(overlay).polygon(pts, fill=(12, 12, 12, alpha))
     img = Image.alpha_composite(img, overlay)
 
     import math
     length = int(math.hypot(p2[0] - p1[0], p2[1] - p1[1])) + 160
-    strip = Image.new('RGBA', (length, thickness), (0, 0, 0, 0))
+    strip = Image.new('RGBA', (length, pt), (0, 0, 0, 0))
     sdraw = ImageDraw.Draw(strip)
     try:
-        font = ImageFont.truetype("arialbd.ttf", max(18, min(40, thickness // 2)))
+        font = ImageFont.truetype("arialbd.ttf", max(16, min(34, pt * 2 // 3)))
     except Exception:
         font = ImageFont.load_default()
     text = "JAQUART"
     bbox = sdraw.textbbox((0, 0), text, font=font)
     tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
     step = tw + 60
-    cy = thickness // 2 - th // 2
+    cy = pt // 2 - th // 2
     x = -step // 2
     while x < length:
         sdraw.text((x, cy), text, font=font, fill=(255, 255, 255, 235))
