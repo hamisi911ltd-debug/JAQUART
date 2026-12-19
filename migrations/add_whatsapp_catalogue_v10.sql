@@ -1,0 +1,15 @@
+INSERT INTO products (id, seller_id, title, description, category, price, original_price,
+  image_url, images, quantity_available, location, rating, reviews_count, fitment, part_number,
+  position, is_wear_item, is_available, created_at, updated_at) VALUES
+('c6a1b001-0005-4a01-9a01-000000000001', 'store-owner', 'Genuine Crankshaft Rear Oil Seal', 'Rear crankshaft oil seal.', 'engine', 8000, 9500,
+ '/images/parts/C2Z22046.jpg', NULL, 8, 'Nairobi CBD', 4.3, 7, 'Jaguar: XF, XJ, XK; Land Rover: Range Rover Sport', 'C2Z22046', 'Engine', 1, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('c6a1b001-0005-4a01-9a01-000000000002', 'store-owner', 'Genuine Air Filter Element', 'Engine air filter element, 2.0 TIVCT / 2.2 CRDI.', 'engine', 2800, 3500,
+ '/images/parts/LR029078.jpg', NULL, 12, 'Nairobi CBD', 4.4, 11, 'Land Rover: Range Rover Evoque, Freelander 2', 'LR029078', 'Engine', 1, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('c6a1b001-0005-4a01-9a01-000000000003', 'store-owner', 'Genuine Door Handle Cover', 'Exterior door handle cover cap.', 'body', 3500, 4200,
+ '/images/parts/CXJ500050.jpg', NULL, 10, 'Nairobi CBD', 4.2, 6, 'Land Rover: Discovery 3, Discovery 4, Freelander 2', 'CXJ500050', 'Exterior', 0, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('c6a1b001-0005-4a01-9a01-000000000004', 'store-owner', 'Genuine Front Upper Suspension Arm', 'Front upper suspension wishbone arm with bushes and ball joint.', 'suspension', 18000, 21000,
+ '/images/parts/RBJ500222.jpg', NULL, 4, 'Nairobi CBD', 4.3, 7, 'Land Rover: Discovery 3 2005-2009', 'RBJ500222', 'Front, Upper', 0, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('c6a1b001-0005-4a01-9a01-000000000005', 'store-owner', 'Genuine Front Brake Pad Set', 'Front brake pad set with springs.', 'brakes', 5500, 6500,
+ '/images/parts/LR027309.jpg', NULL, 7, 'Nairobi CBD', 4.3, 9, 'Land Rover: Range Rover Evoque 2012-2018', 'LR027309', 'Front', 1, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('c6a1b001-0005-4a01-9a01-000000000006', 'store-owner', 'Genuine Brake Pad Wear Sensor Wire', 'Front brake pad wear sensor wire assembly.', 'brakes', 3200, 3800,
+ '/images/parts/SEM000024.jpg', NULL, 9, 'Nairobi CBD', 4.2, 5, 'Land Rover: Discovery 3 (to 2006)', 'SEM000024', 'Front', 1, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
