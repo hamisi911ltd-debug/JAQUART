@@ -1,0 +1,15 @@
+INSERT INTO products (id, seller_id, title, description, category, price, original_price,
+  image_url, images, quantity_available, location, rating, reviews_count, fitment, part_number,
+  position, is_wear_item, is_available, created_at, updated_at) VALUES
+('c6a1b001-0010-4a01-9a01-000000000001', 'store-owner', 'Genuine Aluminium Water Pipe Assembly', 'Aluminium coolant water pipe assembly with integrated sensor connector.', 'cooling', 9000, 11000,
+ '/images/parts/LR109401.jpg', NULL, 6, 'Nairobi CBD', 4.3, 5, 'Land Rover: Range Rover Sport, Discovery 5, Range Rover Velar (3.0L Diesel/Petrol)', 'LR109401', 'Engine', 0, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('c6a1b001-0010-4a01-9a01-000000000002', 'store-owner', 'Genuine Front Left CV Axle Shaft', 'Front left complete drive shaft with CV joints and boots.', 'driveline', 32000, 38000,
+ '/images/parts/LR047295.jpg', NULL, 4, 'Nairobi CBD', 4.3, 5, 'Land Rover: Range Rover, Range Rover Sport', 'LR047295', 'Front', 1, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('c6a1b001-0010-4a01-9a01-000000000003', 'store-owner', 'Genuine Thermostat Assembly', 'Thermostat and housing assembly for diesel engines.', 'cooling', 20000, 24000,
+ '/images/parts/LR105974.jpg', NULL, 6, 'Nairobi CBD', 4.3, 5, 'Land Rover: Discovery 5, Range Rover Velar, Defender L663 (2.0L Diesel)', 'LR105974', 'Engine', 1, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('c6a1b001-0010-4a01-9a01-000000000004', 'store-owner', 'Genuine Switch Assembly', 'OEM switch assembly (ALPS Korea component).', 'electrical', 6500, 8500,
+ '/images/parts/YUG500320.jpg', NULL, 10, 'Nairobi CBD', 4.3, 4, 'Land Rover: Discovery 3, Range Rover Sport', 'YUG500320', 'Interior', 0, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('c6a1b001-0010-4a01-9a01-000000000005', 'store-owner', 'Genuine Coolant Hose Assembly', 'Coolant hose connector assembly for V8 diesel engines.', 'cooling', 16000, 19500,
+ '/images/parts/LR005819.jpg', NULL, 7, 'Nairobi CBD', 4.3, 5, 'Land Rover: Range Rover (L322), Range Rover Sport (L320) 3.6 TDV8', 'LR005819', 'Engine', 1, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('c6a1b001-0010-4a01-9a01-000000000006', 'store-owner', 'Genuine Engine Oil Cooler', 'Engine oil cooler assembly.', 'engine', 30000, 36000,
+ '/images/parts/LR010754.jpg', NULL, 4, 'Nairobi CBD', 4.3, 5, 'Land Rover: Range Rover, Discovery (3.0L V6 / 5.0L V8 Petrol)', 'LR010754', 'Engine', 1, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
