@@ -1,0 +1,17 @@
+INSERT INTO products (id, seller_id, title, description, category, price, original_price,
+  image_url, images, quantity_available, location, rating, reviews_count, fitment, part_number,
+  position, is_wear_item, is_available, created_at, updated_at) VALUES
+('c6a1b001-0003-4a01-9a01-000000000001', 'store-owner', 'Genuine Water Cooling Radiator', 'Engine coolant radiator assembly.', 'cooling', 28000, 32000,
+ '/images/parts/LR034553.jpg', NULL, 4, 'Nairobi CBD', 4.3, 7, 'Land Rover: Range Rover L405, Range Rover Sport L494', 'LR034553', 'Engine', 0, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('c6a1b001-0003-4a01-9a01-000000000002', 'store-owner', 'Genuine Thermostat Housing Water Outlet 4.4', 'Thermostat housing and water outlet, includes thermostat, cover and O-rings.', 'cooling', 15000, 17500,
+ '/images/parts/LR186860.jpg', NULL, 5, 'Nairobi CBD', 4.4, 9, 'Land Rover: Range Rover L322 4.4 TDV8 2010-2012', 'LR186860', 'Lower', 1, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('c6a1b001-0003-4a01-9a01-000000000003', 'store-owner', 'Genuine Rear Brake Pad Kit', 'Rear brake pad kit, includes guide pin screws.', 'brakes', 6500, 7800,
+ '/images/parts/LR021316.jpg', NULL, 10, 'Nairobi CBD', 4.3, 12, 'Land Rover: Discovery 3, Discovery 4 2.7 TD/4.0 V6, Range Rover Sport 2005-2009 2.7 TD', 'LR021316', 'Rear', 1, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('c6a1b001-0003-4a01-9a01-000000000004', 'store-owner', 'Genuine Front Upper Suspension Arm', 'Front upper suspension wishbone arm.', 'suspension', 13000, 15000,
+ '/images/parts/LR063711.jpg', NULL, 6, 'Nairobi CBD', 4.3, 8, 'Land Rover: Range Rover Sport L320 2010-2013', 'LR063711', 'Front, Upper', 0, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('c6a1b001-0003-4a01-9a01-000000000005', 'store-owner', 'Genuine Radiator Cooling Fan with Viscous Clutch', 'Auto clutch fan viscous coupling unit, complete fan and clutch assembly.', 'cooling', 42000, 48000,
+ '/images/parts/LR012644.jpg', NULL, 3, 'Nairobi CBD', 4.5, 11, 'Land Rover: Discovery 4, Discovery 5, LR4, Range Rover Sport', 'LR012644', 'Engine', 1, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('c6a1b001-0003-4a01-9a01-000000000006', 'store-owner', 'Genuine Automatic Transmission Oil Cooler', 'Automatic transmission oil cooler assembly, V6.', 'cooling', 16000, 19000,
+ '/images/parts/UBC000070.jpg', NULL, 5, 'Nairobi CBD', 4.2, 6, 'Land Rover: Freelander 1 V6 Automatic', 'UBC000070', 'Transmission', 0, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('c6a1b001-0003-4a01-9a01-000000000007', 'store-owner', 'Genuine Front Lower Control Arm', 'Front lower control arm.', 'suspension', 26000, 30000,
+ '/images/parts/LR045803.jpg', NULL, 4, 'Nairobi CBD', 4.3, 7, 'Land Rover: Range Rover Evoque 2012, Discovery Sport 2015', 'LR045803', 'Front, Lower', 0, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
