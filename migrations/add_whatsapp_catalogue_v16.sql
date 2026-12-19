@@ -1,0 +1,15 @@
+INSERT INTO products (id, seller_id, title, description, category, price, original_price,
+  image_url, images, quantity_available, location, rating, reviews_count, fitment, part_number,
+  position, is_wear_item, is_available, created_at, updated_at) VALUES
+('c6a1b001-0011-4a01-9a01-000000000001', 'store-owner', 'Genuine Coolant Expansion Tank', 'Coolant header/expansion tank assembly with level sensor connector.', 'cooling', 14000, 17000,
+ '/images/parts/LR034654.jpg', NULL, 6, 'Nairobi CBD', 4.3, 5, 'Land Rover: Range Rover, Range Rover Sport', 'LR034654', 'Engine', 1, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('c6a1b001-0011-4a01-9a01-000000000002', 'store-owner', 'Genuine Fuel Gauge Sending Unit', 'Fuel level sender unit with float arm.', 'engine', 16000, 19500,
+ '/images/parts/LR086518.jpg', NULL, 5, 'Nairobi CBD', 4.3, 5, 'Land Rover: Range Rover Sport (L405)', 'LR086518', 'Engine', 1, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('c6a1b001-0011-4a01-9a01-000000000003', 'store-owner', 'Genuine Front Lower Suspension Arm', 'Front lower suspension control arm with ball joint and bushings.', 'suspension', 32000, 38000,
+ '/images/parts/LR113307.jpg', NULL, 4, 'Nairobi CBD', 4.3, 5, 'Land Rover: Range Rover (L405), Range Rover Sport (L494), Discovery 5', 'LR113307', 'Front', 1, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('c6a1b001-0011-4a01-9a01-000000000004', 'store-owner', 'Genuine Front Air Shock Absorber', 'Front air suspension shock absorber strut assembly.', 'suspension', 28000, 34000,
+ '/images/parts/C2C41339.jpg', NULL, 3, 'Nairobi CBD', 4.3, 5, 'Jaguar XJ (X350/X358) 2003-2009', 'C2C41339', 'Front', 1, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('c6a1b001-0011-4a01-9a01-000000000005', 'store-owner', 'Genuine Front Brake Pad Set (Brembo)', 'Brembo front brake pad set for 6-piston calipers.', 'brakes', 42000, 50000,
+ '/images/parts/LR157390.jpg', NULL, 6, 'Nairobi CBD', 4.3, 4, 'Land Rover: New Range Rover Sport 2023, New Range Rover 2022', 'LR157390', 'Front', 1, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('c6a1b001-0011-4a01-9a01-000000000006', 'store-owner', 'Genuine Crankshaft Position Sensor', 'Crankshaft position sensor.', 'engine', 6500, 8500,
+ '/images/parts/LR025029.jpg', NULL, 10, 'Nairobi CBD', 4.3, 5, 'Land Rover: Freelander 2', 'LR025029', 'Engine', 1, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
