@@ -1,0 +1,15 @@
+INSERT INTO products (id, seller_id, title, description, category, price, original_price,
+  image_url, images, quantity_available, location, rating, reviews_count, fitment, part_number,
+  position, is_wear_item, is_available, created_at, updated_at) VALUES
+('c6a1b001-0009-4a01-9a01-000000000001', 'store-owner', 'Genuine Drive Belt Tensioner', 'Auxiliary drive belt tensioner assembly.', 'engine', 7000, 8500,
+ '/images/parts/LR035493.jpg', NULL, 8, 'Nairobi CBD', 4.3, 5, 'Land Rover: Discovery 4, Range Rover Sport (2.7L/3.0L TDV6)', 'LR035493', 'Engine', 1, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('c6a1b001-0009-4a01-9a01-000000000002', 'store-owner', 'Genuine A/C Compressor', 'Air conditioning compressor assembly.', 'cooling', 32000, 38000,
+ '/images/parts/LR013934.jpg', NULL, 3, 'Nairobi CBD', 4.3, 5, 'Land Rover: Discovery 4, Range Rover Sport 2010-2013', 'LR013934', 'Engine', 0, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('c6a1b001-0009-4a01-9a01-000000000003', 'store-owner', 'Genuine Primary Fuel Filter', 'Primary diesel fuel filter element.', 'engine', 2500, 3200,
+ '/images/parts/LR116437.jpg', NULL, 15, 'Nairobi CBD', 4.3, 7, 'Land Rover: Range Rover Velar 2017-2022 (2.0L/3.0L Diesel)', 'LR116437', 'Engine', 1, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('c6a1b001-0009-4a01-9a01-000000000004', 'store-owner', 'Genuine Front Left CV Axle Shaft', 'Front left complete drive shaft with CV joints.', 'driveline', 28000, 34000,
+ '/images/parts/IED500120.jpg', NULL, 4, 'Nairobi CBD', 4.3, 5, 'Land Rover: Range Rover (L322) 2010-2012', 'IED500120', 'Front', 1, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('c6a1b001-0009-4a01-9a01-000000000005', 'store-owner', 'Genuine Fuel Pump and Sender Assembly', 'In-tank fuel pump with level sender unit.', 'engine', 18000, 22000,
+ '/images/parts/LR065349.jpg', NULL, 5, 'Nairobi CBD', 4.3, 6, 'Land Rover: Discovery', 'LR065349', 'Engine', 1, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('c6a1b001-0009-4a01-9a01-000000000006', 'store-owner', 'Genuine A/C Compressor', 'Air conditioning compressor assembly.', 'cooling', 30000, 36000,
+ '/images/parts/LR012802.jpg', NULL, 3, 'Nairobi CBD', 4.3, 5, 'Land Rover: Range Rover (L322) 2002-2009', 'LR012802', 'Engine', 0, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
