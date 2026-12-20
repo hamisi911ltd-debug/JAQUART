@@ -1,0 +1,17 @@
+INSERT INTO products (id, seller_id, title, description, category, price, original_price,
+  image_url, images, quantity_available, location, rating, reviews_count, fitment, part_number,
+  position, is_wear_item, is_available, created_at, updated_at) VALUES
+('c6a1b001-0021-4a01-9a01-000000000001', 'store-owner', 'Mahle Engine Air Filter', 'Mahle-brand engine air filter element.', 'filters', 3390, 4000,
+ '/images/parts/PHE000112.jpg', NULL, 8, 'Nairobi CBD', 4.3, 4, 'Land Rover: Discovery 4', 'PHE000112', 'Engine Bay', 1, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('c6a1b001-0021-4a01-9a01-000000000002', 'store-owner', 'Pollen/Cabin Filter', 'Genuine-fit pollen/cabin air filter element.', 'filters', 3955, 4667,
+ '/images/parts/LR023977.jpg', NULL, 8, 'Nairobi CBD', 4.2, 3, 'Land Rover: Discovery 4', 'LR023977', 'Cabin', 1, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('c6a1b001-0021-4a01-9a01-000000000003', 'store-owner', 'Front Brake Pad Set', 'Front axle brake pad set.', 'brakes', 20905, 24668,
+ '/images/parts/LR134700.jpg', NULL, 5, 'Nairobi CBD', 4.4, 5, 'Land Rover: Discovery 4', 'LR134700', 'Front', 1, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('c6a1b001-0021-4a01-9a01-000000000004', 'store-owner', 'Front Brake Pad Wear Sensor', 'Front brake pad wear/warning sensor wire.', 'brakes', 3390, 4000,
+ '/images/parts/SEM500070.jpg', NULL, 10, 'Nairobi CBD', 4.1, 3, 'Land Rover: Discovery 4', 'SEM500070', 'Front', 1, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('c6a1b001-0021-4a01-9a01-000000000005', 'store-owner', 'Rear Brake Pad Wear Sensor', 'Rear brake pad wear/warning sensor wire.', 'brakes', 3390, 4000,
+ '/images/parts/SOE000025.jpg', NULL, 10, 'Nairobi CBD', 4.1, 3, 'Land Rover: Discovery 4', 'SOE000025', 'Rear', 1, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('c6a1b001-0021-4a01-9a01-000000000006', 'store-owner', 'Front Brake Disc Pair', 'Front axle brake disc rotor pair, ventilated.', 'brakes', 19775, 23334,
+ '/images/parts/LR025946.jpg', NULL, 4, 'Nairobi CBD', 4.3, 4, 'Land Rover: Discovery 4', 'LR025946', 'Front', 1, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('c6a1b001-0021-4a01-9a01-000000000007', 'store-owner', 'Rear Brake Disc Pair', 'Rear axle brake disc rotor pair, solid.', 'brakes', 19775, 23334,
+ '/images/parts/LR189034.jpg', NULL, 4, 'Nairobi CBD', 4.3, 4, 'Land Rover: Discovery 4', 'LR189034', 'Rear', 1, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
