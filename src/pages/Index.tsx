@@ -41,6 +41,51 @@ const forefrontRank = (p: ProductWithCategory) => {
   return i === -1 ? FOREFRONT_ORDER.length : i;
 };
 
+// Every part sourced from the supplier's WhatsApp catalogue (migrations
+// add_whatsapp_catalogue_v6 through v20), in the order each was added. Used
+// so the homepage forefront section is limited to exactly: the notebook
+// checklist items (matched above by FOREFRONT_ORDER), then these, in this
+// order - nothing else.
+const WHATSAPP_PART_ORDER = [
+  "LR036542", "LR033302", "LR013847", "LR175396", "LR027141", "LR071758", "C2D48654", "LR000865",
+  "LR128026", "LR004318", "LR057380", "LR036354", "LR132787", "LR095472", "LR077887", "LR056364",
+  "LR117568", "LR034553", "LR186860", "LR021316", "LR063711", "LR012644", "UBC000070", "LR045803",
+  "LR098080", "LR175395", "LR078705", "LR072305", "LR078656", "LR083610", "RNB501580", "UBC500101",
+  "1311289", "LR023964", "LR028880", "PQR5002404", "WGS500012", "LR059341", "LR110348", "LR033178",
+  "C2Z22046", "LR029078", "CXJ500050", "RBJ500222", "LR027309", "SEM000024", "C2C39929", "4575902",
+  "LR024508", "LR075993", "LR050540", "LR009163", "LR038445", "LR035556", "LR023649", "LR005254",
+  "TYK500050", "LR153596", "LR013073", "LR029269", "RGX500111", "YLE500390", "PBC500051",
+  "QJB500050", "XFB500370", "LR009570", "LR051702", "LR035493", "LR013934", "LR116437", "IED500120",
+  "LR065349", "LR012802", "LR109401", "LR047295", "LR105974", "YUG500320", "LR005819", "LR010754",
+  "LR034654", "LR086518", "LR113307", "C2C41339", "LR157390", "LR025029", "LR012885", "LR024953",
+  "LR086040", "WKW00080", "LR045270", "LR045959", "LR078477", "LR022460", "LR018367",
+  "DKB500680GEN", "LR095544", "LR020367", "LR176860", "LR078913D", "LR013164G", "LR040738",
+  "LR032723", "LR032107", "ATD359", "RBJ500232", "LR075995HD", "LR073367", "LR051592", "TVB500510",
+  "LR037027", "TWDWN20S", "LR173842BX", "FIXMUDFLAP4PC", "LR018346", "DAC50890051KIT", "LR014145",
+  "LR013697", "LR013506", "LR072756", "LR058017", "LR077386", "REINZOSIL70", "LR123716", "LR013070",
+  "LRC10028", "KINGMB276", "LR038168", "KINGCR306DT", "LR010297", "BMSE304106", "DA1635RINGS",
+  "FIXOILJET30", "CASTROLEDGE4L", "ENOCPROTEC4L", "LR032646", "RPD000309", "LR078650",
+  "FIXAIRPIPEKIT", "FIXAMKCOVER", "LR056648", "FIXARCHTRIMFL", "FIXARCHCOVERSET", "LR162961",
+  "LR052397", "FIXHIBRAKELIGHT", "FQY500011", "LR015457", "FIXDOORLOCKACT", "LR013222",
+  "FIXHOODLETTER", "FIXD4EMBLEM", "FIXGRILLEBADGE", "FIXFRONTGRILLE", "FIXSTEALTHLED",
+  "FIXAUXBATTERY",
+];
+const WHATSAPP_PART_INDEX = new Map(WHATSAPP_PART_ORDER.map((pn, i) => [pn, i]));
+
+// Forefront = notebook checklist items first (rank 0-8), then WhatsApp
+// catalogue items in sourcing order (rank 9+). Anything else - including
+// other is_wear_item products that predate this sourcing effort - is pushed
+// out of the forefront section entirely, into "More Parts" below.
+const isForefrontItem = (p: ProductWithCategory) =>
+  forefrontRank(p) < FOREFRONT_ORDER.length || (!!p.partNumber && WHATSAPP_PART_INDEX.has(p.partNumber));
+
+const forefrontSortKey = (p: ProductWithCategory) => {
+  const rank = forefrontRank(p);
+  if (rank < FOREFRONT_ORDER.length) return rank;
+  const waIndex = p.partNumber ? WHATSAPP_PART_INDEX.get(p.partNumber) : undefined;
+  return FOREFRONT_ORDER.length + (waIndex ?? WHATSAPP_PART_ORDER.length);
+};
+
 const Index = () => {
   const navigate = useNavigate();
   const [searchQ, setSearchQ] = useState("");
@@ -126,10 +171,10 @@ const Index = () => {
   // mostly-empty strip on desktop. A single wrapping grid always fills each
   // line edge to edge regardless of how few items a category has.
   const wearItems = useMemo(
-    () => products.filter((p) => p.isWearItem).sort((a, b) => forefrontRank(a) - forefrontRank(b)),
+    () => products.filter(isForefrontItem).sort((a, b) => forefrontSortKey(a) - forefrontSortKey(b)),
     [products],
   );
-  const otherItems = useMemo(() => products.filter((p) => !p.isWearItem), [products]);
+  const otherItems = useMemo(() => products.filter((p) => !isForefrontItem(p)), [products]);
 
   useSEO({
     title: "",
