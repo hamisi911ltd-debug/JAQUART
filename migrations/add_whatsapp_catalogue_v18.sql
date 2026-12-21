@@ -27,7 +27,7 @@ INSERT INTO products (id, seller_id, title, description, category, price, origin
  '/images/parts/ATD359.jpg', NULL, 15, 'Nairobi CBD', 4.2, 4, 'Land Rover: All diesel models', 'ATD359', 'Engine', 1, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
 ('c6a1b001-0018-4a01-9a01-000000000013', 'store-owner', 'Genuine Front Upper Suspension Arm', 'Front upper suspension control arm with ball joint.', 'suspension', 20905, 24668,
  '/images/parts/RBJ500232.jpg', NULL, 4, 'Nairobi CBD', 4.3, 4, 'Land Rover: Discovery 3', 'RBJ500232', 'Front', 1, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
-('c6a1b001-0018-4a01-9a01-000000000014', 'store-owner', 'Meyle HD Front Lower Suspension Arm Pair', 'Heavy-duty Meyle front lower suspension arms, sold as a pair.', 'suspension', 62150, 73337,
+('c6a1b001-0018-4a01-9a01-000000000014', 'store-owner', 'Meyle HD Front Lower Suspension Arm Pair', 'Heavy-duty Meyle front lower suspension arms, sold as a pair.', 'suspension', 39550, 46669,
  '/images/parts/LR075995HD.jpg', NULL, 3, 'Nairobi CBD', 4.4, 5, 'Land Rover: Discovery 3, Discovery 4', 'LR075995HD', 'Front', 1, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
 ('c6a1b001-0018-4a01-9a01-000000000015', 'store-owner', 'Genuine Front Lower Control Arm (Used/Refurbished)', 'Genuine front lower wishbone control arm, dismantler stock.', 'suspension', 31640, 37335,
  '/images/parts/LR073367.jpg', NULL, 2, 'Nairobi CBD', 4.0, 2, 'Land Rover: Discovery 4 (L319)', 'LR073367', 'Front', 1, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
