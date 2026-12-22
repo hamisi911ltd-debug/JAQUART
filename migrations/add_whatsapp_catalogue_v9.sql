@@ -9,7 +9,7 @@ INSERT INTO products (id, seller_id, title, description, category, price, origin
  '/images/parts/LR078705.jpg', NULL, 5, 'Nairobi CBD', 4.3, 6, 'Land Rover / Jaguar', 'LR078705', 'Front', 0, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
 ('c6a1b001-0004-4a01-9a01-000000000004', 'store-owner', 'Genuine Transfer Shift Control Module', 'Gear shift control module with rotary PRNDS dial, ZF 8HP70 4WD.', 'transmission', 35000, 42000,
  '/images/parts/LR072305.jpg', NULL, 3, 'Nairobi CBD', 4.4, 8, 'Land Rover: Range Rover 2013-2022', 'LR072305', 'Interior', 0, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
-('c6a1b001-0004-4a01-9a01-000000000005', 'store-owner', 'Genuine Front Lower Control Arm', 'Front right-hand lower suspension control arm.', 'suspension', 24000, 28000,
+('c6a1b001-0004-4a01-9a01-000000000005', 'store-owner', 'Genuine Front Lower Control Arm', 'Front right-hand lower suspension control arm.', 'suspension', 39550, 46669,
  '/images/parts/LR078656.jpg', NULL, 4, 'Nairobi CBD', 4.3, 7, 'Land Rover: Range Rover Evoque 2012-2019', 'LR078656', 'Front, Lower', 0, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
 ('c6a1b001-0004-4a01-9a01-000000000006', 'store-owner', 'Genuine Camera Control Module', 'Driver assist camera control module.', 'electrical', 30000, 35000,
  '/images/parts/LR083610.jpg', NULL, 3, 'Nairobi CBD', 4.2, 5, 'Land Rover: Range Rover Sport', 'LR083610', 'Rear', 0, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
